@@ -5352,14 +5352,10 @@ const googleExamples=[
  ['Private Cloud Storage bucket','google_storage_bucket','artifacts',{name:'var.bucket_name',location:'"US-CENTRAL1"',uniform_bucket_level_access:'true',public_access_prevention:'"enforced"'}],
 ];
 const awsFiles=lessons.terraform;
-const [basicEc2,basicEc2Output]=tf.TEMPLATES.ec2.code.trim().split('\n\n');
+const [basicEc2]=tf.TEMPLATES.ec2.code.trim().split('\n\n');
+const basicEc2Example=['Basic EC2 instance',null,null,null,null,'Use versions.tf for the AWS region. For this standalone exercise, skip the full project’s outputs.tf. A real deployment needs a valid AMI and a default VPC and subnet.',basicEc2];
 const projectFiles={
  aws:awsFiles,
- ec2:[
-  write('Start an EC2 instance','main.tf','Choose Basic EC2 instance to see the full resource block.','Start with main.tf and versions.tf. Add outputs.tf to print the instance ID.'),
-  awsFiles.find(example=>example.file==='versions.tf'),
-  write('Print your instance ID','outputs.tf',basicEc2Output,'Run terraform output after applying.'),
- ],
  azure:[
   write('Build an Azure network, VM and storage','main.tf','Start with the resource group, then follow the resource menu in order.','The Linux VM uses a private network interface. The route table blocks outbound internet access from the app subnet.'),
   write('Set the region, VM size and public key','variables.tf',`variable "location" {
@@ -5399,8 +5395,7 @@ variable "bucket_name" {
  ],
 };
 const projects={
- aws:{title:'AWS · VPC and EC2 web server',resources:awsExamples},
- ec2:{title:'AWS · Basic EC2',resources:[['Basic EC2 instance',null,null,null,null,'For real AWS, use an Amazon Linux AMI in your region. This minimal example assumes a default VPC and subnet.',basicEc2]]},
+ aws:{title:'AWS · VPC and EC2',resources:[...awsExamples,basicEc2Example]},
  azure:{title:'Microsoft Azure · Network, VM and storage',resources:azureExamples},
  gcp:{title:'Google Cloud · Network, VM and storage',resources:googleExamples},
 };
@@ -5443,8 +5438,9 @@ function showTerraformReference(){
   return;
  }
  el('code-example-title').textContent=example?example[0]:lesson.title;
- const task=example?'Add this block to main.tf. Keep the blocks you already wrote.':'Type this example in '+lesson.file+'.';
- el('code-task').textContent=!example&&lesson.file==='main.tf'?'Use the resource menu to build main.tf.':task;
+ el('code-task').textContent=example
+  ? (example===basicEc2Example?'Use this block for a standalone EC2 exercise. It is an alternative to the EC2 web instance block.':'Add this block to main.tf. Keep the blocks you already wrote.')
+  : (lesson.file==='main.tf'?'Use the resource menu to build main.tf.':'Type this example in '+lesson.file+'.');
  el('code-explanation').textContent=example?(example[5]||(example[1]==='azurerm_linux_virtual_machine'?'Set ssh_public_key in variables.tf. The example uses a simulator placeholder.':'Add any resource blocks referenced here.')):lesson.explain;
  el('code-example-text').textContent=example
   ? example[6]||'resource "'+example[1]+'" "'+example[2]+'" {\n'+Object.entries(example[3]).map(([key,value])=>'  '+key+' = '+value+'\n').join('')+(example[4]||'')+'}'
@@ -5522,6 +5518,12 @@ function saveTerraformFiles(){
  remember();
 }
 function newWorkspace(){
+ const basicDraft=saved.tfProjects?.ec2;
+ if(basicDraft&&!names.some(name=>typeof saved.tf?.[name]==='string'&&saved.tf[name].trim())){
+  saved.tf=basicDraft;
+  delete saved.tfProjects.ec2;
+  remember();
+ }
  projectPicker.value=Object.hasOwn(projects,saved.tfProject)?saved.tfProject:'aws';
  loadTerraformProject();
  linux=new tf.Workspace();
