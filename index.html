@@ -1029,6 +1029,7 @@ footer { flex-wrap: wrap; gap: 18px; }
 <section class="section" id="linform-code">
   <span class="kicker">Code Lab</span><h1>Write it. Run it. Make it work.</h1>
   <p>Build the core skills cloud engineers use to automate work, deploy applications, and troubleshoot systems.</p>
+  <p class="small-note">Practice the basics here. <a class="text-link" href="#premium">Get full Code Lab access with Premium</a> for guided projects, more resources and saved workspaces.</p>
   <div class="lf-code-tabs" role="group" aria-label="Coding track">
     <button type="button" id="code-python" aria-pressed="true">Python <small>Automation &amp; logic</small></button>
     <button type="button" id="code-terraform" aria-pressed="false">Terraform <small>Infrastructure as code</small></button>
@@ -1039,6 +1040,7 @@ footer { flex-wrap: wrap; gap: 18px; }
   </div>
   <div id="code-workbench" data-track="python">
     <div class="lf-workbench-heading"><div class="lf-workbench-top"><label for="code-example">Example</label><select id="code-example"></select><span id="code-progress"></span></div><span class="code-track-mark" aria-hidden="true"><svg data-code-mark="python" viewBox="0 0 24 24" focusable="false"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg><svg data-code-mark="terraform" viewBox="0 0 24 24" focusable="false"><path d="M1.44 0v7.575l6.561 3.79V3.787zm21.12 4.227l-6.561 3.791v7.574l6.56-3.787zM8.72 4.23v7.575l6.561 3.787V8.018zm0 8.405v7.575L15.28 24v-7.578z"/></svg><svg data-code-mark="linux" viewBox="0 0 24 24" focusable="false"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></svg><svg data-code-mark="git" viewBox="0 0 24 24" focusable="false"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></svg><svg data-code-mark="docker" viewBox="0 0 24 24" focusable="false"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg><svg data-code-mark="kubernetes" viewBox="0 0 24 24" focusable="false"><path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z"/></svg></span></div>
+    <p class="small-note" id="code-tf-next" hidden>First resources applied. <a class="text-link" href="#premium">Build a full cloud project in Premium</a>.</p>
     <div id="code-tf-menus" hidden>
       <label>Terraform project<select id="code-tf-project-choice"></select></label>
       <label>Build your files<select id="code-tf-file-choice"></select></label>
@@ -3763,7 +3765,7 @@ output "project_name" {
  <nav class="premium-member-nav" id="premium-member-nav" aria-label="Your Premium library" hidden><button class="button" id="premium-go-project-request" type="button">Request a career project</button><button class="button secondary" id="premium-go-build" type="button">Open Premium Build Lab</button><button class="button secondary" id="premium-go-guides" type="button">Study guides</button><button class="button secondary" id="premium-go-projects" type="button">Build a project</button><button class="button secondary" id="premium-go-git" type="button">Git workflows</button><button class="button secondary" id="premium-go-contact" type="button">Ask Alexis</button></nav>
  <div class="premium-purchase premium-tier-grid" id="premium-purchase">
  <article class="premium-tier-card"><h2>Free</h2><div class="premium-price">$0<small>Free access</small></div><ul><li>Cloud foundations for AWS, Azure and Google Cloud</li><li>Browser terminals and beginner labs</li><li>Introductory certification lessons</li></ul><a class="button secondary" href="#learn">Start learning</a></article>
- <article class="premium-tier-card"><span class="kicker">LIFETIME LEARNING</span><h2>Premium</h2><div class="premium-price">${premiumPrice}<small>USD · One-time · Lifetime digital access</small></div><p class="premium-tier-pitch">Request a project tailored to your career goal.</p><ul><li>Guided AWS, Azure and Google Cloud projects, including future additions to Premium</li><li>Auto-saved workspaces and portfolio ZIP exports</li><li>Terraform cost estimates and realistic error feedback</li><li>Linux, Git, Python, Docker and Kubernetes practice</li><li>Break-fix labs for Linux, Git and Terraform</li><li>Certification guides, Git workflows and cheat sheets</li><li>Private community access — coming soon</li></ul><button class="button" type="button" id="premium-buy" disabled>Create account to get Premium</button></article>
+ <article class="premium-tier-card"><span class="kicker">LIFETIME LEARNING</span><h2>Premium</h2><div class="premium-price">${premiumPrice}<small>USD · One-time · Lifetime digital access</small></div><p class="premium-tier-pitch">Request a project tailored to your career goal.</p><ul><li>Build from scratch with step-by-step AWS web server, Azure private app and Google Cloud VM + storage projects</li><li>Future Premium projects included</li><li>Auto-saved workspaces and portfolio ZIP exports</li><li>Terraform cost estimates and realistic error feedback</li><li>Linux, Git, Python, Docker and Kubernetes practice</li><li>Break-fix labs for Linux, Git and Terraform</li><li>Certification guides, Git workflows and cheat sheets</li><li>Private community access — coming soon</li></ul><button class="button" type="button" id="premium-buy" disabled>Create account to get Premium</button></article>
  <article class="premium-tier-card premium-tier-featured"><h2>Career</h2><div class="premium-price">${careerPrice}<small>USD · One-time</small></div><ul><li>Everything in Premium</li><li>${newOffer?'Resume build + one revision':'Resume &amp; LinkedIn review + one revision'}</li><li>One ${meetingLength}-minute one-on-one meeting</li><li>Personal guidance on one project</li></ul><button class="button" type="button" id="premium-buy-mentorship" disabled>Create account for Career</button></article>
  <a class="text-link" href="#account" id="premium-signin">Sign in / Create account ↗</a></div>
  <p class="small-note" id="premium-payment-note">Paid plans are one-time purchases processed by Stripe. <a href="#premium-project-preview" data-premium-preview>Preview a paid project</a> · <a href="#terms">Terms and refund requests</a></p>
@@ -4318,8 +4320,99 @@ const SCHEMAS={
  azurerm_storage_account:{label:'Azure storage account',fields:['name','resource_group_name','location','account_tier','account_replication_type','tags','allow_nested_items_to_be_public'],required:['name','resource_group_name','location','account_tier','account_replication_type']}
 };
 Object.assign(SCHEMAS,{"azurerm_virtual_network": {"label": "Azure virtual network", "fields": ["name", "resource_group_name", "location", "address_space", "tags"], "required": ["name", "resource_group_name", "location", "address_space"]}, "azurerm_subnet": {"label": "Azure subnet", "fields": ["name", "resource_group_name", "virtual_network_name", "address_prefixes"], "required": ["name", "resource_group_name", "virtual_network_name", "address_prefixes"]}, "azurerm_network_security_group": {"label": "Azure network security group", "fields": ["name", "resource_group_name", "location", "tags"], "required": ["name", "resource_group_name", "location"]}, "azurerm_service_plan": {"label": "Azure App Service plan", "fields": ["name", "resource_group_name", "location", "os_type", "sku_name", "tags"], "required": ["name", "resource_group_name", "location", "os_type", "sku_name"]}});
+const awsExamples=[
+ ['VPC','aws_vpc','lab',{cidr_block:'"10.0.0.0/16"'},'', 'Set the IPv4 address range for your VPC.'],
+ ['Public subnet','aws_subnet','public',{vpc_id:'aws_vpc.lab.id',cidr_block:'"10.0.1.0/24"',map_public_ip_on_launch:'true'},'', 'The route table gives the subnet a path to the internet. The instance also needs a public IP.'],
+ ['Private subnet','aws_subnet','private',{vpc_id:'aws_vpc.lab.id',cidr_block:'"10.0.2.0/24"',map_public_ip_on_launch:'false'},'', 'Use this subnet for resources that need to stay private. This lab leaves it empty.'],
+ ['Internet gateway','aws_internet_gateway','lab',{vpc_id:'aws_vpc.lab.id'},'', 'Attach the gateway to the same VPC as your subnets.'],
+ ['Public route table','aws_route_table','public',{vpc_id:'aws_vpc.lab.id'},`  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.lab.id
+  }
+`,'Send default IPv4 traffic to the internet gateway.'],
+ ['Public subnet association','aws_route_table_association','public',{subnet_id:'aws_subnet.public.id',route_table_id:'aws_route_table.public.id'},'', 'Apply the public route table to the public subnet.'],
+ ['Private route table','aws_route_table','private',{vpc_id:'aws_vpc.lab.id'},'', 'Keep the VPC’s local route and skip a default internet route.'],
+ ['Private subnet association','aws_route_table_association','private',{subnet_id:'aws_subnet.private.id',route_table_id:'aws_route_table.private.id'},'', 'Associate the private subnet with its private route table.'],
+ ['Web security group','aws_security_group','web',{name:'"linform-web"',description:'"Allow HTTP and restricted SSH"',vpc_id:'aws_vpc.lab.id'},`  ingress {
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["203.0.113.10/32"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+`,'Allow public HTTP and restrict SSH to one IP. Replace the example SSH CIDR with your own IP and /32 in a real AWS account.'],
+ ['EC2 web instance','aws_instance','web',{ami:'"ami-linform-demo"',instance_type:'"t3.micro"',subnet_id:'aws_subnet.public.id',associate_public_ip_address:'true',vpc_security_group_ids:'[aws_security_group.web.id]',depends_on:'[aws_route_table_association.public]',user_data:JSON.stringify('#!/bin/bash\ndnf install -y httpd\nprintf "Hello from Linform\\n" > /var/www/html/index.html\nsystemctl enable --now httpd\n')},'', 'Place EC2 in the public subnet and attach the security group. The startup script is for Amazon Linux 2023. In a real AWS account, provide a valid AMI ID for the region and specify an existing EC2 key pair for SSH.'],
+];
+const azureGroup={resource_group_name:'azurerm_resource_group.lab.name',location:'azurerm_resource_group.lab.location'};
+const azureExamples=[
+ ['Resource group','azurerm_resource_group','lab',{name:'"linform-lab-rg"',location:'var.location'}],
+ ['Virtual network','azurerm_virtual_network','lab',{name:'"linform-vnet"',...azureGroup,address_space:'[local.vnet_cidr]'}],
+ ['Application subnet','azurerm_subnet','app',{name:'"app"',resource_group_name:azureGroup.resource_group_name,virtual_network_name:'azurerm_virtual_network.lab.name',address_prefixes:'["10.20.1.0/24"]'}],
+ ['Data subnet','azurerm_subnet','data',{name:'"data"',resource_group_name:azureGroup.resource_group_name,virtual_network_name:'azurerm_virtual_network.lab.name',address_prefixes:'["10.20.2.0/24"]'}],
+ ['Route table','azurerm_route_table','app',{name:'"app-routes"',...azureGroup}],
+ ['Block default outbound route','azurerm_route','no_internet',{name:'"block-internet"',resource_group_name:azureGroup.resource_group_name,route_table_name:'azurerm_route_table.app.name',address_prefix:'"0.0.0.0/0"',next_hop_type:'"None"'}],
+ ['Subnet route table association','azurerm_subnet_route_table_association','app',{subnet_id:'azurerm_subnet.app.id',route_table_id:'azurerm_route_table.app.id'}],
+ ['Network security group','azurerm_network_security_group','app',{name:'"app-nsg"',...azureGroup}],
+ ['Subnet security group association','azurerm_subnet_network_security_group_association','app',{subnet_id:'azurerm_subnet.app.id',network_security_group_id:'azurerm_network_security_group.app.id'}],
+ ['Network interface','azurerm_network_interface','app',{name:'"app-nic"',...azureGroup},'  ip_configuration {\n    name = "private"\n    subnet_id = azurerm_subnet.app.id\n    private_ip_address_allocation = "Dynamic"\n  }\n'],
+ ['Linux virtual machine','azurerm_linux_virtual_machine','app',{name:'"linform-app"',...azureGroup,size:'var.vm_size',admin_username:'"azureuser"',disable_password_authentication:'true',network_interface_ids:'[azurerm_network_interface.app.id]'},'  admin_ssh_key {\n    username = "azureuser"\n    public_key = var.ssh_public_key\n  }\n  os_disk {\n    caching = "ReadWrite"\n    storage_account_type = "Standard_LRS"\n  }\n  source_image_reference {\n    publisher = "Canonical"\n    offer = "0001-com-ubuntu-server-jammy"\n    sku = "22_04-lts-gen2"\n    version = "latest"\n  }\n'],
+ ['Storage account','azurerm_storage_account','lab',{name:'"linformarchitecturelab"',...azureGroup,account_tier:'"Standard"',account_replication_type:'"LRS"',allow_nested_items_to_be_public:'false'}],
+ ['Private Blob container','azurerm_storage_container','artifacts',{name:'"artifacts"',storage_account_id:'azurerm_storage_account.lab.id',container_access_type:'"private"'}],
+];
+const googleExamples=[
+ ['Virtual private cloud','google_compute_network','lab',{name:'"linform-practice-vpc"',auto_create_subnetworks:'false'}],
+ ['Application subnet','google_compute_subnetwork','app',{name:'"linform-apps"',ip_cidr_range:'local.subnet_cidr',region:'"us-central1"',network:'google_compute_network.lab.id'}],
+ ['Compute Engine VM','google_compute_instance','app',{name:'"linform-app"',machine_type:'var.machine_type',zone:'"us-central1-a"'},'  boot_disk {\n    initialize_params {\n      image = "debian-cloud/debian-12"\n    }\n  }\n  network_interface {\n    subnetwork = google_compute_subnetwork.app.id\n  }\n'],
+ ['Private Cloud Storage bucket','google_storage_bucket','artifacts',{name:'var.bucket_name',location:'"US-CENTRAL1"',uniform_bucket_level_access:'true',public_access_prevention:'"enforced"'}],
+];
+const [basicEc2]=TEMPLATES.ec2.code.trim().split('\n\n');
+const basicEc2Example=['Basic EC2 instance',null,null,null,null,'For this standalone exercise, use the block in main.tf and set the AWS region in versions.tf. A real deployment needs a valid AMI and a default VPC and subnet.',basicEc2];
+function resourceExampleCode(example){
+ const [,type,name,fields,nested,,code]=example;
+ return code||'resource "'+type+'" "'+name+'" {\n'+Object.entries(fields).map(([key,value])=>'  '+key+' = '+value+'\n').join('')+(nested||'')+'}';
+}
+const freeTerraformExamples={
+ aws:[awsExamples[0],['Subnet','aws_subnet','app',{vpc_id:'aws_vpc.lab.id',cidr_block:'"10.0.1.0/24"'}],basicEc2Example],
+ azure:azureExamples.slice(0,3),
+ gcp:googleExamples.slice(0,3),
+};
+const FREE_LAB_TYPES=Object.freeze(Object.values(freeTerraformExamples).flat().map(example=>example[1]||'aws_instance'));
+const guidedBuilds={
+ 'aws-web-build':{name:'Build from scratch · AWS web server',examples:awsExamples,steps:[
+  'Type code main.tf and write a VPC plus public and private subnets.',
+  'Attach an internet gateway and write route tables and subnet associations. Give only the public subnet a default internet route.',
+  'Write a security group for HTTP and restricted SSH. Attach it to EC2 in the public subnet.',
+  'Run terraform init, validate, plan and apply. Confirm with yes. Use terraform graph to check the connections, then export your portfolio.'
+ ]},
+ 'azure-app-build':{name:'Build from scratch · Azure private app',examples:azureExamples,steps:[
+  'Type code main.tf. Write a resource group, VNet and app and data subnets. Inputs and the network CIDR are in variables.tf and locals.tf.',
+  'Associate the app subnet with a network security group and a route table. Add a route that blocks default outbound internet access.',
+  'Add a private NIC and Linux VM, then create a storage account and private Blob container.',
+  'Run terraform init, validate, plan and apply. Confirm with yes and check the relationships in Results.'
+ ]},
+ 'gcp-app-build':{name:'Build from scratch · Google Cloud app and storage',examples:googleExamples,steps:[
+  'Type code main.tf. Write a custom VPC and a regional subnet. Find the CIDR and other inputs in locals.tf and variables.tf.',
+  'Write a Compute Engine VM with an internal IP. Match its zone to the subnet region.',
+  'Add a Cloud Storage bucket with uniform bucket-level access and public access prevention.',
+  'Run terraform init, validate, plan and apply. Confirm with yes, check Results and export your portfolio.'
+ ]},
+};
 const projects={
  custom:{name:'My workspace',track:'full',steps:['Use the Explorer to create a file or open a guided project. Each project has its own saved files and state.']},
+ ...Object.fromEntries(Object.entries(guidedBuilds).map(([id,project])=>[id,{...project,track:'terraform'}])),
  'aws-network':{name:'AWS · VPC, EC2 and S3',track:'terraform',steps:['Inspect main.tf, subnet references and the IAM policy in policies/lab.json.','Run terraform init, then validate and plan. Review the monthly estimate before applying.','On apply, diagnose AccessDenied. Grant only the missing S3 action in the practice policy, then retry. In a real account, scope access to the intended bucket.','Check terraform state list and Results, then export your portfolio.']},
  'azure-network':{name:'Azure · Network and storage',track:'terraform',steps:['Open main.tf and follow the resource group, virtual network, subnet and storage references.','Run terraform init, validate and plan. Review the monthly cost assumptions for Blob Storage.','Apply and confirm. Compare the simulated Terraform state with the Results map, then export your work.']},
  'gcp-network':{name:'Google Cloud · VPC, VM and Cloud Storage',track:'terraform',steps:[
@@ -4359,6 +4452,15 @@ function newProject(id){
  if(project.track==='terraform'){
   put('fixtures/credentials.example','PROFILE=linform-demo\nTOKEN=SIMULATION_ONLY\n');
   put('versions.tf','terraform {\n  required_version = ">= 1.5"\n}\n');
+ }
+ if(Object.hasOwn(guidedBuilds,id))put('main.tf','');
+ if(id==='azure-app-build'){
+  put('variables.tf','variable "location" {\n  default = "eastus"\n}\nvariable "vm_size" {\n  default = "Standard_B2s"\n}\nvariable "ssh_public_key" {\n  default = "SIMULATED_PUBLIC_KEY"\n}\n');
+  put('locals.tf','locals {\n  vnet_cidr = "10.20.0.0/16"\n}\n');
+ }
+ if(id==='gcp-app-build'){
+  put('variables.tf','variable "machine_type" {\n  default = "e2-micro"\n}\nvariable "bucket_name" {\n  default = "linform-practice-artifacts"\n}\n');
+  put('locals.tf','locals {\n  subnet_cidr = "10.30.1.0/24"\n}\n');
  }
  if(id==='aws-network'){
   put('main.tf',TEMPLATES.network.code+'\n'+TEMPLATES.storage.code);
@@ -4598,7 +4700,6 @@ const terraformPreviews=new WeakMap();
 
 // Browser model for the Terraform commands used in the guided projects.
 
-const AWS_LAB_TYPES=Object.freeze(['aws_vpc','aws_subnet','aws_internet_gateway','aws_route_table','aws_route_table_association','aws_security_group','aws_instance']);
 const AWS_INLINE_TYPES={aws_route_table:['route'],aws_security_group:['ingress','egress']};
 const AWS_INLINE_FIELDS={route:['cidr_block','gateway_id'],ingress:['from_port','to_port','protocol','cidr_blocks'],egress:['from_port','to_port','protocol','cidr_blocks']};
 class CloudTerraform extends window.LinformTerraform.Simulator{
@@ -4708,7 +4809,7 @@ class CloudTerraform extends window.LinformTerraform.Simulator{
    try{const {expression,block}=locals.get(name);return evaluate(block,name,expression,context);}
    finally{resolving.delete(name);}
   }};
-  let pending=parsed.filter(b=>b.kind==='resource');while(pending.length){const next=[];let last;for(const b of pending){const schema=SCHEMAS[b.name];if(!schema||!b.second||!this.resourceTypes.includes(b.name))throw fail(b,'Resource '+b.name+' is not supported in this browser lab. Try '+this.resourceTypes.join(', ')+'.');for(const k of Object.keys(b.attrs))if(!schema.fields.includes(k))throw fail(b,b.name+'.'+k+' is outside this practice subset. Supported: '+schema.fields.join(', '),k);for(const k of schema.required)if(!own(b.attrs,k))throw fail(b,b.name+'.'+b.second+' needs '+k);let attrs={};try{
+  let pending=parsed.filter(b=>b.kind==='resource');while(pending.length){const next=[];let last;for(const b of pending){const schema=SCHEMAS[b.name];if(!schema||!b.second||!this.resourceTypes.includes(b.name))throw fail(b,'Resource '+b.name+' is not supported in this browser lab. Try '+this.resourceTypes.join(', ')+'.'+(this instanceof CodeLabTerraform?' Use the Premium Build Lab for more resources.':''));for(const k of Object.keys(b.attrs))if(!schema.fields.includes(k))throw fail(b,b.name+'.'+k+' is outside this practice subset. Supported: '+schema.fields.join(', '),k);for(const k of schema.required)if(!own(b.attrs,k))throw fail(b,b.name+'.'+b.second+' needs '+k);let attrs={};try{
     for(const [k,v]of Object.entries(b.attrs)){
      if(k!=='depends_on'){attrs[k]=evaluate(b,k,v,context);continue;}
      if(!/^\[\s*aws_\w+\.[\w-]+(?:\s*,\s*aws_\w+\.[\w-]+)*\s*\]$/.test(v))throw this.diagnostic(b.attributeLines[k],'Use a list of AWS resource addresses in depends_on.');
@@ -4766,7 +4867,8 @@ class CloudTerraform extends window.LinformTerraform.Simulator{
  }
 }
 class CodeLabTerraform extends CloudTerraform{
- get resourceTypes(){return Object.keys(SCHEMAS).filter(type=>!type.startsWith('aws_')||AWS_LAB_TYPES.includes(type));}
+ constructor(provider){super();this.freeTypes=provider?freeTerraformExamples[provider].map(example=>example[1]||'aws_instance'):FREE_LAB_TYPES;}
+ get resourceTypes(){return this.freeTypes;}
 }
 class Workspace{
  constructor(){this.git=new window.LinformGit.Simulator();this.git.files={'README.md':'# My cloud workspace\n\nBuild locally. Learn by doing.\n','notes.txt':'Linux creates files.\nGit tracks changes.\nTerraform describes infrastructure.\n','main.tf':TEMPLATES.ec2.code};this.dirs=[''];this.cwd='';this.tf=new CloudTerraform();terraformOwners.set(this.tf,this);this.tf.config=this.git.files['main.tf'];this.history=[];this.env={USER:'student',HOME:ROOT,PWD:ROOT,SHELL:'/bin/linform'};this.modes={};}
@@ -4852,7 +4954,7 @@ class Workspace{
  serialize(){return JSON.stringify({version:1,cwd:this.cwd,dirs:this.dirs,git:this.git,tf:this.tf,history:this.history.slice(-50),env:this.env,modes:this.modes,tools:this.tools,scenario:this.scenario});}
  static restore(raw){const d=JSON.parse(raw);if(d.version!==1||!Array.isArray(d.dirs)||d.dirs.length>40||!d.git?.files||Object.keys(d.git.files).length>50||raw.length>450000)throw Error('Invalid saved workspace.');const check=(value,depth=0)=>{if(depth>24)throw Error('Backup is too deeply nested.');if(value&&typeof value==='object'){const entries=Object.entries(value);if(entries.length>250)throw Error('Backup exceeds workspace limits.');for(const [k,v]of entries){if(['__proto__','prototype','constructor'].includes(k))throw Error('Invalid backup key.');check(v,depth+1);}}};check(d);if(!Array.isArray(d.git.commits)||d.git.commits.length>60||typeof d.git.branch!=='string'||!d.git.branches||!d.git.index||!d.tf?.workspaces||typeof d.tf.current!=='string'||!d.tf.workspaces[d.tf.current])throw Error('Invalid workspace model.');for(const v of [d.git.index,...d.git.commits.map(c=>c.files)]){if(!v||typeof v!=='object'||Array.isArray(v))throw Error('Invalid Git snapshot.');}for(const state of Object.values(d.tf.workspaces)){if(!state||!state.resources||!state.outputs||!Array.isArray(state.tainted))throw Error('Invalid Terraform state.');}const w=new Workspace();for(const k of Object.keys(w.git)){const original=w.git[k],incoming=d.git[k];if(original!==null&&typeof original!==typeof incoming||Array.isArray(original)!==Array.isArray(incoming))throw Error('Invalid Git metadata.');}for(const k of ['config','current'])if(typeof d.tf[k]!=='string')throw Error('Invalid Terraform metadata.');w.git.files={};w.dirs=[''];for(const p of d.dirs){if(w.path('/home/student/linform/'+p)!==p)throw Error('Invalid folder');if(!w.dirs.includes(p))w.dirs.push(p);}for(const [p,v] of Object.entries(d.git.files)){if(w.path('/home/student/linform/'+p)!==p||typeof v!=='string'||v.length>MAX)throw Error('Invalid file');w.git.files[p]=v;}for(const key of Object.keys(w.git))if(own(d.git,key)&&key!=='files')w.git[key]=d.git[key];for(const key of Object.keys(w.tf))if(own(d.tf||{},key))w.tf[key]=d.tf[key];w.cwd=w.path('/home/student/linform/'+(d.cwd||''));if(!w.isDir(w.cwd))w.cwd='';if(d.env&&typeof d.env==='object'&&!Array.isArray(d.env))for(const [k,v]of Object.entries(d.env))if(/^[A-Za-z_]\w*$/.test(k)&&typeof v==='string'&&v.length<=2000)w.env[k]=v;if(d.modes&&typeof d.modes==='object')for(const [k,v]of Object.entries(d.modes))if(own(w.git.files,k)&&/^[0-7]{3}$/.test(v))w.modes[k]=v;w.history=Array.isArray(d.history)?d.history.filter(x=>typeof x==='string').slice(-50):[];w.tools=d.tools;if(d.scenario&&own(projects,d.scenario.id)&&d.scenario.id!=='custom')w.scenario=d.scenario;return w;}
 }
-window.LinformBuild=Object.freeze({CodeLabTerraform,Workspace,ROOT,tokens,TEMPLATES,SCHEMAS,CloudTerraform,projects,newProject,portfolioZip});
+window.LinformBuild=Object.freeze({CodeLabTerraform,freeTerraformExamples,resourceExampleCode,Workspace,ROOT,tokens,TEMPLATES,SCHEMAS,CloudTerraform,projects,newProject,portfolioZip});
 })();
 </script>
 <style id="linform-build-styles">
@@ -4862,6 +4964,7 @@ window.LinformBuild=Object.freeze({CodeLabTerraform,Workspace,ROOT,tokens,TEMPLA
 .build-lab button:focus-visible,.build-editor button:focus-visible{outline:3px solid #a5d0ff;outline-offset:3px;}
 @media(max-width:760px){.build-lab-top,.build-coach{padding:20px;}.build-lab h2{font-size:26px;}.build-panels{display:block;}.build-files{border-right:0;max-height:none;}.build-mobile-tabs{display:flex;background:#10223b;padding:8px;gap:8px;}.build-mobile-tabs button{flex:1;min-height:44px;background:#152e50;color:#bfd5f4;border:1px solid #355881;border-radius:8px;}.build-mobile-tabs button[aria-selected=true]{background:#2868dd;color:#fff;border-color:#7badff;}.build-lab[data-panel=terminal] .build-files,.build-lab[data-panel=terminal] .build-results,.build-lab[data-panel=files] .build-terminal,.build-lab[data-panel=files] .build-results,.build-lab[data-panel=results] .build-files,.build-lab[data-panel=results] .build-terminal{display:none;}.build-results{grid-template-columns:1fr;border-top:0;}.build-output{height:260px;font-size:13px;}.build-terminal{padding:14px;}.build-toolbar span{width:100%;margin:0;}.build-editor textarea{min-height:240px;}.build-cost{white-space:normal;}}
 /* Quiet, editor-inspired workspace. Optional controls stay collapsed. */
+#build-project-examples pre{max-height:280px;overflow:auto;white-space:pre;margin:8px 0 14px}
 .build-lab{background:#111;border-color:#3b3b3b;box-shadow:0 14px 48px #0005;}.build-lab-top{background:#191919;padding:20px 24px;}.build-lab h2{font-size:25px;}.build-cost{color:#a6d3a1;border-color:#3e6344;}.build-coach,.build-terraform-actions,.build-toolbar{display:block;background:#181818;border-color:#333;padding:12px 18px;}.build-coach>summary,.build-terraform-actions>summary,.build-toolbar>summary{font-size:13px;color:#b9c8dc;cursor:pointer;min-height:26px;line-height:26px;}.build-coach>label{margin-top:14px;}.build-template-tools button,.build-terraform-actions button,.build-toolbar button{background:#252526;border-color:#464647;color:#ddd;}.build-coach select{background:#252526;border-color:#464647;}.build-action-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}.build-files{background:#181818;border-color:#333;}.build-file-list button{color:#c4c4c4;}.build-file-list button[aria-pressed=true]{background:#292d35;border-color:#596b89;}.build-terminal{background:#050505;}.build-terminal-title{color:#9e9e9e;}.build-output{height:330px;}.build-output p{color:#d4d4d4;}.build-output .build-command{color:#79b8f3;}.build-output .build-error{color:#ff8080;}.build-output .build-success{color:#a4d799;}.build-output .build-plan{color:#e7c57d;}.build-command-form{background:#101010;border-color:#444;}.build-command-form button{background:#285f96;}.build-results{background:#101010;border-color:#333;}.build-confirmation{background:#173323;color:#c1e9cb;padding:14px 18px;font-size:13px;}.build-autosave{display:block;padding:10px 18px;color:#a7a7a7;font-size:12px;}.build-suggested{display:block;padding:9px 12px;border:1px solid #3d3d3d;border-radius:6px;background:#0b0b0b;color:#a8d1ff;font:13px ui-monospace,monospace;overflow-wrap:anywhere;}.build-editor{background:#1e1e1e;border:1px solid #444;border-radius:10px;}.build-editor-titlebar{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #444;padding-bottom:14px;margin-bottom:16px;}.build-editor-titlebar h2{font-size:19px;margin:0;}.build-editor-titlebar span{font-size:12px;color:#9eabc0;}.build-code-surface{position:relative;height:340px;border:1px solid #464647;border-radius:6px;margin-top:10px;overflow:hidden;background:#101010;}.build-code-surface #build-code-highlight,.build-code-surface #build-editor-text{position:absolute;inset:0;width:100%;height:100%;min-height:0;box-sizing:border-box;margin:0;padding:14px;border:0;border-radius:0;font:16px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:normal;tab-size:2;white-space:pre;overflow:auto;overflow-wrap:normal;word-break:normal;resize:none;}.build-code-surface #build-code-highlight{color:#d4d4d4;pointer-events:none;scrollbar-width:none;}.build-code-surface #build-editor-text{background:transparent!important;color:transparent!important;-webkit-text-fill-color:transparent;caret-color:#fff;}.build-code-surface textarea::selection{background:#264f7880;}.build-token-string{color:#ce9178;}.build-token-keyword{color:#569cd6;}.build-token-number{color:#b5cea8;}.build-token-comment{color:#6a9955;}#build-editor-status[data-level=error]{color:#ff9292;}#build-editor-status[data-level=ok]{color:#9bd89e;}.build-mobile-tabs{background:#181818;}.build-mobile-tabs button{background:#252526;border-color:#494949;}.build-lab details:not([open])>.build-action-buttons{display:none;}@media(max-width:760px){.build-output{height:280px;}.build-code-surface{height:300px;}.build-lab-top{padding:18px;}.build-lab h2{font-size:23px;}}
 /* The active prompt is part of the terminal scrollback, not a separate input bar. */
 .build-terminal-screen{height:410px;overflow:auto;overscroll-behavior:contain;background:#050505;padding:12px 6px;cursor:text;border:0;outline-offset:3px;}.build-terminal-screen .build-output{height:auto;min-height:0;overflow:visible;white-space:pre-wrap;}.build-terminal-screen .build-output p{margin:0 0 5px;}.build-terminal-screen .build-command-form{background:transparent;border:0;border-radius:0;margin:0;padding:0;gap:8px;min-height:32px;align-items:baseline;flex-wrap:wrap;}.build-terminal-screen .build-command-form label{color:#79c9ae;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;}.build-terminal-screen .build-command-form input{flex:1 1 140px;min-width:80px;padding:0!important;font:16px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;outline:0;min-height:30px;caret-color:#eee;}.build-terminal-screen:focus-within{box-shadow:inset 2px 0 #3d719a;}.build-terminal-title{border-bottom:1px solid #303030;padding-bottom:10px;}.build-terminal-title>span:first-child{font-size:11px;letter-spacing:1px;color:#ddd;}.build-files h3{font-size:11px;letter-spacing:1px;color:#bbb;}.build-terminal{padding:14px;}.build-console-note{font:11px/1.6 ui-monospace,monospace;color:#727272!important;margin:8px 0 0!important;}
@@ -4949,14 +5052,14 @@ window.LinformBuild=Object.freeze({CodeLabTerraform,Workspace,ROOT,tokens,TEMPLA
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),host=$('premium-build-host');if(!host)return;
-const {projects,newProject,portfolioZip}=window.LinformBuild;
+const {projects,newProject,portfolioZip,resourceExampleCode}=window.LinformBuild;
 host.innerHTML=`<section class="build-lab" id="premium-build-lab" data-panel="terminal" aria-labelledby="build-title" hidden>
 <div class="build-lab-top"><h2 id="build-title">Premium Build Lab</h2><span class="build-cost">Simulation · $0 cloud charges</span></div>
 <div class="build-launcher"><label for="build-project">Project workspace</label><select id="build-project">${Object.entries(projects).map(([id,p])=>'<option value="'+id+'">'+p.name+'</option>').join('')}</select><button class="button secondary" id="build-launch" type="button">Open project</button></div>
 <details class="build-coach"><summary>Guides &amp; examples</summary><label for="build-track">Choose a path <select id="build-track"><option value="full">Build &amp; version a project</option><option value="linux">Linux file essentials</option><option value="git">Git change workflow</option><option value="terraform">Terraform lifecycle</option><option value="python">Run a Python script</option><option value="docker">Container lifecycle</option><option value="kubernetes">Kubernetes troubleshooting</option></select></label><div class="build-template-tools"><label for="build-template">Start from an example <select id="build-template"><option value="ec2">AWS EC2 instance</option><option value="network">AWS network + server</option><option value="storage">AWS S3 storage</option><option value="gcp">Google Cloud Storage</option><option value="azure">Azure group + storage</option><option value="azure_network">Azure virtual network + subnet</option><option value="azure_security">Azure security group</option><option value="azure_compute">Azure App Service plan</option></select></label><button type="button" id="build-load-template">Load example</button><button type="button" id="build-edit-main">Edit main.tf</button></div><div class="build-coach-row"><div><strong id="build-task"></strong><p id="build-task-detail"></p></div><code id="build-suggested" class="build-suggested"></code></div><div class="build-steps" id="build-steps"></div></details>
 <div class="build-mobile-tabs" role="tablist" aria-label="Workspace panels"><button type="button" role="tab" id="build-tab-terminal" aria-selected="true" aria-controls="build-terminal-panel">Terminal</button><button type="button" role="tab" id="build-tab-files" aria-selected="false" aria-controls="build-files-panel">Files</button><button type="button" role="tab" id="build-tab-results" aria-selected="false" aria-controls="build-results-panel">Results</button></div>
 <div class="build-panels"><aside class="build-files" id="build-files-panel"><h3>EXPLORER</h3><p id="build-folder"></p><div class="build-file-list" id="build-file-list"></div><button class="button secondary" id="build-new" type="button">New file</button></aside>
-<div class="build-session"><div class="build-terminal" id="build-terminal-panel"><div class="build-terminal-title"><span>TERMINAL</span><button class="button secondary" id="build-portfolio" type="button">Export portfolio ZIP</button></div><details class="build-project-instructions" id="build-project-instructions"><summary id="build-project-title">Project steps</summary><ol id="build-project-steps"></ol></details><div class="build-terminal-screen" id="build-terminal-screen" aria-label="Interactive terminal"><div class="build-output" id="build-output" role="log" aria-label="Terminal output" tabindex="0"></div><form class="build-command-form" id="build-form"><label for="build-input" id="build-inline-prompt">student:~/linform $</label><input id="build-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" placeholder="Type a command" enterkeyhint="go" inputmode="text" maxlength="2000"></form></div></div>
+<div class="build-session"><div class="build-terminal" id="build-terminal-panel"><div class="build-terminal-title"><span>TERMINAL</span><button class="button secondary" id="build-portfolio" type="button">Export portfolio ZIP</button></div><details class="build-project-instructions" id="build-project-instructions"><summary id="build-project-title">Project steps</summary><ol id="build-project-steps"></ol><details id="build-project-reference" hidden><summary>Resource examples</summary><div id="build-project-examples"></div></details></details><div class="build-terminal-screen" id="build-terminal-screen" aria-label="Interactive terminal"><div class="build-output" id="build-output" role="log" aria-label="Terminal output" tabindex="0"></div><form class="build-command-form" id="build-form"><label for="build-input" id="build-inline-prompt">student:~/linform $</label><input id="build-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" placeholder="Type a command" enterkeyhint="go" inputmode="text" maxlength="2000"></form></div></div>
 <details class="build-terraform-actions"><summary>Terraform actions</summary><div class="build-action-buttons"><button type="button" id="build-tf-init">1. Init</button><button type="button" id="build-tf-validate">2. Validate</button><button type="button" id="build-tf-plan">3. Preview plan</button><button type="button" id="build-tf-apply">4. Apply</button><button type="button" id="build-tf-confirm" hidden>Confirm practice apply</button><button type="button" id="build-tf-cancel" hidden>Cancel</button></div></details><div class="build-confirmation" id="build-confirmation" hidden><span>Review the plan above, then type <code>yes</code> to apply or <code>no</code> to cancel.</span></div><div class="build-results" id="build-results-panel"><div class="build-visual-section"><h3>WORKSPACE MAP</h3><div id="build-visual-map"></div></div><div><h3>RESOURCES</h3><p id="build-resource-summary" role="status"></p><div id="build-state" class="build-state"></div></div><div><h3>GIT CHANGES</h3><pre class="build-git-status" id="build-git-status"></pre></div></div></div></div>
 <details class="build-toolbar"><summary>Workspace tools</summary><div class="build-action-buttons"><button type="button" id="build-export">Download backup</button><button type="button" id="build-import">Restore backup</button><input type="file" id="build-import-file" accept=".json,application/json" hidden><button type="button" id="build-reset">Reset workspace</button></div></details><p id="build-save-status" class="build-autosave" role="status" hidden></p>
 </section><dialog class="build-editor" id="build-editor" aria-labelledby="build-editor-title"><div class="build-editor-titlebar"><h2 id="build-editor-title">Linform Code</h2><span id="build-editor-language">Plain text</span></div><label for="build-editor-name">File name or path</label><input id="build-editor-name" maxlength="180"><label for="build-editor-text">File contents</label><div class="build-code-surface"><pre id="build-code-highlight" aria-hidden="true"></pre><textarea id="build-editor-text" wrap="off" spellcheck="false" autocapitalize="off" maxlength="12000" aria-label="Code editor"></textarea></div><p id="build-editor-status" role="status"></p><div class="build-editor-actions"><button type="button" class="button" id="build-editor-save">Save file</button><button type="button" class="button secondary" id="build-editor-cancel">Cancel</button></div></dialog>`;
@@ -5082,6 +5185,14 @@ function openWorkspace(id){
  $('build-project-instructions').open=false;
  $('build-project-title').textContent=id==='custom'?'Project steps':project.name+' · Steps';
  $('build-project-steps').replaceChildren(...project.steps.map(instruction=>text('li',instruction)));
+ $('build-project-reference').hidden=!project.examples;
+ $('build-project-reference').open=false;
+ $('build-project-examples').replaceChildren(...(project.examples||[]).map(example=>{
+  const detail=text('details','');
+  detail.append(text('summary',example[0]),text('pre',resourceExampleCode(example)));
+  return detail;
+ }));
+ if(project.examples)$('build-project-instructions').open=true;
  $('build-output').replaceChildren();
  let failed=false;
  try{
@@ -5287,101 +5398,26 @@ linux:[
  shell('Go back up','cd ..','Moves to the parent directory.'),
  shell('Find files by name','find . -name notes.txt','Searches the current folder and its subfolders for notes.txt.'),
  ]};
-const awsExamples=[
- ['VPC','aws_vpc','lab',{cidr_block:'"10.0.0.0/16"'},'', 'Set the IPv4 address range for your VPC.'],
- ['Public subnet','aws_subnet','public',{vpc_id:'aws_vpc.lab.id',cidr_block:'"10.0.1.0/24"',map_public_ip_on_launch:'true'},'', 'The route table gives the subnet a path to the internet. The instance also needs a public IP.'],
- ['Private subnet','aws_subnet','private',{vpc_id:'aws_vpc.lab.id',cidr_block:'"10.0.2.0/24"',map_public_ip_on_launch:'false'},'', 'Use this subnet for resources that need to stay private. This lab leaves it empty.'],
- ['Internet gateway','aws_internet_gateway','lab',{vpc_id:'aws_vpc.lab.id'},'', 'Attach the gateway to the same VPC as your subnets.'],
- ['Public route table','aws_route_table','public',{vpc_id:'aws_vpc.lab.id'},`  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.lab.id
-  }
-`,'Send default IPv4 traffic to the internet gateway.'],
- ['Public subnet association','aws_route_table_association','public',{subnet_id:'aws_subnet.public.id',route_table_id:'aws_route_table.public.id'},'', 'Apply the public route table to the public subnet.'],
- ['Private route table','aws_route_table','private',{vpc_id:'aws_vpc.lab.id'},'', 'Keep the VPC’s local route and skip a default internet route.'],
- ['Private subnet association','aws_route_table_association','private',{subnet_id:'aws_subnet.private.id',route_table_id:'aws_route_table.private.id'},'', 'Associate the private subnet with its private route table.'],
- ['Web security group','aws_security_group','web',{name:'"linform-web"',description:'"Allow HTTP and restricted SSH"',vpc_id:'aws_vpc.lab.id'},`  ingress {
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["203.0.113.10/32"]
-  }
-
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-`,'Allow public HTTP and restrict SSH to one IP. Replace the example SSH CIDR with your own IP and /32 in a real AWS account.'],
- ['EC2 web instance','aws_instance','web',{ami:'"ami-linform-demo"',instance_type:'"t3.micro"',subnet_id:'aws_subnet.public.id',associate_public_ip_address:'true',vpc_security_group_ids:'[aws_security_group.web.id]',depends_on:'[aws_route_table_association.public]',user_data:JSON.stringify('#!/bin/bash\ndnf install -y httpd\nprintf "Hello from Linform\\n" > /var/www/html/index.html\nsystemctl enable --now httpd\n')},'', 'Place EC2 in the public subnet and attach the security group. The startup script is for Amazon Linux 2023. In a real AWS account, provide a valid AMI ID for the region and specify an existing EC2 key pair for SSH.'],
-];
-const azureGroup={resource_group_name:'azurerm_resource_group.lab.name',location:'azurerm_resource_group.lab.location'};
-const azureExamples=[
- ['Resource group','azurerm_resource_group','lab',{name:'"linform-lab-rg"',location:'var.location'}],
- ['Virtual network','azurerm_virtual_network','lab',{name:'"linform-vnet"',...azureGroup,address_space:'[local.vnet_cidr]'}],
- ['Application subnet','azurerm_subnet','app',{name:'"app"',resource_group_name:azureGroup.resource_group_name,virtual_network_name:'azurerm_virtual_network.lab.name',address_prefixes:'["10.20.1.0/24"]'}],
- ['Data subnet','azurerm_subnet','data',{name:'"data"',resource_group_name:azureGroup.resource_group_name,virtual_network_name:'azurerm_virtual_network.lab.name',address_prefixes:'["10.20.2.0/24"]'}],
- ['Route table','azurerm_route_table','app',{name:'"app-routes"',...azureGroup}],
- ['Block default outbound route','azurerm_route','no_internet',{name:'"block-internet"',resource_group_name:azureGroup.resource_group_name,route_table_name:'azurerm_route_table.app.name',address_prefix:'"0.0.0.0/0"',next_hop_type:'"None"'}],
- ['Subnet route table association','azurerm_subnet_route_table_association','app',{subnet_id:'azurerm_subnet.app.id',route_table_id:'azurerm_route_table.app.id'}],
- ['Network security group','azurerm_network_security_group','app',{name:'"app-nsg"',...azureGroup}],
- ['Subnet security group association','azurerm_subnet_network_security_group_association','app',{subnet_id:'azurerm_subnet.app.id',network_security_group_id:'azurerm_network_security_group.app.id'}],
- ['Network interface','azurerm_network_interface','app',{name:'"app-nic"',...azureGroup},'  ip_configuration {\n    name = "private"\n    subnet_id = azurerm_subnet.app.id\n    private_ip_address_allocation = "Dynamic"\n  }\n'],
- ['Linux virtual machine','azurerm_linux_virtual_machine','app',{name:'"linform-app"',...azureGroup,size:'var.vm_size',admin_username:'"azureuser"',disable_password_authentication:'true',network_interface_ids:'[azurerm_network_interface.app.id]'},'  admin_ssh_key {\n    username = "azureuser"\n    public_key = var.ssh_public_key\n  }\n  os_disk {\n    caching = "ReadWrite"\n    storage_account_type = "Standard_LRS"\n  }\n  source_image_reference {\n    publisher = "Canonical"\n    offer = "0001-com-ubuntu-server-jammy"\n    sku = "22_04-lts-gen2"\n    version = "latest"\n  }\n'],
- ['Storage account','azurerm_storage_account','lab',{name:'"linformarchitecturelab"',...azureGroup,account_tier:'"Standard"',account_replication_type:'"LRS"',allow_nested_items_to_be_public:'false'}],
- ['Private Blob container','azurerm_storage_container','artifacts',{name:'"artifacts"',storage_account_id:'azurerm_storage_account.lab.id',container_access_type:'"private"'}],
-];
-const googleExamples=[
- ['Virtual private cloud','google_compute_network','lab',{name:'"linform-practice-vpc"',auto_create_subnetworks:'false'}],
- ['Application subnet','google_compute_subnetwork','app',{name:'"linform-apps"',ip_cidr_range:'local.subnet_cidr',region:'"us-central1"',network:'google_compute_network.lab.id'}],
- ['Compute Engine VM','google_compute_instance','app',{name:'"linform-app"',machine_type:'var.machine_type',zone:'"us-central1-a"'},'  boot_disk {\n    initialize_params {\n      image = "debian-cloud/debian-12"\n    }\n  }\n  network_interface {\n    subnetwork = google_compute_subnetwork.app.id\n  }\n'],
- ['Private Cloud Storage bucket','google_storage_bucket','artifacts',{name:'var.bucket_name',location:'"US-CENTRAL1"',uniform_bucket_level_access:'true',public_access_prevention:'"enforced"'}],
-];
 const awsFiles=lessons.terraform;
-const [basicEc2]=tf.TEMPLATES.ec2.code.trim().split('\n\n');
-const basicEc2Example=['Basic EC2 instance',null,null,null,null,'For this standalone exercise, use the block in main.tf and set the AWS region in versions.tf. A real deployment needs a valid AMI and a default VPC and subnet.',basicEc2];
 const projectFiles={
  aws:awsFiles,
  azure:[
-  write('Build an Azure network, VM and storage','main.tf','Start with the resource group, then follow the resource menu in order.','The Linux VM uses a private network interface. The route table blocks outbound internet access from the app subnet.'),
-  write('Set the region, VM size and public key','variables.tf',`variable "location" {
+  write('Build an Azure network','main.tf','Start with the resource group, then add the virtual network and subnet.','Use variables.tf for the region and locals.tf for the VNet CIDR.'),
+  write('Set the region','variables.tf',`variable "location" {
   type    = string
   default = "eastus"
-}
-
-variable "vm_size" {
-  type    = string
-  default = "Standard_B2s"
-}
-
-variable "ssh_public_key" {
-  type    = string
-  default = "SIMULATED_PUBLIC_KEY"
-}`,'For real Azure, provide a valid SSH public key. Keep your private key outside the lab.'),
+}`,'The resource group uses this region.'),
   write('Set the network CIDR','locals.tf','locals {\n  vnet_cidr = "10.20.0.0/16"\n}','The virtual network uses this CIDR.'),
-  write('Print the VM ID','outputs.tf','output "vm_id" {\n  value = azurerm_linux_virtual_machine.app.id\n}','Run terraform output after applying the VM.'),
+  write('Print the subnet ID','outputs.tf','output "subnet_id" {\n  value = azurerm_subnet.app.id\n}','Run terraform output after applying.'),
   write('Configure AzureRM','versions.tf','terraform {\n  required_version = ">= 1.4.0"\n}\n\nprovider "azurerm" {\n  features {}\n}','For a real project, set your subscription and authenticate outside Terraform.'),
-  write('Set the VM size','terraform.tfvars','vm_size = "Standard_B2s"','Try a different Azure VM size after your first apply.'),
+  write('Set the region','terraform.tfvars','location = "eastus"','This value overrides the region default in variables.tf.'),
  ],
  gcp:[
-  write('Build a Google Cloud network, VM and bucket','main.tf','Start with the VPC, add the subnet and VM, then add the bucket.','The VM uses an internal IP. The bucket has uniform access and public access prevention.'),
-  write('Set the machine type and bucket name','variables.tf',`variable "machine_type" {
+  write('Build a Google Cloud network and VM','main.tf','Start with the VPC, then add the subnet and VM.','The VM uses an internal IP.'),
+  write('Set the machine type','variables.tf',`variable "machine_type" {
   type    = string
   default = "e2-micro"
-}
-
-variable "bucket_name" {
-  type    = string
-  default = "linform-practice-artifacts"
-}`,'Choose a globally unique bucket name for a real project.'),
+}`,'The VM reads this input.'),
   write('Set the subnet CIDR','locals.tf','locals {\n  subnet_cidr = "10.30.1.0/24"\n}','The application subnet uses this CIDR.'),
   write('Print the VM ID','outputs.tf','output "vm_id" {\n  value = google_compute_instance.app.id\n}','Run terraform output after applying the VM.'),
   write('Configure the Google provider','versions.tf','terraform {\n  required_version = ">= 1.4.0"\n}\n\nprovider "google" {\n  project = "linform-practice-demo"\n  region  = "us-central1"\n}','Replace the example project ID when deploying to your own Google Cloud project.'),
@@ -5389,14 +5425,14 @@ variable "bucket_name" {
  ],
 };
 const projects={
- aws:{title:'AWS · VPC and EC2',resources:[...awsExamples,basicEc2Example]},
- azure:{title:'Microsoft Azure · Network, VM and storage',resources:azureExamples},
- gcp:{title:'Google Cloud · Network, VM and storage',resources:googleExamples},
+ aws:{title:'AWS · VPC, subnet and EC2 basics',resources:tf.freeTerraformExamples.aws},
+ azure:{title:'Microsoft Azure · Network basics',resources:tf.freeTerraformExamples.azure},
+ gcp:{title:'Google Cloud · Network and VM basics',resources:tf.freeTerraformExamples.gcp},
 };
 const projectCommands=[
  ['Validate and save a plan','terraform init\nterraform fmt\nterraform validate\nterraform plan -out=architecture.tfplan\nterraform show architecture.tfplan','Run each command separately. Review the saved plan before applying it.'],
  ['Apply and inspect state','terraform apply architecture.tfplan\nterraform state list\nterraform show','Compare the addresses and dependencies in Applied resources with your configuration.'],
- ['Make and review a change','terraform plan\nterraform apply\nterraform state list','Change the instance size in your project files, then review the simulated change. Type yes at the apply confirmation.'],
+ ['Make and review a change','terraform plan\nterraform apply\nterraform state list','Change a setting in a resource or input file, then review the simulated change. Type yes at the apply confirmation.'],
  ['Destroy and verify','terraform destroy\nterraform state list','Review the destruction plan and type yes. The final state list should be empty.'],
 ];
 const projectPicker=el('code-tf-project-choice'), filePicker=el('code-tf-file-choice'), resourcePicker=el('code-tf-resource-choice');
@@ -5433,11 +5469,11 @@ function showTerraformReference(){
  }
  el('code-example-title').textContent=example?example[0]:lesson.title;
  el('code-task').textContent=example
-  ? (example===basicEc2Example?'Use this block for a standalone EC2 exercise. It is an alternative to the EC2 web instance block.':'Add this block to main.tf. Keep the blocks you already wrote.')
+  ? (!example[1]?'Add this block to main.tf to practice launching a basic EC2 instance.':'Add this block to main.tf. Keep the blocks you already wrote.')
   : (lesson.file==='main.tf'?'Use the resource menu to build main.tf.':'Type this example in '+lesson.file+'.');
- el('code-explanation').textContent=example?(example[5]||(example[1]==='azurerm_linux_virtual_machine'?'Set ssh_public_key in variables.tf. The example uses a simulator placeholder.':'Add any resource blocks referenced here.')):lesson.explain;
+ el('code-explanation').textContent=example?(example[5]||'Add any resource blocks referenced here.'):lesson.explain;
  el('code-example-text').textContent=example
-  ? example[6]||'resource "'+example[1]+'" "'+example[2]+'" {\n'+Object.entries(example[3]).map(([key,value])=>'  '+key+' = '+value+'\n').join('')+(example[4]||'')+'}'
+  ? tf.resourceExampleCode(example)
   : lesson.text;
  selectFile(example?'main.tf':lesson.file);
 }
@@ -5476,6 +5512,7 @@ function updateLineNumbers(){
 }
 function renderTerraformResources(){
  const resources=Object.entries(engine.state.resources), addresses=new Set(resources.map(([address])=>address));
+ el('code-tf-next').hidden=!resources.length;
  el('code-tf-summary').textContent=resources.length
   ? engine.current+' workspace · '+resources.length+' simulated resource'+(resources.length===1?'':'s')+' in state'
   : engine.current+' workspace · No applied resources. Run terraform apply to populate this view.';
@@ -5500,7 +5537,7 @@ function loadTerraformProject(){
  const project=projectPicker.value;
  const draft=project==='aws'?saved.tf:saved.tfProjects?.[project];
  files=Object.fromEntries(names.map(name=>[name,typeof draft?.[name]==='string'?draft[name]:'']));
- if(!terraformEngines.has(project))terraformEngines.set(project,new tf.CodeLabTerraform());
+ if(!terraformEngines.has(project))terraformEngines.set(project,new tf.CodeLabTerraform(project));
  engine=terraformEngines.get(project);
  finishedBuilding=false;commandGuide.value='0';
  refreshProjectMenus();
@@ -5539,6 +5576,7 @@ function refresh(clear=false){
  activePythonSample=null;
  el('code-file-reference').hidden=el('code-terminal-reference').hidden=!t;
  el('code-tf-menus').hidden=el('code-tf-run-controls').hidden=!t;
+ if(!t)el('code-tf-next').hidden=true;
  el('code-example').closest('.lf-workbench-top').hidden=t;
  el('code-tf-command-example').hidden=!finishedBuilding;
  el(!t?'code-example-home':ex.file?'code-file-reference':'code-terminal-reference').append(el('code-reference'));
