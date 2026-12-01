@@ -5231,41 +5231,16 @@ python:[
  },
 ],
 terraform:[
- write('Build the network and web server','main.tf','Select each resource under Build your AWS infrastructure. Add its full block to this file.','Start with the VPC and work down the list. Keep the public and private subnets and route table associations in separate blocks.'),
- write('Set your input variables','variables.tf',`variable "ami_id" {
-  type    = string
-  default = "ami-linform-demo"
-}
-
-variable "instance_type" {
-  type    = string
-  default = "t3.micro"
-}
-
-variable "ssh_cidr" {
-  type    = string
-  default = "203.0.113.10/32"
-}`,'For a real account, choose an Amazon Linux 2023 AMI in the provider region and use your own IP address with /32 for SSH. The lab uses placeholders.'),
- write('Name your network and subnets','locals.tf',`locals {
-  vpc_cidr     = "10.0.0.0/16"
-  public_cidr  = "10.0.1.0/24"
-  private_cidr = "10.0.2.0/24"
-}`,'The VPC and subnet blocks reference these shared CIDR values.'),
- write('Expose your IDs','outputs.tf',`output "vpc_id" {
-  value = aws_vpc.lab.id
-}
-
-output "public_subnet_id" {
-  value = aws_subnet.public.id
-}
-
-output "private_subnet_id" {
-  value = aws_subnet.private.id
-}
-
-output "web_instance_id" {
-  value = aws_instance.web.id
-}`,'Run terraform output after applying to inspect the IDs.'),
+ write('Declare your resources','main.tf','# Add resource blocks here.','Use Build your cloud infrastructure for complete AWS resource examples.'),
+ write('Declare an input','variables.tf',`variable "project_name" {
+  default = "my-project"
+}`,'Declare an input and give it a default value. Reference it with var.project_name.'),
+ write('Define a local value','locals.tf',`locals {
+  name = var.project_name
+}`,'Use local.name to reuse this value within your configuration.'),
+ write('Show a value','outputs.tf',`output "project_name" {
+  value = local.name
+}`,'Run terraform output after applying to see this value.'),
  write('Set the Terraform version and AWS region','versions.tf',`terraform {
   required_version = ">= 1.4.0"
 }
@@ -5273,8 +5248,7 @@ output "web_instance_id" {
 provider "aws" {
   region = "us-east-1"
 }`,'The browser simulates the AWS provider. The region is for the Terraform configuration.'),
- write('Set environment-specific values','terraform.tfvars',`instance_type = "t3.micro"
-ssh_cidr      = "203.0.113.10/32"`,'A real deployment needs a real AMI ID and your own SSH CIDR. Use the documentation IP in this lab.'),
+ write('Set an input value','terraform.tfvars','project_name = "practice-project"','Set a value for an input declared in variables.tf. This value overrides the default.'),
 ],
 linux:[
  shell('Find your current folder','pwd','Prints the working directory: your starting point for relative paths.'),
@@ -5294,9 +5268,9 @@ linux:[
  shell('Find files by name','find . -name notes.txt','Searches the current folder and its subfolders for notes.txt.'),
  ]};
 const awsExamples=[
- ['VPC','aws_vpc','lab',{cidr_block:'local.vpc_cidr'},'', 'Create the isolated network using the CIDR from locals.tf.'],
- ['Public subnet','aws_subnet','public',{vpc_id:'aws_vpc.lab.id',cidr_block:'local.public_cidr',map_public_ip_on_launch:'true'},'', 'The route table gives the subnet a path to the internet. The instance also needs a public IP.'],
- ['Private subnet','aws_subnet','private',{vpc_id:'aws_vpc.lab.id',cidr_block:'local.private_cidr',map_public_ip_on_launch:'false'},'', 'Use this subnet for resources that need to stay private. This lab leaves it empty.'],
+ ['VPC','aws_vpc','lab',{cidr_block:'"10.0.0.0/16"'},'', 'Set the IPv4 address range for your VPC.'],
+ ['Public subnet','aws_subnet','public',{vpc_id:'aws_vpc.lab.id',cidr_block:'"10.0.1.0/24"',map_public_ip_on_launch:'true'},'', 'The route table gives the subnet a path to the internet. The instance also needs a public IP.'],
+ ['Private subnet','aws_subnet','private',{vpc_id:'aws_vpc.lab.id',cidr_block:'"10.0.2.0/24"',map_public_ip_on_launch:'false'},'', 'Use this subnet for resources that need to stay private. This lab leaves it empty.'],
  ['Internet gateway','aws_internet_gateway','lab',{vpc_id:'aws_vpc.lab.id'},'', 'Attach the gateway to the same VPC as your subnets.'],
  ['Public route table','aws_route_table','public',{vpc_id:'aws_vpc.lab.id'},`  route {
     cidr_block = "0.0.0.0/0"
@@ -5317,7 +5291,7 @@ const awsExamples=[
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = [var.ssh_cidr]
+    cidr_blocks = ["203.0.113.10/32"]
   }
 
   egress {
@@ -5326,8 +5300,8 @@ const awsExamples=[
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
   }
-`,'Allow public HTTP and restrict SSH to a single administrator IP.'],
- ['EC2 web instance','aws_instance','web',{ami:'var.ami_id',instance_type:'var.instance_type',subnet_id:'aws_subnet.public.id',associate_public_ip_address:'true',vpc_security_group_ids:'[aws_security_group.web.id]',depends_on:'[aws_route_table_association.public]',user_data:JSON.stringify('#!/bin/bash\ndnf install -y httpd\nprintf "Hello from Linform\\n" > /var/www/html/index.html\nsystemctl enable --now httpd\n')},'', 'Place EC2 in the public subnet and attach the security group. The startup script is for Amazon Linux 2023. To use SSH in a real account, also specify an existing EC2 key pair.'],
+`,'Allow public HTTP and restrict SSH to one IP. Replace the example SSH CIDR with your own IP and /32 in a real AWS account.'],
+ ['EC2 web instance','aws_instance','web',{ami:'"ami-linform-demo"',instance_type:'"t3.micro"',subnet_id:'aws_subnet.public.id',associate_public_ip_address:'true',vpc_security_group_ids:'[aws_security_group.web.id]',depends_on:'[aws_route_table_association.public]',user_data:JSON.stringify('#!/bin/bash\ndnf install -y httpd\nprintf "Hello from Linform\\n" > /var/www/html/index.html\nsystemctl enable --now httpd\n')},'', 'Place EC2 in the public subnet and attach the security group. The startup script is for Amazon Linux 2023. In a real AWS account, provide a valid AMI ID for the region and specify an existing EC2 key pair for SSH.'],
 ];
 const azureGroup={resource_group_name:'azurerm_resource_group.lab.name',location:'azurerm_resource_group.lab.location'};
 const azureExamples=[
@@ -5353,7 +5327,7 @@ const googleExamples=[
 ];
 const awsFiles=lessons.terraform;
 const [basicEc2]=tf.TEMPLATES.ec2.code.trim().split('\n\n');
-const basicEc2Example=['Basic EC2 instance',null,null,null,null,'Use versions.tf for the AWS region. For this standalone exercise, skip the full project’s outputs.tf. A real deployment needs a valid AMI and a default VPC and subnet.',basicEc2];
+const basicEc2Example=['Basic EC2 instance',null,null,null,null,'For this standalone exercise, use the block in main.tf and set the AWS region in versions.tf. A real deployment needs a valid AMI and a default VPC and subnet.',basicEc2];
 const projectFiles={
  aws:awsFiles,
  azure:[
