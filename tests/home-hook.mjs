@@ -8,6 +8,8 @@ assert.match(hero,/Start the free Terraform lab/);
 assert.match(hero,/href="#code-terraform"/);
 assert.doesNotMatch(hero,/Cloud consulting/);
 assert.match(html,/<article class="premium-tier-card premium-tier-featured" id="premium-career-option"/);
+assert.match(html,/<p class="premium-tier-pitch">Build more cloud resources than the free tier with \$0 cloud charges/);
+assert.match(html,/<li>Request a project tailored to your career goal\.<\/li>/);
 assert.match(html,/Preview the AWS web server project/);
 assert.match(html,/id="linform-build-ui"/);
 assert.match(html,/id="linform-terraform-engine"/);
