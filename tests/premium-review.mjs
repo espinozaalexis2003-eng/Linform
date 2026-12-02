@@ -5,7 +5,7 @@ class Element{
  replaceChildren(...items){this.children=[...items];this.textContent=''}focus(){this.focused=true}remove(){this.removed=true}
  showModal(){this.open=true}close(){this.open=false;this.handlers.close?.()}click(){return this.handlers.click?.()}
 }
-const html=fs.readFileSync(process.argv[2]||'index.html','utf8'),helper=html.slice(html.indexOf(' function appendPracticeCases('),html.indexOf(' function clearPrivate(){'));
+const html=fs.readFileSync(process.argv[2]||'index.html','utf8'),helper=html.slice(html.indexOf(' function appendPracticeCases('),html.indexOf(' function clearPrivate('));
 const node=(tag,text)=>new Element(tag,text),saved=new Map();
 const context=vm.createContext({node,account:{identity:()=> 'fixture-member'},localStorage:{getItem:k=>saved.get(k)||null,setItem:(k,v)=>saved.set(k,v)},makeCodeBlock:code=>node('pre',code),generation:3,purchased:true});vm.runInContext(helper,context);
 const exam={title:'Fixture quiz',questions:Array.from({length:12},(_,i)=>({domain:'Fixture',question:'Question '+i,options:['A','B','C','D'],answer:i%4,explanation:'Reason '+i}))};
