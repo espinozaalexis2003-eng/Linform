@@ -667,10 +667,12 @@ footer { flex-wrap: wrap; gap: 18px; }
 .build-results h3 + p { margin-top:8px; }
 @media(pointer:coarse){.site-view :is(h1,h2)[tabindex="-1"]:focus:not(:focus-visible){outline:none}}
 /* Cloud Brief */
-.brief-hero,.brief-story{border:1px solid #454779;border-radius:18px;background:#111a2e;padding:clamp(20px,4vw,38px)}
-.brief-hero{background:radial-gradient(ellipse at top right,#352661,transparent 65%),#111a2e}
+.brief-hero,.brief-preview,.brief-story{border:1px solid #454779;border-radius:18px;background:#111a2e;padding:clamp(20px,4vw,38px)}
+.brief-hero,.brief-preview{background:radial-gradient(ellipse at top right,#352661,transparent 65%),#111a2e}
 .brief-hero h1{font-size:clamp(40px,7vw,78px);margin:8px 0}
-.brief-story h2{font-size:clamp(22px,3vw,30px);margin:8px 0}
+.brief-preview{margin:22px 0;display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.brief-preview h2,.brief-story h2{font-size:clamp(22px,3vw,30px);margin:8px 0}
+.brief-preview p{margin:0}
 .brief-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
 .brief-story{display:flex;flex-direction:column;padding:clamp(18px,2.3vw,30px)}
 .brief-story h3{font-size:15px;color:#c7bbff;margin:14px 0 3px}
@@ -711,8 +713,8 @@ footer { flex-wrap: wrap; gap: 18px; }
 
 <body>
 <div class="container">
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Linform home">
+  <header>
+    <a class="brand" href="#" aria-label="Linform home">
       Linform
       <svg class="linform-brand-mark" viewBox="0 0 60 40" fill="none" aria-hidden="true">
         <defs><linearGradient id="linform-header-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#f4cd7b"/><stop offset="1" stop-color="#c68c35"/></linearGradient></defs>
@@ -724,12 +726,12 @@ footer { flex-wrap: wrap; gap: 18px; }
     </a>
 
     <nav aria-label="Main navigation">
-      <a href="#learn" data-view="learn">Learn</a>
-      <a href="#code" data-view="code">Labs</a>
-      <a href="#premium" data-view="premium">Premium</a>
+      <a href="#courses">Learn</a>
+      <a href="#linux-lab">Practice</a>
+      <a href="#about">About</a>
     </nav>
 
-    <a class="button header-account" href="#account">Sign in</a>
+    <a class="button" href="#courses">Start learning ↗</a>
   </header>
 
   <section class="hero" aria-labelledby="hero-title">
@@ -737,9 +739,9 @@ footer { flex-wrap: wrap; gap: 18px; }
     <div class="hook-copy">
       <span class="kicker">Hands-on practice for aspiring cloud engineers</span>
       <h1 id="hero-title">Build your first <span class="gradient">cloud portfolio project.</span></h1>
-      <p>Start with a free AWS Terraform lab. Then build a complete project, document how it works, and practice explaining it in an interview.</p>
+      <p>Start with a free AWS Terraform lab. See a finished AWS project and practice explaining how it works.</p>
     </div>
-    <div class="home-actions"><a class="button home-primary" href="#code-terraform">Start the free Terraform lab</a><a class="text-link" href="#aws-walkthrough">See a finished project</a></div>
+    <div class="home-actions"><a class="button home-primary" href="#code-terraform">Start the free Terraform lab</a><a class="text-link" href="#aws-walkthrough">See the finished example</a></div>
     </div>
     <figure class="hero-orbit" aria-label="Technologies you can learn on Linform">
       <div class="hero-orbit-core" aria-hidden="true"><svg viewBox="0 0 60 40" fill="none" aria-hidden="true">
@@ -778,16 +780,13 @@ footer { flex-wrap: wrap; gap: 18px; }
 
   <main>
     <section id="aws-project-walkthrough" class="section aws-walkthrough" aria-labelledby="aws-walkthrough-title">
-      <span class="kicker">AWS · Terraform · Portfolio example</span>
-      <h1 id="aws-walkthrough-title">Build an AWS web server you can explain</h1>
-      <p>This finished example comes from Linform’s browser simulator. It shows the architecture, the Terraform plan and one question you could get in an interview.</p>
+      <span class="kicker">Finished Terraform example</span>
+      <h1 id="aws-walkthrough-title">AWS web server</h1>
+      <p>An EC2 server in a public subnet, with a separate private subnet.</p>
       <div class="aws-walkthrough-actions">
-        <a class="button" href="#code-terraform">Start the free Terraform lab</a>
-        <a class="text-link" href="#premium">Build the full project with Premium</a>
+        <a class="button" href="#code-terraform">Try Terraform free</a>
       </div>
-
-      <h2>Architecture</h2>
-      <figure class="aws-walkthrough-diagram">
+      <figure class="aws-walkthrough-diagram" aria-label="AWS web server architecture">
         <div class="aws-diagram-gateway">Internet ↔ Internet gateway</div>
         <div class="aws-diagram-vpc">
           <strong>AWS VPC · 10.0.0.0/16</strong>
@@ -795,22 +794,20 @@ footer { flex-wrap: wrap; gap: 18px; }
             <div class="aws-diagram-subnet">
               <strong>Public subnet · 10.0.1.0/24</strong>
               <span>Route 0.0.0.0/0 → internet gateway</span>
-              <span>EC2 web server with a public IPv4 address</span>
-              <span>Security group allows HTTP on port 80</span>
+              <span>EC2 web server · Public IPv4</span>
+              <span>Security group · HTTP port 80</span>
             </div>
             <div class="aws-diagram-subnet">
               <strong>Private subnet · 10.0.2.0/24</strong>
               <span>Local VPC route only</span>
-              <span>Reserved for an internal workload</span>
             </div>
           </div>
         </div>
-        <figcaption>The public and private subnets use separate route tables.</figcaption>
       </figure>
 
-      <h2>Terraform plan</h2>
-      <p>Review the plan before applying. The complete example creates ten resources, including two route tables and their associations.</p>
-      <pre><code>$ terraform plan
+      <details class="aws-walkthrough-details">
+        <summary>Terraform plan · 10 resources</summary>
+        <pre><code>$ terraform plan
 [simulation]
 + aws_vpc.lab (create)
 + aws_subnet.public (create)
@@ -824,11 +821,13 @@ footer { flex-wrap: wrap; gap: 18px; }
 + aws_instance.web (create)
 
 Plan: 10 to add, 0 to change, 0 to destroy.</code></pre>
-      <p>After applying, run <code>terraform state list</code> to check which resources Terraform manages and <code>terraform graph</code> to inspect their dependencies.</p>
-
-      <h2>What makes the public subnet public?</h2>
-      <p>Its route table has a default IPv4 route to the internet gateway. The EC2 instance also needs a public IPv4 address and a security group that permits HTTP. The private subnet’s table has only the local VPC route.</p>
-      <p><a class="text-link" href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html">AWS documentation on internet gateways</a></p>
+      </details>
+      <details class="aws-walkthrough-details">
+        <summary>What makes a subnet public?</summary>
+        <p>It has a route to the internet gateway. For internet traffic to reach this web server, EC2 also needs a public IPv4 address and a security group that allows HTTP.</p>
+        <a class="text-link" href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html">AWS documentation</a>
+      </details>
+      <p class="small-note"><a class="text-link" href="#premium">Build the full project with Premium</a></p>
     </section>
     <section id="cloud-brief" class="section" aria-labelledby="cloud-brief-title">
       <div class="brief-hero">
@@ -856,7 +855,6 @@ Plan: 10 to add, 0 to change, 0 to destroy.</code></pre>
         </div>
         <p>Start with AWS, Azure, or Google Cloud. Follow the photo app through networking, compute, storage, and access. Then choose a role below to find your first Code Lab exercise.</p>
       </div>
-      <p class="learn-section-links"><a class="text-link" href="#certifications">Certifications</a><a class="text-link" href="#brief">Cloud Brief</a></p>
       <div class="course-grid" id="course-grid"></div>
 
       <aside class="career-guide career-paths" aria-labelledby="career-guide-title">
@@ -1094,16 +1092,16 @@ Plan: 10 to add, 0 to change, 0 to destroy.</code></pre>
     <div class="lf-workbench-heading"><div class="lf-workbench-top"><label for="code-example">Example</label><select id="code-example"></select><span id="code-progress"></span></div><span class="code-track-mark" aria-hidden="true"><svg data-code-mark="python" viewBox="0 0 24 24" focusable="false"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg><svg data-code-mark="terraform" viewBox="0 0 24 24" focusable="false"><path d="M1.44 0v7.575l6.561 3.79V3.787zm21.12 4.227l-6.561 3.791v7.574l6.56-3.787zM8.72 4.23v7.575l6.561 3.787V8.018zm0 8.405v7.575L15.28 24v-7.578z"/></svg><svg data-code-mark="linux" viewBox="0 0 24 24" focusable="false"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></svg><svg data-code-mark="git" viewBox="0 0 24 24" focusable="false"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></svg><svg data-code-mark="docker" viewBox="0 0 24 24" focusable="false"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg><svg data-code-mark="kubernetes" viewBox="0 0 24 24" focusable="false"><path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z"/></svg></span></div>
     <p class="small-note" id="code-tf-next" hidden>First resources applied. <a class="text-link" href="#premium">Build a full cloud project for your portfolio</a>.</p>
     <div id="code-tf-menus" hidden>
-      <label>Terraform project<select id="code-tf-project-choice"></select></label>
-      <label>Build your files<select id="code-tf-file-choice"></select></label>
-      <label>Build your cloud infrastructure<select id="code-tf-resource-choice"></select></label>
+      <label>Cloud<select id="code-tf-project-choice"></select></label>
+      <label>File<select id="code-tf-file-choice"></select></label>
+      <label>Resource example<select id="code-tf-resource-choice"></select></label>
     </div>
     <div class="lf-code-goal"><h2 id="code-example-title"></h2><p id="code-task"></p><div id="code-example-home"><div id="code-reference"><pre id="code-example-text" aria-label="What to type"></pre></div></div><p id="code-explanation"></p><div id="code-project-cases" hidden><label for="code-project-case">Project test input</label><select id="code-project-case"></select><p id="code-project-expected" class="small-note"></p></div><div class="lf-code-actions"><button class="button secondary" type="button" id="code-prev">← Back</button><button class="button secondary" type="button" id="code-next">Next example →</button></div></div>
     <div class="lf-code-panels">
       <div><div id="code-files" class="lf-code-actions" hidden><button type="button" class="button secondary" data-file="main.tf">main.tf</button><button type="button" class="button secondary" data-file="variables.tf">variables.tf</button><button type="button" class="button secondary" data-file="outputs.tf">outputs.tf</button><button type="button" class="button secondary" data-file="versions.tf">versions.tf</button><button type="button" class="button secondary" data-file="locals.tf">locals.tf</button><button type="button" class="button secondary" data-file="terraform.tfvars">terraform.tfvars</button></div><div id="code-linux-tools" hidden><p id="code-shell-tip" class="small-note"></p><div id="code-linux-files" class="small-note"></div></div><div id="code-file-reference" hidden></div><label id="code-file" for="code-editor">main.py</label><div id="code-editor-frame"><pre id="code-line-numbers" aria-hidden="true" hidden>1</pre><textarea id="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="12000" wrap="off"></textarea></div><p id="code-editor-help" class="small-note" hidden>Enter continues indentation. Tab inserts two spaces. Press Escape, then Tab to leave the editor.</p><details id="code-stdin"><summary>Script input (optional)</summary><label for="code-input-lines">One line per input() call</label><textarea id="code-input-lines" rows="2" maxlength="4000"></textarea></details><div class="lf-code-actions"><button class="button" type="button" id="code-run">Run Python</button><button class="button secondary" type="button" id="code-reset">Reset workspace</button><button class="button secondary" type="button" id="code-stop" hidden>Stop Python</button></div></div>
       <div><div id="code-terminal-reference" hidden></div><div id="code-tf-run-controls" hidden>
-        <button type="button" class="button secondary" id="code-tf-finish">Finish building</button>
-        <label id="code-tf-guide-label" hidden>Terraform command steps<select id="code-tf-guide"></select></label>
+        <button type="button" class="button secondary" id="code-tf-finish">Open terminal</button>
+        <label id="code-tf-guide-label" hidden>Command guide<select id="code-tf-guide"></select></label>
         <p id="code-tf-guide-note" class="small-note" hidden></p><pre id="code-tf-command-example" aria-label="Commands to type" hidden></pre>
       </div><label id="code-output-label" for="code-output">Output</label><div id="code-screen"><pre id="code-output" tabindex="0" aria-label="Code output">Run your code to see results.</pre><form id="code-command" hidden><label id="code-command-label" for="code-cli">Terminal command</label><input id="code-cli" autocomplete="off" spellcheck="false"><button class="button secondary" type="submit">Run command</button></form></div><p id="code-status" class="small-note" role="status"></p></div>
     </div>
@@ -1121,9 +1119,8 @@ Plan: 10 to add, 0 to change, 0 to destroy.</code></pre>
   <footer>
     <span class="brand">Linform</span>
     <span>© 2026 Linform · Founded by Alexis Espinosa</span>
-    <div class="footer-links" aria-label="More about Linform">
-      <a class="text-link" href="#about">About</a>
-      <a class="text-link" href="#consulting" data-consulting-link>Consulting</a>
+    <div class="footer-links" aria-label="Legal and contact links">
+      <a class="text-link" href="#consulting" data-consulting-link>Cloud consulting</a>
       <a class="text-link" href="#terms">Terms of use</a>
       <a class="text-link" href="#privacy">Privacy Policy</a>
       <a class="text-link" href="#contact">Contact</a>
@@ -3065,24 +3062,25 @@ No installation or cloud account needed.</pre></div>
 
 <style>
   .site-view[hidden] { display:none !important; }
-  .site-header { display:grid; grid-template-columns:1fr auto 1fr; gap:20px; }
-  .site-header .brand { justify-self:start; }
-  .site-header nav { justify-content:center; gap:4px; flex-wrap:nowrap; font-size:14px; }
-  .site-header nav a,.site-header .header-account { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 16px; border-radius:8px; white-space:nowrap; }
-  .site-header nav a:hover,.site-header nav a[aria-current] { color:#edf2ff; background:#253252; }
-  .site-header .header-account { justify-self:end; font-size:14px; }
-  .learn-section-links { display:flex; flex-wrap:wrap; gap:8px 20px; margin:0 0 14px; }
-  .learn-section-links a { display:inline-flex; align-items:center; min-height:44px; }
+  .site-header { display:grid; grid-template-columns:auto 1fr auto; gap:24px; }
+  .site-header nav { justify-content:center; gap:6px; flex-wrap:nowrap; }
+  .site-header nav a { padding:9px 12px; border-radius:7px; white-space:nowrap; }
+  .site-header nav a[aria-current="page"] { color:#edf2ff; background:#253252; }
+  .site-header .header-account { display:inline-flex; padding:10px 16px; font-size:13px; white-space:nowrap; }
   .site-view { min-height:55vh; }
   .site-view > .section:first-child { padding-top:40px; }
   .site-view #student-account { margin:35px 0; }
   .site-view #student-account h2 { font-size:34px; }
   .site-view #courses { border-bottom:0; }
-  @media(max-width:580px) {
-    .site-header { grid-template-columns:1fr auto; gap:8px 12px; padding:12px 0; }
-    .site-header nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-row:2; grid-column:1/-1; gap:4px; max-width:none; }
-    .site-header nav a { padding-inline:8px; }
-    .site-header .header-account { grid-column:2; grid-row:1; padding-inline:12px; }
+  @media(max-width:1000px) {
+    .site-header { grid-template-columns:1fr auto; gap:10px 16px; padding-top:16px; padding-bottom:16px; }
+    .site-header nav { grid-row:2; grid-column:1/-1; justify-content:flex-start; overflow-x:auto; max-width:100%; padding-bottom:3px; }
+    .site-header .header-account { grid-column:2; grid-row:1; }
+  }
+  @media(max-width:600px) {
+    .site-header nav { gap:2px; font-size:12px; }
+    .site-header nav a { padding:9px 10px; }
+    .site-header .header-account { font-size:12px; padding:9px 13px; }
     .site-view > .section:first-child { padding-top:24px; }
   }
 </style>
@@ -3091,9 +3089,16 @@ No installation or cloud account needed.</pre></div>
   const main = document.querySelector('main');
   const header = document.querySelector('header');
   const nav = document.querySelector('nav[aria-label="Main navigation"]');
-  const accountLink = header.querySelector('.header-account');
+  header.classList.add('site-header');
+  const oldHeaderAction = header.querySelector(':scope > .button');
+  if (oldHeaderAction) oldHeaderAction.remove();
+  const accountLink = document.createElement('a');
+  accountLink.className = 'button header-account';
+  accountLink.href = '#account';
+  accountLink.textContent = 'Sign in ↗';
+  header.append(accountLink);
   const views = {};
-  const names = {home:'Home','aws-walkthrough':'AWS web server walkthrough',learn:'Learn',brief:'Cloud Brief',practice:'Skills',code:'Labs',consulting:'Consulting',certifications:'Certifications',about:'About',contact:'Contact',premium:'Premium',account:'My account',terms:'Terms of use',privacy:'Privacy Policy'};
+  const names = {home:'Home','aws-walkthrough':'AWS web server walkthrough',learn:'Cloud',brief:'Cloud Brief',practice:'Skills',code:'Code',consulting:'Consulting',certifications:'Certifications',about:'About',contact:'Contact',premium:'Premium',account:'My account',terms:'Terms of use',privacy:'Privacy Policy'};
   for (const [key,name] of Object.entries(names)) {
     const view = document.createElement('div');
     view.id = 'view-' + key;
@@ -3110,7 +3115,11 @@ No installation or cloud account needed.</pre></div>
   homePath.setAttribute('aria-labelledby','home-path-title');
   homePath.innerHTML='<h2 id="home-path-title">From your first lab to your portfolio</h2><ol><li><strong>Practice for free</strong><p>Write Terraform in your browser and apply your first simulated AWS resources.</p></li><li><strong>Build a complete project</strong><p>Use Premium’s guided AWS web server project to connect networking, routing, security and EC2.</p></li><li><strong>Show what you built</strong><p>Export your project files and architecture summary. Explain a problem you solved and why your design works.</p></li></ol>';
   views.home.append(homePath);
-  views.learn.append(document.getElementById('courses'));
+  const briefPreview=document.createElement('aside');
+  briefPreview.className='brief-preview';
+  briefPreview.innerHTML='<div><span class="kicker">Cloud Brief · November 30</span><h2>Three updates to put into practice</h2><p>Catch up on AWS, Azure and Google Cloud.</p></div><a class="button secondary" href="#brief">Read Cloud Brief</a>';
+  briefPreview.querySelector('h2').textContent='Cloud news you can practice';
+  views.learn.append(document.getElementById('courses'),briefPreview);
   views.brief.append(document.getElementById('cloud-brief'));
   views.code.append(document.getElementById('linform-code'));
   views.consulting.append(document.getElementById('linform-consulting'));
@@ -3131,7 +3140,13 @@ No installation or cloud account needed.</pre></div>
   views.contact.append(document.getElementById('contact'));
   views.account.append(document.getElementById('student-account'));
   main.replaceChildren(...Object.values(views));
+  nav.replaceChildren();
+  for (const key of ['home','learn','code','certifications','premium','about','contact']) {
+    const link=document.createElement('a'); link.href='#'+key; link.textContent=names[key];
+    link.dataset.view=key; nav.append(link);
+  }
   const aliases = {'code-linux':'code','code-terraform':'code','code-python':'code','code-git':'code','code-docker':'code','code-kubernetes':'code',skills:'practice',cloud:'learn',courses:'learn',commands:'practice',terraform:'practice',git:'practice','linux-lab':'practice','student-account':'account'};
+  document.querySelector('.brand').href='#home';
   for (const link of document.querySelectorAll('a[href^="#"]')) {
     const target=link.getAttribute('href').slice(1);
     if (aliases[target] && !['terraform','git','code-linux','code-terraform','code-python','code-git','code-docker','code-kubernetes'].includes(target)) link.setAttribute('href','#'+aliases[target]);
@@ -3154,13 +3169,10 @@ No installation or cloud account needed.</pre></div>
     document.documentElement.classList.toggle("consulting-canvas",key==="consulting");
     document.querySelector('meta[name="theme-color"]').content=key==="consulting"?"#211033":"#0b101b";
     for (const [name,view] of Object.entries(views)) view.hidden=name!==key;
-    const section={brief:'learn',certifications:'learn','aws-walkthrough':'learn',practice:'code'}[key]||key;
     for (const link of nav.children) {
-      if(link.dataset.view===section)link.setAttribute('aria-current',section===key?'page':'true');
+      if(link.dataset.view===key || (key==='brief' && link.dataset.view==='learn')) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }
-    if(key==='account')accountLink.setAttribute('aria-current','page');
-    else accountLink.removeAttribute('aria-current');
     if(changed)window.LinformTrack?.('visit',key==='aws-walkthrough'?'learn':key);
     document.title=key==='home' ? 'Linform | Build your first cloud portfolio project' : names[key]+' | Linform';
     if (changed && focus) {
@@ -3179,7 +3191,7 @@ No installation or cloud account needed.</pre></div>
   const accountStatus=document.getElementById('account-status');
   function updateAccountLabel() {
     const signedIn=!document.getElementById('account-logout').hidden && document.getElementById('account-login').hidden;
-    accountLink.textContent=signedIn?'Account':'Sign in';
+    accountLink.textContent=signedIn?'My account ↗':'Sign in ↗';
   }
   new MutationObserver(updateAccountLabel).observe(accountStatus,{childList:true,subtree:true});
   window.addEventListener('hashchange',()=>renderRoute(true));
@@ -3187,7 +3199,9 @@ No installation or cloud account needed.</pre></div>
   updateAccountLabel();
   // Enable public path links only after the hosting route is available.
   if(window.LinformLaunch?.consultingPath){
-    for(const link of document.querySelectorAll('[data-consulting-link]'))link.href='/consulting';
+    for(const link of [nav.querySelector('[data-view="consulting"]'),...document.querySelectorAll('[data-consulting-link]')]){
+      if(link)link.href='/consulting';
+    }
   }
 })();
 </script>
@@ -5275,12 +5289,12 @@ window.LinformBuildLab=Object.freeze({setAccess});setAccess(document.body.getAtt
 .lf-consult{background:radial-gradient(ellipse at top right,#203b72,transparent 66%),#101b32;border:1px solid #4164a5;border-radius:22px;margin-block:24px;padding:clamp(22px,5vw,58px)}
 .lf-consult h1,#linform-code h1,#skills-intro h1{font-size:clamp(30px,6vw,56px);margin:.2em 0}
 .lf-lede{font-size:clamp(16px,2vw,21px);max-width:58ch}
-#consulting-inquiry{max-width:670px;scroll-margin-top:110px}.consulting-link{color:#a9cbff;font-weight:800}
+#consulting-inquiry{max-width:670px;scroll-margin-top:110px}.consulting-link,.site-header nav a[data-view="consulting"]{color:#a9cbff;font-weight:800}.site-header nav{flex-wrap:wrap;min-width:0}
 .lf-code-tabs,.lf-workbench-top,.lf-code-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.lf-code-tabs button{cursor:pointer;border:1px solid currentColor;border-radius:10px;padding:12px 18px;font:inherit;font-weight:800;text-align:left;background:#121d30;color:#83e4ad}.lf-code-tabs button small{display:block;opacity:.85}.lf-code-tabs button+button{color:#d1abff}.lf-code-tabs button[aria-pressed=true]{background:#14382c;box-shadow:inset 0 -3px currentColor}.lf-code-tabs button+button[aria-pressed=true]{background:#38275a}
 #code-workbench{--code-accent:#83e4ad;background:#101c1b;border:1px solid #477e66;border-radius:18px;padding:clamp(14px,3vw,24px);margin:18px 0}#code-workbench[data-track=terraform]{--code-accent:#d1abff;background:#201831;border-color:#7654a7}
 .lf-workbench-top select{width:auto;max-width:100%;margin:0}.lf-workbench-top span,.lf-code-goal h2,#code-file{color:var(--code-accent)}.lf-code-goal{margin-top:18px}.lf-code-goal h2{margin:0;font-size:24px}.lf-code-goal p{margin:6px 0}
 .lf-code-panels{grid-template-columns:1fr 1fr}.lf-code-panels>div{min-width:0}#code-editor,#code-output{min-height:280px;width:100%;background:#080d16;border:1px solid #3f516e;border-radius:9px;padding:14px;color:#e7efff;font:14px/1.6 ui-monospace,monospace;tab-size:4;margin:0 0 10px}#code-editor{resize:vertical;white-space:pre}#code-output{max-height:380px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}#code-command{padding:0;background:none;border:0}.lf-code-actions .button{min-height:44px}
-[data-learning=gcp]{--learning-accent:#8fc6ff} @media(max-width:720px){.lf-grid,.lf-code-panels{grid-template-columns:1fr}}
+[data-learning=gcp]{--learning-accent:#8fc6ff} @media(max-width:720px){.lf-grid,.lf-code-panels{grid-template-columns:1fr}.site-header nav{flex-wrap:nowrap}}
 </style>
 <script id="linform-python-frame" type="text/plain">
 (() => {
@@ -5510,7 +5524,7 @@ function showTerraformCommands(){
  el('code-tf-command-example').textContent=commands;
 }
 function syncTerraformFinish(){
- finish.textContent=finishedBuilding?'Keep building':'Finish building';
+ finish.textContent=finishedBuilding?'Hide terminal':'Open terminal';
  el('code-tf-guide-label').hidden=el('code-tf-guide-note').hidden=el('code-tf-command-example').hidden=!finishedBuilding;
  el('code-command').hidden=!finishedBuilding;
  if(finishedBuilding)showTerraformCommands();
@@ -5619,8 +5633,8 @@ function refresh(clear=false){
  if(t){showTerraformReference();syncTerraformFinish();renderTerraformResources();}
 
  if(p){editor.value=saved.py?.[pyKey()]||'';el('code-file').textContent='main.py';}
- if(clear||p)output.textContent=p?'Run the script to see its output here.':t?'Choose Finish building when you’re ready to use the Terraform terminal.':'Command output appears here.';
- el('code-note').textContent=['git','docker','kubernetes'].includes(track)?'Browser simulation. Nothing is installed, pushed to GitHub, or deployed. Workspace state lasts until refresh.':p?'Python runs in your browser. The first run downloads the runtime.':t?'Files save on this device. This is a Terraform simulator; it cannot create real cloud resources.':'This shell works on practice files only. It does not connect to your device or a cloud account.';
+ if(clear||p)output.textContent=p?'Run the script to see its output here.':t?'Write your Terraform files, then open the terminal.':'Command output appears here.';
+ el('code-note').textContent=['git','docker','kubernetes'].includes(track)?'Browser simulation. Nothing is installed, pushed to GitHub, or deployed. Workspace state lasts until refresh.':p?'Python runs in your browser. The first run downloads the runtime.':t?'Simulated Terraform. Files save in this browser.':'This shell works on practice files only. It does not connect to your device or a cloud account.';
  el('code-shell-tip').textContent=!p?'Try help for more commands. Use ↑ and ↓ to recall commands.':'';
  if(l)el('code-linux-files').textContent='Working directory: '+linux.run('pwd').text;
  status.textContent='';
@@ -5830,15 +5844,16 @@ body{min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top,0px) env
 @media(pointer:coarse){body.consulting-mode{background-attachment:scroll}}
 .home-actions .button{border-radius:999px;text-align:center}
 .aws-walkthrough{max-width:900px}
-.aws-walkthrough>h2{margin-top:34px}
+.aws-walkthrough-details{margin:12px 0;padding:12px 16px;border:1px solid #385275;border-radius:10px;background:#121f33}
+.aws-walkthrough-details summary{cursor:pointer;font-weight:700;padding:4px 0}
+.aws-walkthrough-details pre{margin-bottom:0}
 .aws-walkthrough-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:20px 0 28px}
 .aws-walkthrough-diagram{margin:14px 0 20px;padding:18px;border:1px solid #385275;border-radius:12px;background:#121f33}
 .aws-diagram-gateway{color:#b7d5ff;font-weight:750;padding:0 0 12px}
 .aws-diagram-vpc{padding:14px;border:1px solid #547bb8;border-radius:10px}
 .aws-diagram-subnets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .aws-diagram-subnet{display:grid;gap:5px;padding:12px;background:#0b172b;border-radius:8px;overflow-wrap:anywhere}
-.aws-diagram-subnet span,.aws-walkthrough-diagram figcaption{color:#bdcde9;font-size:14px}
-.aws-walkthrough-diagram figcaption{margin-top:12px}
+.aws-diagram-subnet span{color:#bdcde9;font-size:14px}
 .aws-walkthrough pre{overflow:auto}
 @media(max-width:600px){.aws-diagram-subnets{grid-template-columns:1fr}}
 .home-learning-path{padding:28px 0}
