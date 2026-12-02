@@ -4,6 +4,8 @@ import vm from 'node:vm';
 
 const html = readFileSync(process.argv[2] || 'index.html', 'utf8');
 assert.match(html, /<!doctype html>/i);
+const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0];
+assert.match(hero ?? '', /Hands-on training for aspiring cloud engineers/);
 const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 for (const [, attributes, source] of scripts) {
   if (!/type\s*=\s*["'](?:text\/plain|application\/json)/.test(attributes)) new vm.Script(source);
