@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 const html=fs.readFileSync('index.html','utf8');
 const hero=html.match(/<section class="hero"[\s\S]*?<\/section>/)[0];
 assert.doesNotMatch(hero,/<(?:input|form|pre)\b|hook-playground|hook-command/);
+assert.match(hero,/<span class="kicker">Hands-on training for aspiring cloud engineers<\/span>/);
 assert.match(hero,/Build your first .*cloud portfolio project/);
 assert.match(hero,/Start the free Terraform lab/);
 assert.match(hero,/href="#code-terraform"/);
