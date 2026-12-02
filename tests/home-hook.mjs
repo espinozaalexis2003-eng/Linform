@@ -7,7 +7,7 @@ assert.match(hero,/Build your first .*cloud portfolio project/);
 assert.match(hero,/Start the free Terraform lab/);
 assert.match(hero,/href="#code-terraform"/);
 assert.doesNotMatch(hero,/Cloud consulting/);
-assert.match(html,/<details class="premium-career-option"/);
+assert.match(html,/<article class="premium-tier-card premium-tier-featured" id="premium-career-option"/);
 assert.match(html,/Preview the AWS web server project/);
 assert.match(html,/id="linform-build-ui"/);
 assert.match(html,/id="linform-terraform-engine"/);
