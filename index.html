@@ -850,12 +850,12 @@ Plan: 10 to add, 0 to change, 0 to destroy.</code></pre>
     <section class="section" id="courses">
       <div class="section-heading">
         <div>
-          <span class="kicker">01 / Pick a cloud provider</span>
-          <h2>Three clouds. One foundation.</h2>
+          <h2>Learn the cloud basics</h2>
         </div>
-        <p>Start with AWS, Azure, or Google Cloud. Follow the photo app through networking, compute, storage, and access. Then choose a role below to find your first Code Lab exercise.</p>
+        <p>Choose a provider to see its main services, beginner lessons, and certification path.</p>
       </div>
       <div class="course-grid" id="course-grid"></div>
+      <section class="foundation-overview" id="foundation-overview" aria-labelledby="foundation-overview-title" hidden></section>
 
       <aside class="career-guide career-paths" aria-labelledby="career-guide-title">
         <span class="kicker">02 / Pick a role</span>
@@ -1560,41 +1560,43 @@ function showFoundationProvider(){
   const name={aws:'AWS',azure:'Azure',gcp:'Google Cloud'}[foundationProvider];
   note.textContent=name?'Your cloud: '+name+'. Pick a role, then open its first lab.':'Pick a cloud provider above first, then choose a role to see where to practice.';
   for(const link of document.querySelectorAll('.role-lab'))link.hidden=!name;
-  for(const card of document.querySelectorAll('#course-grid .course-card'))card.classList.toggle('foundation-chosen',card.dataset.learning===foundationProvider);
+  for(const card of document.querySelectorAll('#course-grid .course-card')){
+    const selected=card.dataset.learning===foundationProvider;
+    card.classList.toggle('foundation-chosen',selected);
+    card.querySelector('button').setAttribute('aria-expanded',String(selected&&!document.getElementById('foundation-overview').hidden));
+  }
 }
 function renderCourses() {
   grid.replaceChildren();
 
   Object.entries(courses).filter(([key]) => ['aws','azure','gcp'].includes(key)).sort(([a],[b])=>['aws','azure','gcp'].indexOf(a)-['aws','azure','gcp'].indexOf(b)).forEach(([key, course]) => {
-    const completed = course.lessons.filter(lesson => isComplete(lesson.id)).length;
-    const percent = Math.round(completed / course.lessons.length * 100);
+    const basics = course.lessons.filter(lesson => !lesson.domain);
+    const completed = basics.filter(lesson => isComplete(lesson.id)).length;
+    const percent = Math.round(completed / basics.length * 100);
+    const provider = {aws:'AWS',azure:'Microsoft Azure',gcp:'Google Cloud'}[key];
+    const summary = {aws:'Run an app with EC2, VPC, and S3.',azure:'Learn virtual networks, virtual machines, and Blob Storage.',gcp:'Explore Compute Engine, VPC, and Cloud Storage.'}[key];
 
     const card = document.createElement("article");
     card.className = "course-card";
     card.dataset.learning = key;
     card.innerHTML = `
       <div class="course-icon" aria-hidden="true">${providerLogos[key] ? `<img alt="" src="${providerLogos[key]}" width="38" height="38">` : escapeHtml(course.icon)}</div>
-      <h3>${escapeHtml(course.title)}</h3>
-      <p>${escapeHtml(course.description)}</p>
-      <div class="course-meta">${escapeHtml(course.level)}</div>
-      <p class="foundation-route">Network <span>›</span> Compute <span>›</span> Storage <span>›</span> Access</p>
-      <button class="button" type="button">
-        ${completed ? "Continue learning ↗" : "Start learning ↗"}
-      </button>
+      <h3>${provider}</h3>
+      <p>${summary}</p>
+      <button class="button" type="button" aria-controls="foundation-overview" aria-expanded="false">Explore ${provider}</button>
       <div class="progress-track" role="progressbar"
         aria-label="${escapeHtml(course.title)} completion"
         aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}">
         <span class="progress-fill" style="width:${percent}%"></span>
       </div>
-      <div class="progress-label">${completed} of ${course.lessons.length} completed</div>
+      <div class="progress-label">${completed} of ${basics.length} basics complete</div>
     `;
 
     card.querySelector("button").addEventListener("click", () => {
       foundationProvider=key;
       try { localStorage.setItem('linform-foundation-provider',key); } catch {}
       showFoundationProvider();
-      const next = course.lessons.findIndex(lesson => !isComplete(lesson.id));
-      openCourse(key, next === -1 ? 0 : next);
+      window.LinformLearning?.showProvider(key);
     });
 
     grid.append(card);
@@ -2541,20 +2543,20 @@ No installation or cloud account needed.</pre></div>
 
 <!-- Certification learning paths: original Linform lessons and review questions. -->
 <style>
-  #certifications { --cert-accent: #83b2ff; }
-  #certifications a { color: #b7ceff; text-decoration: underline; text-underline-offset: 4px; }
-  .cert-tabs { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0; }
-  .cert-tabs button { background:#152139; border:1px solid #455779; color:#dce7ff; border-radius:8px; padding:12px 16px; }
-  .cert-tabs button[aria-pressed="true"] { color:#09121f; background:var(--cert-accent); border-color:var(--cert-accent); }
-  .cert-panel { padding:25px; border:1px solid #3b4d71; background:#101a2b; border-radius:12px; margin:18px 0; }
-  .cert-panel h3 { margin-top:0; }
-  .cert-table-wrap { overflow-x:auto; }
-  .cert-table { width:100%; border-collapse:collapse; text-align:left; font-size:13px; }
-  .cert-table th,.cert-table td { padding:13px 10px; border-bottom:1px solid #2c3b57; vertical-align:top; }
-  .cert-table th { color:#dce7ff; }
-  .cert-table td { color:#b2c1da; }
-  .cert-table button { background:transparent; border:0; padding:0; color:var(--cert-accent); text-decoration:underline; text-align:left; }
-  @media(max-width:600px) { .cert-panel { padding:18px; } .cert-table th,.cert-table td { padding:10px 6px; } }
+.foundation-overview{margin:24px 0;padding:clamp(18px,4vw,32px);background:#111c30;border:1px solid var(--learning-accent,#526a94);border-radius:14px;scroll-margin-top:24px}
+.foundation-overview[hidden]{display:none}
+.foundation-overview h3{font-size:clamp(23px,4vw,31px);margin:0}
+.foundation-overview h4{font-size:18px;margin:24px 0 10px}
+.foundation-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:9px;margin:0}
+.foundation-services>div{padding:12px;border-radius:8px;background:#0b1527}
+.foundation-services dt{font-weight:700;color:#dbe9ff}
+.foundation-services dd{margin:4px 0 0;color:#b8c9e5;font-size:14px}
+.foundation-overview details{margin-top:12px;border:1px solid #415477;background:#0f182b;border-radius:8px;padding:10px 14px}
+.foundation-overview summary{cursor:pointer;font-weight:700;padding:7px 0}
+.foundation-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
+.foundation-links .button{white-space:normal;text-align:left;min-height:44px}
+.foundation-overview ol{padding-left:22px}
+.foundation-overview ol li{margin-bottom:10px}
 </style>
 <script>
 (() => {
@@ -2598,65 +2600,88 @@ No installation or cloud account needed.</pre></div>
     });
     courses[key].level = `Beginner · ${path.exam}`;
   });
-  renderCourses();
-
+  const providers={
+    aws:{name:'AWS',services:[
+      ['Networking','Amazon VPC and subnets define where resources connect.'],
+      ['Compute','Amazon EC2 runs virtual machines.'],
+      ['Storage','Amazon S3 stores objects in buckets.'],
+      ['Access','AWS IAM controls who can perform actions.'],
+      ['Databases','Amazon RDS runs managed relational databases.'],
+      ['Monitoring','Amazon CloudWatch collects metrics and logs.'],
+    ],certs:[
+      ['Cloud Practitioner · CLF-C02','Cloud concepts, security, services, and billing.','https://aws.amazon.com/certification/certified-cloud-practitioner/'],
+      ['Solutions Architect – Associate','Design resilient, secure, and cost-conscious AWS systems.','https://aws.amazon.com/certification/certified-solutions-architect-associate/'],
+    ]},
+    azure:{name:'Microsoft Azure',services:[
+      ['Organization','Resource groups organize related Azure resources.'],
+      ['Networking','Azure Virtual Network and subnets connect workloads.'],
+      ['Compute','Azure Virtual Machines run servers.'],
+      ['Storage','Azure Blob Storage stores objects in containers.'],
+      ['Access','Microsoft Entra ID manages identities. Azure RBAC assigns access to resources.'],
+      ['Monitoring','Azure Monitor brings together metrics and logs.'],
+    ],certs:[
+      ['Azure Fundamentals · AZ-900','Cloud concepts and the main Azure services.','https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/'],
+      ['Azure Administrator Associate · AZ-104','Manage Azure compute, storage, networking, and identities.','https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/'],
+    ]},
+    gcp:{name:'Google Cloud',services:[
+      ['Organization','Projects group Google Cloud resources.'],
+      ['Networking','VPC networks connect workloads across regions through regional subnets.'],
+      ['Compute','Compute Engine runs virtual machines.'],
+      ['Storage','Cloud Storage stores objects in buckets.'],
+      ['Access','Cloud IAM assigns roles to users and service accounts.'],
+      ['Monitoring','Cloud Monitoring and Cloud Logging show how workloads behave.'],
+    ],certs:[
+      ['Cloud Digital Leader','Cloud concepts and what Google Cloud services do.','https://cloud.google.com/learn/certification/cloud-digital-leader'],
+      ['Associate Cloud Engineer','Deploy, operate, and secure workloads on Google Cloud.','https://cloud.google.com/learn/certification/cloud-engineer'],
+    ]},
+  };
   function el(tag,text,className) {
-    const node = document.createElement(tag);
-    if (text !== undefined) node.textContent = text;
-    if (className) node.className = className;
+    const node=document.createElement(tag);
+    if(text!==undefined)node.textContent=text;
+    if(className)node.className=className;
     return node;
   }
-  function action(text,handler,secondary = false) {
-    const button = el("button",text,secondary ? "button secondary" : "button");
-    button.type = "button";
-    button.addEventListener("click",handler);
+  function lessonButton(key,lesson){
+    const button=el('button',lesson.title,'button secondary');
+    button.type='button';
+    button.addEventListener('click',()=>openCourse(key,courses[key].lessons.indexOf(lesson)));
     return button;
   }
-  const section = el("section",undefined,"section");
-  section.id = "certifications";
-  section.append(el("span","Certification foundations","kicker"),el("h2","Learn the concept. Test your reasoning."),el("p","Explore the exam domains and the lessons that build your foundations."));
-  const tabs = el("div",undefined,"cert-tabs");
-  tabs.setAttribute("role","group");
-  tabs.setAttribute("aria-label","Certification path");
-  const panel = el("div",undefined,"cert-panel");
-  let selected = "aws";
-  function renderPath() {
-    const path = paths[selected];
-    section.style.setProperty("--cert-accent",path.color);
-    Array.from(tabs.children).forEach(button => button.setAttribute("aria-pressed",String(button.dataset.path===selected)));
-    panel.replaceChildren(el("h3",path.exam),el("p","Introductory exam coverage. Open a lesson below; completed lessons count toward your learning-path progress."));
-    const source = el("a","Read the official exam objectives ↗");
-    source.href = sources[selected]; source.target = "_blank"; source.rel = "noopener noreferrer";
-    panel.append(source);
-    const wrap = el("div",undefined,"cert-table-wrap");
-    const table = el("table",undefined,"cert-table");
-    const caption = el("caption","Domain-to-lesson map");
-    caption.style.textAlign = "left"; caption.style.marginTop = "20px";
-    const head = el("thead"), headRow = el("tr");
-    ["Domain / objective","Weight","Linform lesson"].forEach(text => { const th=el("th",text); th.scope="col"; headRow.append(th); });
-    head.append(headRow);
-    const body = el("tbody");
-    path.lessons.forEach(lesson => {
-      const row = el("tr");
-      const label = selected === "terraform" ? "Objective " : "Domain ";
-      row.append(el("td",label+lesson.domain),el("td",selected === "terraform" ? "Not published here" : lesson.weight));
-      const cell = el("td");
-      cell.append(action(lesson.title,()=>openCourse(selected,courses[selected].lessons.findIndex(item=>item.id===lesson.id)),true));
-      row.append(cell); body.append(row);
-    });
-    table.append(caption,head,body); wrap.append(table); panel.append(wrap);
-  }
-  Object.entries(paths).forEach(([key,path])=>{
-    const button=action(path.exam,()=>{ selected=key; renderPath(); },true);
-    button.dataset.path=key; button.setAttribute("aria-pressed","false"); tabs.append(button);
-  });
-  section.append(tabs,panel);
+  function showProvider(key){
+    const provider=providers[key],path=paths[key],panel=document.getElementById('foundation-overview');
+    const heading=el('h3',provider.name);
+    heading.id='foundation-overview-title';
+    heading.tabIndex=-1;
+    const services=el('dl',undefined,'foundation-services');
+    for(const [label,description] of provider.services){
+      const row=el('div');row.append(el('dt',label),el('dd',description));services.append(row);
+    }
+    const basics=el('div',undefined,'foundation-links');
+    basics.append(...courses[key].lessons.filter(lesson=>!lesson.domain).map(lesson=>lessonButton(key,lesson)));
 
-  document.getElementById("commands").before(section);
-  const nav=document.querySelector('nav[aria-label="Main navigation"]');
-  const certLink=el("a","Certifications");certLink.href="#certifications";nav.append(certLink);
-  renderPath();
-  window.LinformLearning = Object.freeze({ paths });
+    const certs=el('details'),steps=el('ol');
+    certs.append(el('summary','Certification path'),el('p','Suggested order. You can start at the level that fits your experience.'));
+    for(const [name,description,url] of provider.certs){
+      const step=el('li'),link=el('a',name,'text-link');
+      link.href=url;
+      step.append(link,el('div',description));steps.append(step);
+    }
+    const guide=el('a','Official exam study guide','text-link');
+    guide.href=sources[key];
+    const study=el('details'),studyLinks=el('div',undefined,'foundation-links');
+    study.append(el('summary','Linform exam lessons'));
+    for(const lesson of path.lessons)studyLinks.append(lessonButton(key,courses[key].lessons.find(item=>item.id===lesson.id)));
+    study.append(studyLinks);
+    certs.append(steps,guide,study);
+    panel.dataset.learning=key;
+    panel.replaceChildren(heading,el('h4','Core services'),services,el('h4','Beginner lessons'),basics,certs);
+    panel.hidden=false;
+    showFoundationProvider();
+    heading.focus({preventScroll:true});
+    panel.scrollIntoView({block:'start'});
+  }
+  window.LinformLearning=Object.freeze({paths,showProvider});
+  renderCourses();
 })();
 </script>
 
@@ -3099,7 +3124,7 @@ No installation or cloud account needed.</pre></div>
   accountLink.textContent = 'Sign in ↗';
   header.append(accountLink);
   const views = {};
-  const names = {home:'Home','aws-walkthrough':'AWS web server walkthrough',learn:'Cloud',brief:'Cloud Brief',practice:'Skills',code:'Code',consulting:'Consulting',certifications:'Certifications',about:'About',contact:'Contact',premium:'Premium',account:'My account',terms:'Terms of use',privacy:'Privacy Policy'};
+  const names = {home:'Home','aws-walkthrough':'AWS web server walkthrough',learn:'Cloud',brief:'Cloud Brief',practice:'Skills',code:'Code',consulting:'Consulting',about:'About',contact:'Contact',premium:'Premium',account:'My account',terms:'Terms of use',privacy:'Privacy Policy'};
   for (const [key,name] of Object.entries(names)) {
     const view = document.createElement('div');
     view.id = 'view-' + key;
@@ -3126,7 +3151,6 @@ No installation or cloud account needed.</pre></div>
   views.consulting.append(document.getElementById('linform-consulting'));
   document.getElementById('lab-command-reference').append(document.getElementById('commands'));
   views.practice.append(document.getElementById('linux-lab'));
-  views.certifications.append(document.getElementById('certifications'));
   views.about.append(document.getElementById('about'),document.querySelector('.case'));
   const terms=document.createElement('section');terms.className='section';terms.setAttribute('aria-labelledby','terms-title');
   terms.innerHTML='<span class="kicker">LINFORM / TERMS OF USE</span><h1 id="terms-title">Learn safely. Build responsibly.</h1><h2>Educational use</h2><p>Linform is an educational tool for learning Linux, AWS, Azure, Google Cloud, Python, Git and Terraform.</p><h2>Browser labs</h2><p>Linform’s built-in browser labs run locally or as simulations. They do not deploy paid resources to your cloud accounts.</p><h2>Your external cloud accounts</h2><p>Commands and projects you run outside Linform can create paid resources or change real systems. You are responsible for your accounts, permissions, spending, backups and the actions you take.</p><p>To the extent permitted by applicable law, Linform and its creator are not responsible for actions you take in external cloud accounts or resulting charges, data loss, security incidents or service interruptions.</p><a class="text-link" href="#practice">Back to Practice ↗</a>';
@@ -3142,11 +3166,11 @@ No installation or cloud account needed.</pre></div>
   views.account.append(document.getElementById('student-account'));
   main.replaceChildren(...Object.values(views));
   nav.replaceChildren();
-  for (const key of ['home','learn','code','certifications','premium','about','contact']) {
+  for (const key of ['home','learn','code','premium','consulting','about','contact']) {
     const link=document.createElement('a'); link.href='#'+key; link.textContent=names[key];
     link.dataset.view=key; nav.append(link);
   }
-  const aliases = {'code-linux':'code','code-terraform':'code','code-python':'code','code-git':'code','code-docker':'code','code-kubernetes':'code',skills:'practice',cloud:'learn',courses:'learn',commands:'practice',terraform:'practice',git:'practice','linux-lab':'practice','student-account':'account'};
+  const aliases = {'code-linux':'code','code-terraform':'code','code-python':'code','code-git':'code','code-docker':'code','code-kubernetes':'code',skills:'practice',cloud:'learn',certifications:'learn',courses:'learn',commands:'practice',terraform:'practice',git:'practice','linux-lab':'practice','student-account':'account'};
   document.querySelector('.brand').href='#home';
   for (const link of document.querySelectorAll('a[href^="#"]')) {
     const target=link.getAttribute('href').slice(1);
