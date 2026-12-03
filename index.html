@@ -3897,7 +3897,7 @@ output "project_name" {
  <a class="text-link" href="#account" id="premium-signin">Sign in / Create account ↗</a></div>
  <p class="small-note" id="premium-payment-note">Premium and Career are one-time purchases processed by Stripe. <a href="#terms">Terms and refund requests</a></p>
  <p class="small-note" id="premium-status" role="status">Checking Premium access…</p></section>
- <section class="premium-tier-card premium-learning-offer" aria-labelledby="premium-guided-title">
+ <section class="premium-tier-card premium-learning-offer guided-learning-card" aria-labelledby="premium-guided-title">
   <div>
    <h2 id="premium-guided-title">Guided Learning</h2>
    <div class="premium-price">$30<small>USD per month</small></div>
@@ -3914,7 +3914,7 @@ output "project_name" {
    </ul>
   </div>
  </section>
- <section class="premium-tier-card premium-learning-offer" aria-labelledby="premium-coaching-title">
+ <section class="premium-tier-card premium-learning-offer private-coaching-card" aria-labelledby="premium-coaching-title">
   <div>
    <h2 id="premium-coaching-title">Private Cloud Coaching</h2>
    <div class="premium-price">$45<small>USD per session</small></div>
@@ -4440,6 +4440,10 @@ output "project_name" {
 .premium-extra-library{margin-bottom:22px}
 .premium-tier-card>.button{margin-top:auto;}
 .premium-learning-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,40px);margin:18px 0 28px}
+.premium-learning-offer.guided-learning-card{--tier-accent:#e3c9ff;--tier-soft:#f1e2ff;--tier-border:#9a72bd;background:linear-gradient(145deg,#482d66,#332044)}
+.premium-learning-offer.private-coaching-card{--tier-accent:#d8baf8;--tier-soft:#e8d9f5;--tier-border:#75529d;background:linear-gradient(145deg,#29173d,#190f2a)}
+.guided-learning-card .button{background:#684599;border-color:#ab86d0}
+.private-coaching-card .button{background:#542d78;border-color:#9266be}
 .premium-learning-offer h2,.premium-learning-offer h3{margin:0 0 12px;letter-spacing:normal}
 .premium-learning-offer h3{color:#edf4ff;font-size:19px}
 .premium-learning-offer .premium-price small{display:inline;margin-left:6px}
