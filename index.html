@@ -1162,8 +1162,7 @@ Plan: 10 to add, 0 to change, 0 to destroy.</code></pre>
       <label>File<select id="code-tf-file-choice"></select></label>
       <label>Resource example<select id="code-tf-resource-choice"></select></label>
     </div>
-    <div class="lf-code-layout">
-    <div class="lf-code-goal"><h2 id="code-example-title"></h2><p id="code-task"></p><div id="code-example-home"><div id="code-reference"><pre id="code-example-text" aria-label="What to type"></pre></div></div><button class="button secondary" type="button" id="code-load-example" hidden>Load into editor</button><p id="code-explanation"></p><div id="code-project-cases" hidden><label for="code-project-case">Project test input</label><select id="code-project-case"></select><p id="code-project-expected" class="small-note"></p></div><div class="lf-code-actions"><button class="button secondary" type="button" id="code-prev">← Back</button><button class="button secondary" type="button" id="code-next">Next example →</button></div></div>
+    <div class="lf-code-goal"><h2 id="code-example-title"></h2><p id="code-task"></p><div id="code-example-home"><div id="code-reference"><pre id="code-example-text" aria-label="What to type"></pre></div></div><p id="code-explanation"></p><div id="code-project-cases" hidden><label for="code-project-case">Project test input</label><select id="code-project-case"></select><p id="code-project-expected" class="small-note"></p></div><div class="lf-code-actions"><button class="button secondary" type="button" id="code-prev">← Back</button><button class="button secondary" type="button" id="code-next">Next example →</button></div></div>
     <div class="lf-code-panels">
       <div><div id="code-files" class="lf-code-actions" hidden><button type="button" class="button secondary" data-file="main.tf">main.tf</button><button type="button" class="button secondary" data-file="variables.tf">variables.tf</button><button type="button" class="button secondary" data-file="outputs.tf">outputs.tf</button><button type="button" class="button secondary" data-file="versions.tf">versions.tf</button><button type="button" class="button secondary" data-file="locals.tf">locals.tf</button><button type="button" class="button secondary" data-file="terraform.tfvars">terraform.tfvars</button></div><div id="code-linux-tools" hidden><p id="code-shell-tip" class="small-note"></p><div id="code-linux-files" class="small-note"></div></div><div id="code-file-reference" hidden></div><label id="code-file" for="code-editor">main.py</label><div id="code-editor-frame"><pre id="code-line-numbers" aria-hidden="true" hidden>1</pre><textarea id="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="12000" wrap="off"></textarea></div><p id="code-editor-help" class="small-note" hidden>Enter continues indentation. Tab inserts two spaces. Press Escape, then Tab to leave the editor.</p><details id="code-stdin"><summary>Script input (optional)</summary><label for="code-input-lines">One line per input() call</label><textarea id="code-input-lines" rows="2" maxlength="4000"></textarea></details><div class="lf-code-actions"><button class="button" type="button" id="code-run">Run Python</button><button class="button secondary" type="button" id="code-reset">Reset workspace</button><button class="button secondary" type="button" id="code-stop" hidden>Stop Python</button></div></div>
       <div><div id="code-terminal-reference" hidden></div><div id="code-tf-run-controls" hidden>
@@ -1173,7 +1172,6 @@ Plan: 10 to add, 0 to change, 0 to destroy.</code></pre>
       </div><label id="code-output-label" for="code-output">Output</label><div id="code-screen"><pre id="code-output" tabindex="0" aria-label="Code output">Run your code to see results.</pre><form id="code-command" hidden><label id="code-command-label" for="code-cli">Terminal command</label><input id="code-cli" autocomplete="off" spellcheck="false"><button class="button secondary" type="submit">Run command</button></form></div><p id="code-status" role="status"></p>
       <button type="button" class="button secondary" id="code-success-next" hidden>Next example →</button>
       <p id="code-finish-offer" hidden><a class="text-link" href="#premium"></a> <span id="code-unlock-detail"></span></p></div>
-    </div>
     </div>
     <figure id="code-tf-resources" hidden aria-labelledby="code-tf-resources-title">
       <figcaption id="code-tf-resources-title">Applied resources</figcaption>
@@ -5473,7 +5471,6 @@ const premiumPrice=window.LinformLaunch?.pricingVersion===3?'$20':'$15';
 const trackNames={python:'Python',terraform:'Terraform',linux:'Linux',git:'Git',docker:'Docker',kubernetes:'Kubernetes'};
 const tracks=Object.keys(trackNames);
 const unlockDetails={
- python:'Unlock more Python examples on loops, functions, and JSON.',
  linux:'Unlock more Linux commands for navigating, editing, and searching practice files.',
  git:'Unlock more Git examples on reviewing changes, committing, and branching.',
  docker:'Unlock more Docker examples on listing images, checking logs, and stopping containers.',
@@ -5482,7 +5479,7 @@ const unlockDetails={
 el('code-finish-offer').querySelector('a').textContent='Nice work. Keep building with Premium, '+premiumPrice+' one-time.';
 const simulations=window.LinformContainerPractice;
 let git,docker,kubernetes;
-const py=(title,text,explain,expected)=>({title,text,explain,expected});
+const py=(title,text,explain)=>({title,text,explain});
 const shell=(title,text,explain)=>({title,text,explain});
 const write=(title,file,text,explain)=>({title,file,text,explain});
 const pythonProjectCases=[
@@ -5522,8 +5519,8 @@ kubernetes:[
 ],
 
 python:[
- py('Print your first line','print("Hello, cloud!")','print() displays text in Output. Quotation marks tell Python the text is a string.','Hello, cloud!'),
- py('Store and use a value','project = "linform"\nservers = 3\nprint(f"{project} has {servers} servers")','A variable names a value. The f-string fills the braces with the current values.','linform has 3 servers'),
+ py('Print your first line','print("Hello, cloud!")','print() displays text in Output. Quotation marks tell Python the text is a string.'),
+ py('Store and use a value','project = "linform"\nservers = 3\nprint(f"{project} has {servers} servers")','A variable names a value. The f-string fills the braces with the current values.'),
  py('Do some math','hours = 12\nrate = 0.25\nprint(hours * rate)','The * operator multiplies the hourly rate by the number of hours.'),
  py('Make a decision','cpu = 82\nif cpu >= 75:\n    print("Scale up")\nelse:\n    print("Hold")','Change 82 to 60 and run again. Indentation groups the code that belongs to each branch.'),
  py('Loop over a list','services = ["web", "worker", "cache"]\nfor name in services:\n    print(name)','The loop runs the indented line once for each service.'),
@@ -5624,7 +5621,6 @@ const exampleChoices=()=>memberIdentity||track==='terraform'?lessons[track].map(
 const resourceChoices=project=>memberIdentity?tf.premiumTerraformExamples[project]:projects[project].resources;
 let finishedBuilding=false;
 let activePythonSample=null, pythonRunSample=null;
-const passedPythonSamples=new Set();
 const projectCasePicker=el('code-project-case');
 projectCasePicker.replaceChildren(...pythonProjectCases.map((sample,i)=>new Option(sample.name,i)));
 function loadPythonSample(){
@@ -5780,8 +5776,6 @@ function refresh(clear=false){
  for(const k of tracks)el('code-'+k).setAttribute('aria-pressed',String(k===track));
  const choices=exampleChoices(),position=choices.indexOf(index);
  el('code-free-copy').textContent=t?'Start with three resource examples per cloud.':'Start with three free '+trackNames[track]+' examples.';
- el('code-load-example').hidden=!p||!!ex.project;
- passedPythonSamples.clear();
  resetCodeFeedback();
  if(selector.dataset.track!==track){selector.replaceChildren(...choices.map((id,i)=>new Option((i+1)+'. '+lessons[track][id].title,id)));selector.dataset.track=track;}
  selector.value=String(index);el('code-progress').textContent=(position+1)+' of '+choices.length;
@@ -5831,7 +5825,7 @@ function showCodeSuccess(message){
  }
 }
 function python(){
- if(pending)return;resetCodeFeedback();const id=++sequence;pending=id;el('code-stop').hidden=false;el('code-run').disabled=true;output.textContent='Starting Python…';
+ if(pending)return;const id=++sequence;pending=id;el('code-stop').hidden=false;el('code-run').disabled=true;output.textContent='Starting Python…';
  const stdin=el('code-input-lines').value;
  const payload={kind:'linform-python-run',id,source:editor.value,inputs:stdin.split('\n')};
  pythonRunSample=activePythonSample?.input===stdin?activePythonSample:null;
@@ -5848,27 +5842,11 @@ addEventListener('message',e=>{
  if(!frame||e.source!==frame.contentWindow||e.data?.kind!=='linform-python-result'||e.data.id!==pending)return;
  clearTimeout(timer);pending=null;el('code-run').disabled=false;el('code-stop').hidden=true;
  output.textContent=e.data.output||'(No output. Try print().)';
- const actual=(e.data.output||'').trim(), lesson=item();
- if(!e.data.ok){
-  status.textContent='Read the error above, update your script, and run again.';
- }else if(lesson.project){
-  if(!pythonRunSample){
-   status.textContent='Select a project test input to check your solution.';
-  }else if(actual!==pythonRunSample.expected){
-   passedPythonSamples.delete(pythonRunSample);
-   status.textContent=pythonRunSample.name+' did not match the expected output.';
-  }else{
-   passedPythonSamples.add(pythonRunSample);
-   if(passedPythonSamples.size===pythonProjectCases.length)showCodeSuccess('All project tests passed.');
-   else{
-    status.textContent='✓ '+pythonRunSample.name+' passed ('+passedPythonSamples.size+' of '+pythonProjectCases.length+'). Try another test input.';
-    status.classList.add('code-passed');
-   }
-  }
- }else if(lesson.expected!==undefined&&actual!==lesson.expected){
-  status.textContent='Expected output: '+lesson.expected;
+ if(e.data.ok&&pythonRunSample){
+  const passed=e.data.output.trim()===pythonRunSample.expected;
+  status.textContent=pythonRunSample.name+(passed?' passed.':' did not match the expected output.');
  }else{
-  showCodeSuccess(lesson.expected===undefined?'Run successful.':'Output matches the example.');
+  status.textContent=e.data.ok?'Run finished.':'Read the error above, update your script, and run again.';
  }
  pythonRunSample=null;
 });
@@ -5926,18 +5904,11 @@ for(const k of tracks)el('code-'+k).onclick=()=>{if(track===k)return;track=k;ind
 selector.onchange=()=>setExample(Number(selector.value));el('code-prev').onclick=()=>{const choices=exampleChoices();setExample(choices[choices.indexOf(index)-1]);};el('code-next').onclick=()=>{const choices=exampleChoices();setExample(choices[choices.indexOf(index)+1]);};
 el('code-success-next').onclick=()=>{
  el('code-next').click();
- (track==='python'?editor:cli).focus();
-};
-el('code-load-example').onclick=()=>{
- if(track!=='python'||item().project)return;
- if(editor.value.trim()&&editor.value!==item().text&&!confirm('Replace your current draft with this example?'))return;
- editor.value=item().text;
- editor.oninput();
- editor.focus();
+ cli.focus();
 };
 el('code-files').querySelectorAll('button').forEach(b=>b.onclick=()=>{filePicker.value=b.dataset.file;filePicker.onchange();});
 editor.oninput=()=>{
- if(track==='python'){if(pending)cancel();passedPythonSamples.clear();resetCodeFeedback();saved.py??={};saved.py[pyKey()]=editor.value;}
+ if(track==='python'){saved.py??={};saved.py[pyKey()]=editor.value;}
  else if(track==='terraform'){files[file]=editor.value;engine.pending=null;updateLineNumbers();saveTerraformFiles();return;}
  remember();
 };
@@ -6135,18 +6106,11 @@ body{min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top,0px) env
 #linform-code .lf-code-tabs button{padding:7px 11px}
 #linform-code .lf-code-tabs button small{opacity:1}
 #code-workbench{margin-top:10px}
-#code-workbench[data-track=python] .lf-code-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;margin:10px 0}
-#code-workbench[data-track=python] .lf-code-layout>div{min-width:0;margin:0}
-#code-workbench[data-track=python] .lf-code-panels{grid-template-columns:minmax(0,1fr);gap:10px}
-#code-workbench[data-track=python] :is(#code-editor,#code-output){min-height:0}
-#code-workbench[data-track=python] #code-editor{height:140px}
-#code-workbench[data-track=python] #code-output{min-height:54px;max-height:200px}
 #code-status{color:#e5eeff;margin:8px 0}
 #code-status:empty{margin:0}
 #code-status.code-passed{color:#a9f4c8;font-weight:700}
 #code-finish-offer{background:#142540;border:1px solid #6179a5;border-radius:9px;color:#e5eeff;padding:10px 12px;margin:10px 0 0}
 @media(max-width:720px){
- #code-workbench[data-track=python] .lf-code-layout{grid-template-columns:minmax(0,1fr);gap:14px}
  #linform-code .lf-code-tabs button small{display:none}
 }
 #code-prev,#code-next{min-height:44px;padding:5px 10px;font-size:12px;line-height:1.15}
