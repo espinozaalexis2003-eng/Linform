@@ -3885,6 +3885,8 @@ output "project_name" {
  const premiumPrice=newOffer?'$20':'$15';
  const careerPrice=newOffer?'$75':'$60';
  const meetingLength=newOffer?'45–60':'30–45';
+ const coachingLinks=Object.freeze({single:'https://buy.stripe.com/7sYeVf1IJ1FCbS6dst9IQ00',package:'https://buy.stripe.com/7sYbJ3cnneso09o0FH9IQ01'});
+ const coachingCheckoutReady=!!(coachingLinks.single&&coachingLinks.package);
  view.innerHTML=`<section class="premium-hero" aria-labelledby="premium-title">
  <div class="premium-topline"><span class="premium-badge"><svg class="premium-tag-logo" viewBox="0 0 60 40" fill="none" aria-hidden="true"><defs><linearGradient id="linform-tag-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#f4cd7b"/><stop offset="1" stop-color="#c68c35"/></linearGradient></defs><path d="M13 26H10a7 7 0 0 1-1-14 10 10 0 0 1 19-3 7.5 7.5 0 0 1 9 7" stroke="url(#linform-tag-gold)" stroke-width="2" stroke-linecap="round"/><path d="M15 32C32 35 46 25 48 8M40 13l8-5 5 8" stroke="url(#linform-tag-gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>LINFORM PREMIUM</span><span class="small-note" id="premium-access-label">Private learning library</span></div>
  <h1 id="premium-title">Build a cloud project.<br><span>Be ready to explain it.</span></h1>
@@ -3903,8 +3905,13 @@ output "project_name" {
    <div class="premium-price">$45<small>USD per session</small></div>
    <p class="premium-tier-pitch">3 sessions in a month for $115 · Save $20</p>
    <p class="premium-tier-pitch">Meet one-on-one with Alexis on Microsoft Teams for a 45–60 minute screen-share session.</p>
-   <p class="premium-learning-note">Request a single session or the monthly package by email. Alexis will confirm your topic and availability before you pay. The package has no automatic renewal.</p>
-   <a class="button" href="mailto:alexise2003@outlook.com?subject=Linform%20Private%20Cloud%20Coaching&amp;body=Hi%20Alexis%2C%0A%0AI%E2%80%99d%20like%20to%20request%20private%20cloud%20coaching.%0A%0AOption%20(single%20session%20or%203-session%20package)%3A%20%0ATopic%20or%20project%3A%20%0AMy%20availability%20and%20time%20zone%3A%20">Request private coaching</a>
+   <p class="premium-learning-note">${coachingCheckoutReady?'Pay securely through Stripe. Alexis coordinates scheduling by email. The package is a one-time purchase with no automatic renewal.':'Request a single session or the monthly package by email. Alexis will confirm your topic and availability before you pay. The package has no automatic renewal.'}</p>
+   <div class="coaching-checkout-actions" id="coaching-checkout-actions" hidden>
+    <button class="button" id="coaching-pay-single" type="button">Pay $45 · One session</button>
+    <button class="button" id="coaching-pay-package" type="button">Pay $115 · Three sessions</button>
+   </div>
+   <button class="button" id="coaching-signin" type="button" hidden>Sign in or create an account to pay</button>
+   <a class="button" href="mailto:alexise2003@outlook.com?subject=Linform%20Private%20Cloud%20Coaching&amp;body=Hi%20Alexis%2C%0A%0AI%E2%80%99d%20like%20to%20request%20private%20cloud%20coaching.%0A%0AOption%20(single%20session%20or%203-session%20package)%3A%20%0ATopic%20or%20project%3A%20%0AMy%20availability%20and%20time%20zone%3A%20">${coachingCheckoutReady?"Email Alexis about scheduling":"Request private coaching"}</a>
   </div>
   <div>
    <h3>What we can work on together</h3>
@@ -4181,6 +4188,7 @@ output "project_name" {
   for(const item of data.items){const card=node('article',null,'premium-card');card.append(node('span',item.exam,'kicker'),node('h3',item.title),node('p',item.description||item.summary));const button=node('button',item.kind==='guide'?'Open study guide ↗':item.kind==='resource'?'Open downloads ↗':'Open project ↗','button secondary');button.type='button';button.addEventListener('click',()=>loadContent(item.id));card.append(button);card.setAttribute('data-kind',item.kind);const isGit=item.subject==='git'||item.id==='git-guide';if(isGit){card.setAttribute('data-learning','git');el('premium-git-pending').hidden=true;}el(item.kind==='resource'?'premium-resource-cards':isGit?'premium-git-cards':item.kind==='guide'?'premium-guide-cards':'premium-project-cards').append(card);}
  }
  async function refresh(){
+  syncCoachingCheckout();
   const identity=account?.identity();if(identity!==owner){owner=identity;generation++;el('premium-project-request-form').reset();clearPrivate();checking=false;}
   if(checking)return;
   const buy=el('premium-buy'),mentorBuy=el('premium-buy-mentorship');buy.disabled=true;mentorBuy.disabled=true;
@@ -4200,11 +4208,29 @@ output "project_name" {
   }catch(error){if(before!==generation)return;clearPrivate();reload.hidden=false;say(error.status===401?'Your session expired. Sign in again to open Premium.':'Could not verify access. Your content remains locked; please retry.');}
   finally{if(before===generation)checking=false;}
  }
+ function openPremiumSignIn(){
+  try{sessionStorage.setItem('linform-premium-return','1');}catch{}
+  const login=document.getElementById('account-login');
+  if(login&&!login.disabled)login.click();
+  else location.hash='account';
+ }
+ function syncCoachingCheckout(){
+  const signedIn=!!account?.identity();
+  el('coaching-checkout-actions').hidden=!coachingCheckoutReady||!signedIn;
+  el('coaching-signin').hidden=!coachingCheckoutReady||signedIn;
+ }
+ function buyCoaching(option){
+  const subject=account?.identity();
+  if(!subject){openPremiumSignIn();return;}
+  const link=coachingLinks[option];
+  if(!link)return;
+  const url=new URL(link);
+  if(url.origin!=='https://buy.stripe.com')return;
+  url.searchParams.set('client_reference_id',subject);
+  location.assign(url.href);
+ }
  async function buyTier(tier){
-  if(!account?.identity()){
-   try{sessionStorage.setItem('linform-premium-return','1');}catch{}
-   const login=document.getElementById('account-login');if(login&&!login.disabled)login.click();else location.hash='account';return;
-  }
+  if(!account?.identity()){openPremiumSignIn();return;}
   if(!tierPolicy||!checkoutOptions[tier]){say('This plan is being connected. Please try again shortly.');return;}
   const button=el(tier==='digital'?'premium-buy':'premium-buy-mentorship');button.disabled=true;const before=generation;
   try{const result=await account.request('/premium/checkout','POST',newOffer?{tier,offerVersion}: {tier});if(before!==generation)return;const url=new URL(result.url);if(url.origin!=='https://checkout.stripe.com')throw new Error('Invalid checkout destination');window.LinformTrack?.('checkout_start','premium');location.assign(url.href);}
@@ -4216,6 +4242,9 @@ output "project_name" {
   preview.open=true;
   jumpTo('premium-project-preview');
  });
+ el('coaching-signin').addEventListener('click',openPremiumSignIn);
+ el('coaching-pay-single').addEventListener('click',()=>buyCoaching('single'));
+ el('coaching-pay-package').addEventListener('click',()=>buyCoaching('package'));
  el('premium-buy').addEventListener('click',()=>buyTier('digital'));
  el('premium-buy-mentorship').addEventListener('click',()=>buyTier('mentorship'));
  el('premium-signin').addEventListener('click',()=>{try{sessionStorage.setItem('linform-premium-return','1');}catch{}});
@@ -4430,6 +4459,7 @@ output "project_name" {
 .premium-learning-offer h3{color:#edf4ff;font-size:19px}
 .premium-learning-offer .premium-price small{display:inline;margin-left:6px}
 .premium-learning-offer .button{width:auto;max-width:100%;white-space:normal;text-align:center}
+.coaching-checkout-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.private-coaching-card #coaching-signin{margin:0 0 12px}
 .premium-learning-note{color:var(--tier-soft);font-size:14px}
 @media(max-width:700px){.premium-learning-offer{grid-template-columns:minmax(0,1fr)}}
 .premium-tier-card .button:hover{filter:brightness(1.08);}
