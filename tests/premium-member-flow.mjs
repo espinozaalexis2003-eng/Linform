@@ -31,7 +31,7 @@ const context=vm.createContext({document:{getElementById:id=>elements.get(id),cr
 vm.runInContext(html.slice(html.indexOf('const commandReference = ['),html.indexOf('const STORAGE_KEY = ')),context);
 vm.runInContext(script,context);await settle();
 const el=id=>elements.get(id);const walk=e=>[e,...e.children.flatMap(walk)];
-if(ownerGranted)assert.equal(el('premium-access-label').textContent,'Owner access');
+assert.equal(el('premium-access-label').textContent,'Premium access active');
 assert.equal(el('premium-private').hidden,false);assert.equal(el('premium-public').hidden,true);assert.equal(el('premium-guide-cards').children.length,3);assert.equal(el('premium-project-cards').children.length,6);assert.equal(el('premium-git-cards').children.length,1);
 assert.equal(view.attributes['data-member'],'true');assert.equal(el('premium-purchase').hidden,true);assert.equal(el('premium-status').hidden,true);assert.equal(el('premium-member-nav').hidden,false);assert.equal(el('premium-status').sibling.hidden,true);
 if(personal){await el('premium-go-contact').click();assert.ok(el('premium-contact').scrolled);assert.ok(el('premium-mentor-message').focused);}else{assert.equal(el('premium-contact').hidden,true);assert.equal(el('premium-go-contact').hidden,true);}
