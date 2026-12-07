@@ -21,7 +21,7 @@ f=await fixture({purchased:false,tierPolicyVersion:2,supportAccess:false,checkou
 await f.el('premium-buy-mentorship').click();assert.deepEqual(JSON.parse(JSON.stringify(f.calls.at(-1).data)),{tier:'mentorship'});
 f=await fixture({purchased:true,tierPolicyVersion:2,tier:'digital',supportAccess:false,checkoutOptions:{digital:true,mentorship:true}});
 assert.equal(f.el('premium-purchase').hidden,true);assert.equal(f.el('premium-contact').hidden,true);assert.equal(f.el('premium-go-contact').hidden,true);assert.match(f.el('premium-mentor-cta').textContent,/\$60/);await f.el('premium-mentor-form').listeners.submit({preventDefault(){}});assert.ok(!f.calls.some(c=>c.path==='/premium/mentoring'));
-assert.match(html,/LIFETIME LEARNING/);assert.match(html,/One .*minute one-on-one meeting/);
+assert.match(html,/Lifetime digital access/);assert.match(html,/One .*minute one-on-one meeting/);
 f=await fixture({purchased:false,tierPolicyVersion:2,checkoutOptions:{digital:true,mentorship:true}},3);
 assert.equal(f.el('premium-buy').disabled,true);
 f=await fixture({purchased:false,tierPolicyVersion:3,checkoutOptions:{digital:true,mentorship:true}},3);
