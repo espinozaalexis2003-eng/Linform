@@ -6083,7 +6083,7 @@ function refresh(clear=false){
  if(ex.project){projectCasePicker.value='0';loadPythonSample();}
  el('code-files').hidden=!t;el('code-linux-tools').hidden=!l;editor.hidden=el('code-file').hidden=!(p||t);
  el('code-run').hidden=!p;el('code-command').hidden=p;el('code-command-label').textContent=trackNames[track]+' terminal';
- cli.placeholder=t||l?'':'Type a '+trackNames[track]+' command';cli.value='';editor.placeholder=t?'':ex.project?'Write your solution here…':'Type the example here…';
+ cli.placeholder=t||['linux','git','docker','kubernetes'].includes(track)?'':'Type a '+trackNames[track]+' command';cli.value='';editor.placeholder=t?'':ex.project?'Write your solution here…':'Type the example here…';
  el('code-output-label').textContent=t?'Terminal':'Output';
  el('code-line-numbers').hidden=el('code-editor-help').hidden=el('code-tf-resources').hidden=!t;
  if(t){showTerraformReference();syncTerraformFinish();renderTerraformResources();updateStarterAvailability();}
@@ -6093,6 +6093,7 @@ function refresh(clear=false){
  el('code-note').textContent=['git','docker','kubernetes'].includes(track)?'Browser simulation. Nothing is installed, pushed to GitHub, or deployed. Workspace state lasts until refresh.':p?'Python runs in your browser. The first run downloads the runtime.':t?'Simulated Terraform. Files save in this browser.':'This shell works on practice files only. It does not connect to your device or a cloud account.';
  el('code-shell-tip').textContent=!p?'Try help for more commands. Use ↑ and ↓ to recall commands.':'';
  if(l)updateLinuxPrompt();
+ else if(['git','docker','kubernetes'].includes(track))updateToolPrompt();
 }
 function resetCodeFeedback(){
  status.textContent='';
@@ -6148,13 +6149,16 @@ addEventListener('message',e=>{
  }
  pythonRunSample=null;
 });
+function updateToolPrompt(){
+ el('code-command-label').textContent=track==='git'?'student@linform:~/repo$':track==='docker'?'student@docker:~$':'student@k8s:~$';
+}
 function updateLinuxPrompt(){
  const cwd=linux.run('pwd').text.trim();
  el('code-linux-files').textContent='Working directory: '+cwd;
  el('code-command-label').textContent='student@linform:'+(cwd===tf.ROOT?'~':cwd.startsWith(tf.ROOT+'/')?'~'+cwd.slice(tf.ROOT.length):cwd)+'$';
 }
 function runCommand(value){
- const prompt=track==='linux'?el('code-command-label').textContent:'$';
+ const prompt=['linux','git','docker','kubernetes'].includes(track)?el('code-command-label').textContent:'$';
  let result;const t=track==='terraform';
  if(t){
   if(value==='clear'&&!engine.pending&&!engine.consoleMode){
@@ -6536,17 +6540,20 @@ body{min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top,0px) env
 #code-workbench #code-command button{flex:0 0 auto;min-height:44px;touch-action:manipulation}
 @media(max-width:760px){#code-workbench{padding:12px;min-width:0}#code-workbench .lf-code-panels{grid-template-columns:minmax(0,1fr)}#code-workbench:not([data-track=python]) #code-screen{padding:9px;min-height:240px}#code-workbench:not([data-track=python]) #code-output{font-size:14px;min-height:150px;max-height:40dvh}#code-workbench #code-command button{padding:8px 10px;font-size:13px}#code-workbench :is(textarea,input,select){font-size:16px}#terminal-input,#tf-input,#git-input{font-size:16px;autocorrect:off}}
 </style>
-<style id="linform-linux-inline-shell">
-#code-workbench[data-track=linux] #code-screen{display:block;min-height:280px;max-height:440px;overflow:auto;background:#080d16;padding:14px;cursor:text;overscroll-behavior:contain}
-#code-workbench[data-track=linux] #code-output{display:block;min-height:0;max-height:none;overflow:visible;margin:0;padding:0;color:#dce8fa;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
-#code-workbench[data-track=linux] #code-command:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:0 7px;min-height:36px;margin:0;padding:0;border:0;background:transparent;border-radius:0;box-shadow:none}
-#code-workbench[data-track=linux] #code-command label{display:inline-block;flex:0 0 auto;max-width:100%;overflow-wrap:anywhere;color:#8fe2ab;font:600 14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;margin:0;padding:0;cursor:text}
-#code-workbench[data-track=linux] #code-command label::after{content:none}
-#code-workbench[data-track=linux] #code-cli{flex:1 1 100px;width:auto;min-width:80px;min-height:36px;margin:0;padding:0;background:transparent;border:0;border-radius:0;outline:none;box-shadow:none;color:#edf5ff;caret-color:#8fe2ab;font:16px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
-#code-workbench[data-track=linux] #code-command button{position:absolute;width:1px;height:1px;min-height:0;padding:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
-#code-workbench[data-track=linux] #code-command button:focus-visible{position:static;width:auto;height:auto;min-height:36px;padding:4px 10px;clip-path:none}
-#code-workbench[data-track=linux] #code-screen:focus-within{border-color:#8fe2ab}
-@media(max-width:760px){#code-workbench[data-track=linux] #code-screen{min-height:230px;max-height:50dvh;padding:10px;scroll-margin-bottom:20px}#code-workbench[data-track=linux] #code-cli{min-height:44px;font-size:16px}#code-workbench[data-track=linux] #code-command button{position:static;width:auto;height:auto;min-height:40px;padding:5px 10px;clip-path:none;font-size:13px}#code-workbench[data-track=linux] #code-command label{font-size:13px}}
+<style id="linform-inline-shell">
+#code-workbench:is([data-track=linux],[data-track=git],[data-track=docker],[data-track=kubernetes]) #code-screen{display:block;min-height:280px;max-height:440px;overflow:auto;background:#080d16;padding:14px;cursor:text;overscroll-behavior:contain}
+#code-workbench:is([data-track=linux],[data-track=git],[data-track=docker],[data-track=kubernetes]) #code-output{display:block;min-height:0;max-height:none;overflow:visible;margin:0;padding:0;color:#dce8fa;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+#code-workbench:is([data-track=linux],[data-track=git],[data-track=docker],[data-track=kubernetes]) #code-command:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:0 7px;min-height:36px;margin:0;padding:0;border:0;background:transparent;border-radius:0;box-shadow:none}
+#code-workbench:is([data-track=linux],[data-track=git],[data-track=docker],[data-track=kubernetes]) #code-command label{display:inline-block;flex:0 0 auto;max-width:100%;overflow-wrap:anywhere;color:var(--shell-prompt,#8fe2ab);font:600 14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;margin:0;padding:0;cursor:text}
+#code-workbench:is([data-track=linux],[data-track=git],[data-track=docker],[data-track=kubernetes]) #code-command label::after{content:none}
+#code-workbench:is([data-track=linux],[data-track=git],[data-track=docker],[data-track=kubernetes]) #code-cli{flex:1 1 100px;width:auto;min-width:80px;min-height:36px;margin:0;padding:0;background:transparent;border:0;border-radius:0;outline:none;box-shadow:none;color:#edf5ff;caret-color:var(--shell-prompt,#8fe2ab);font:16px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+#code-workbench:is([data-track=linux],[data-track=git],[data-track=docker],[data-track=kubernetes]) #code-command button{position:absolute;width:1px;height:1px;min-height:0;padding:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#code-workbench:is([data-track=linux],[data-track=git],[data-track=docker],[data-track=kubernetes]) #code-command button:focus-visible{position:static;width:auto;height:auto;min-height:36px;padding:4px 10px;clip-path:none}
+#code-workbench:is([data-track=linux],[data-track=git],[data-track=docker],[data-track=kubernetes]) #code-screen:focus-within{border-color:var(--shell-prompt,#8fe2ab)}
+@media(max-width:760px){#code-workbench:is([data-track=linux],[data-track=git],[data-track=docker],[data-track=kubernetes]) #code-screen{min-height:230px;max-height:50dvh;padding:10px;scroll-margin-bottom:20px}#code-workbench:is([data-track=linux],[data-track=git],[data-track=docker],[data-track=kubernetes]) #code-cli{min-height:44px;font-size:16px}#code-workbench:is([data-track=linux],[data-track=git],[data-track=docker],[data-track=kubernetes]) #code-command button{position:static;width:auto;height:auto;min-height:40px;padding:5px 10px;clip-path:none;font-size:13px}#code-workbench:is([data-track=linux],[data-track=git],[data-track=docker],[data-track=kubernetes]) #code-command label{font-size:13px}}
+#code-workbench[data-track=git]{--shell-prompt:#ffe08a}
+#code-workbench[data-track=docker]{--shell-prompt:#83adff}
+#code-workbench[data-track=kubernetes]{--shell-prompt:#ade1ff}
 </style>
 </body>
 </html>
