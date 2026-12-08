@@ -6151,7 +6151,10 @@ addEventListener('message',e=>{
 function updateLinuxPrompt(){
  const cwd=linux.run('pwd').text.trim();
  el('code-linux-files').textContent='Working directory: '+cwd;
- el('code-command-label').textContent='student@linform:'+ (cwd===tf.ROOT?'~':cwd.startsWith(tf.ROOT+'/')?'~'+cwd.slice(tf.ROOT.length):cwd)+'
+ el('code-command-label').textContent='student@linform:'+ (cwd===tf.ROOT?'~':cwd.startsWith(tf.ROOT+'/')?'~'+cwd.slice(tf.ROOT.length):cwd)+String.fromCharCode(36);
+}
+function runCommand(value){
+ const prompt=track==='linux'?el('code-command-label').textContent:String.fromCharCode(36);
  let result;const t=track==='terraform';
  if(t){
   if(value==='clear'&&!engine.pending&&!engine.consoleMode){
