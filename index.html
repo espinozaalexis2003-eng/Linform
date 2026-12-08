@@ -6083,16 +6083,16 @@ function refresh(clear=false){
  if(ex.project){projectCasePicker.value='0';loadPythonSample();}
  el('code-files').hidden=!t;el('code-linux-tools').hidden=!l;editor.hidden=el('code-file').hidden=!(p||t);
  el('code-run').hidden=!p;el('code-command').hidden=p;el('code-command-label').textContent=trackNames[track]+' terminal';
- cli.placeholder=t?'':'Type a '+trackNames[track]+' command';cli.value='';editor.placeholder=t?'':ex.project?'Write your solution here…':'Type the example here…';
+ cli.placeholder=t||l?'':'Type a '+trackNames[track]+' command';cli.value='';editor.placeholder=t?'':ex.project?'Write your solution here…':'Type the example here…';
  el('code-output-label').textContent=t?'Terminal':'Output';
  el('code-line-numbers').hidden=el('code-editor-help').hidden=el('code-tf-resources').hidden=!t;
  if(t){showTerraformReference();syncTerraformFinish();renderTerraformResources();updateStarterAvailability();}
 
  if(p){editor.value=saved.py?.[pyKey()]||'';el('code-file').textContent='main.py';}
- if(clear||p)output.textContent=p?'Run the script to see its output here.':t?'Write your Terraform files, then open the terminal.':'Command output appears here.';
+ if(clear||p)output.textContent=p?'Run the script to see its output here.':t?'Write your Terraform files, then open the terminal.':l?'Linform Linux shell · Type help to get started.':'Command output appears here.';
  el('code-note').textContent=['git','docker','kubernetes'].includes(track)?'Browser simulation. Nothing is installed, pushed to GitHub, or deployed. Workspace state lasts until refresh.':p?'Python runs in your browser. The first run downloads the runtime.':t?'Simulated Terraform. Files save in this browser.':'This shell works on practice files only. It does not connect to your device or a cloud account.';
  el('code-shell-tip').textContent=!p?'Try help for more commands. Use ↑ and ↓ to recall commands.':'';
- if(l)el('code-linux-files').textContent='Working directory: '+linux.run('pwd').text;
+ if(l)updateLinuxPrompt();
 }
 function resetCodeFeedback(){
  status.textContent='';
@@ -6148,7 +6148,143 @@ addEventListener('message',e=>{
  }
  pythonRunSample=null;
 });
+function updateLinuxPrompt(){
+ const cwd=linux.run('pwd').text.trim();
+ el('code-linux-files').textContent='Working directory: '+cwd;
+ el('code-command-label').textContent='student@linform:'+ (cwd===tf.ROOT?'~':cwd.startsWith(tf.ROOT+'/')?'~'+cwd.slice(tf.ROOT.length):cwd)+'
+ let result;const t=track==='terraform';
+ if(t){
+  if(value==='clear'&&!engine.pending&&!engine.consoleMode){
+   result={clear:true,exitCode:0};
+  }else{
+   // Use each file's existing line count to split the line-oriented formatter's output.
+   engine.variableFile=files['terraform.tfvars'];
+   const parts=names.filter(n=>n.endsWith('.tf')&&files[n].trim()).map(n=>[n,files[n]]);
+   engine.config=parts.map(([,contents])=>contents).join('\n');
+   engine.sourceLocation=line=>{
+    for(const [name,contents] of parts){
+     const count=contents.split('\n').length;
+     if(line<=count)return name+':'+line;
+     line-=count;
+    }
+    return 'Terraform configuration';
+   };
+   result=engine.run(value);
+   if(/^terraform\s+fmt(?:\s|$)/.test(value)&&result.exitCode===0&&!/\s--?(?:check|help)\b/.test(value)&&parts.length){
+    const leading=(parts[0][1].match(/^(?:[^\S\n]*\n)*/)[0].match(/\n/g)||[]).length;
+    const lines=Array(leading).fill('').concat(engine.config.trimEnd().split('\n'));
+    for(const [name,contents] of parts)files[name]=lines.splice(0,contents.split('\n').length).join('\n')+'\n';
+    saveTerraformFiles();selectFile(file);
+   }
+  }
+  renderTerraformResources();
+ }else if(track==='git'){
+  result=value==='help'?{ok:true,text:'Try git init, git status, git add, git diff, git commit, git log, or git switch. You can also edit a file with echo "text" > README.md.'}:git.run(value);
+ }else if(track==='docker'||track==='kubernetes'){
+  try{const reply=(track==='docker'?docker:kubernetes)(value);result=typeof reply==='string'?{ok:true,text:reply}:reply;}
+  catch(error){result={ok:false,text:error.message};}
+ }else{
+  if(value==='help')result={ok:true,text:'Navigation: pwd, ls, cd, tree. Files: mkdir, touch, cat, cp, mv, rm. Text: echo, grep, head, tail, wc, sort, uniq. Inspect: whoami, stat, du, find. Use > to write and | to pipe.'};
+  else if(/(^|\|\s*)(terraform|git|nano|code)\b/.test(value))result={ok:false,text:'Use this terminal for Linux commands. Type help for examples.'};
+  else {try{result=linux.run(value);}catch(error){result={ok:false,text:error.message||'Unable to run command.'};}}
+ }
+ if(result.clear)output.textContent='';
+ else output.textContent=(output.textContent+(output.textContent?'\n':'')+prompt+' '+value+(result.text?'\n'+result.text.trimEnd():'')).slice(-16000);
+ output.scrollTop=output.scrollHeight;
+ const screen=el('code-screen');screen.scrollTop=screen.scrollHeight;
+ if(track==='linux')updateLinuxPrompt();
+ resetCodeFeedback();
+ if(result.ok===false||(result.exitCode??0)!==0){
+  status.textContent='Read the message above and try again.';
+ }else if(!t&&value===item().text){
+  showCodeSuccess('Example complete.');
+ }
+}
+function setExample(i){if(!exampleChoices().includes(i))return;if(i!==index)pythonPassedSamples.clear();index=i;refresh();}
+for(const k of tracks)el('code-'+k).onclick=()=>{if(track===k)return;pythonPassedSamples.clear();track=k;index=0;history=[];cursor=0;refresh(true);};
+selector.onchange=()=>setExample(Number(selector.value));el('code-prev').onclick=()=>{const choices=exampleChoices();setExample(choices[choices.indexOf(index)-1]);};el('code-next').onclick=()=>{const choices=exampleChoices();setExample(choices[choices.indexOf(index)+1]);};
+el('code-success-next').onclick=()=>{
+ el('code-next').click();
+ cli.focus();
+};
+el('code-files').querySelectorAll('button').forEach(b=>b.onclick=()=>{filePicker.value=b.dataset.file;filePicker.onchange();});
+editor.oninput=()=>{
+ if(track==='python'){saved.py??={};saved.py[pyKey()]=editor.value;pythonPassedSamples.clear();resetCodeFeedback();}
+ else if(track==='terraform'){files[file]=editor.value;engine.pending=null;updateLineNumbers();saveTerraformFiles();updateStarterAvailability();return;}
+ remember();
+};
+let releaseEditorTab=false;
+editor.addEventListener('blur',()=>{releaseEditorTab=false;});
+editor.addEventListener('scroll',()=>{el('code-line-numbers').scrollTop=editor.scrollTop;});
+editor.addEventListener('keydown',event=>{
+ if(track!=='terraform'||event.isComposing)return;
+ if(event.key==='Escape'){releaseEditorTab=true;return;}
+ const release=releaseEditorTab;releaseEditorTab=false;
+ if(event.ctrlKey||event.metaKey||event.altKey)return;
+ const {selectionStart:start,selectionEnd:end,value}=editor;
+ const before=value.slice(value.lastIndexOf('\n',start-1)+1,start);
+ const indent=before.match(/^[ \t]*/)[0];
+ let insert;
+ if(event.key==='Tab'&&!event.shiftKey&&!release)insert='  ';
+ if(event.key==='Enter'){
+  const opens=/[\[{]\s*$/.test(before);
+  insert='\n'+indent+(opens?'  ':'');
+  if(opens&&/^[}\]]/.test(value.slice(end))){
+   const cursor=start+insert.length;
+   insert+='\n'+indent;
+   event.preventDefault();
+   if(value.length-end+start+insert.length>editor.maxLength)return;
+   if(!document.execCommand('insertText',false,insert)){
+    editor.setRangeText(insert,start,end,'end');editor.oninput();
+   }
+   editor.setSelectionRange(cursor,cursor);
+   return;
+  }
+ }
+ if(event.key==='}'&&/^ {2,}$/.test(before)&&start===end){
+  event.preventDefault();editor.setRangeText('}',start-2,end,'end');editor.oninput();return;
+ }
+ if(insert===undefined)return;
+ event.preventDefault();
+ if(value.length-end+start+insert.length>editor.maxLength)return;
+ if(!document.execCommand('insertText',false,insert)){
+  editor.setRangeText(insert,start,end,'end');editor.oninput();
+ }
+});
+el('code-reset').onclick=()=>{
+ if(!confirm('Reset this track’s workspace?'))return;
+ if(track==='python'){delete saved.py?.[pyKey()];pythonPassedSamples.clear();}
+ if(track==='terraform'){
+  const project=projectPicker.value;
+  if(project==='aws')delete saved.tf;
+  else if(saved.tfProjects)delete saved.tfProjects[project];
+  terraformEngines.delete(project);
+  loadTerraformProject();
+ }
+ if(track==='linux'){linux=new tf.Workspace();delete linux.git.files['main.tf'];linux.git.files['notes.txt']='Welcome to the Linux practice shell.\n';}
+ if(track==='git')git=new tf.Workspace();
+ if(track==='docker')docker=simulations.docker();
+ if(track==='kubernetes')kubernetes=simulations.kubernetes();
+ history=[];cursor=0;remember();refresh(true);
+};
+el('code-run').onclick=python;el('code-stop').onclick=()=>{cancel();output.textContent='Python stopped.';};
+function submitTerminal(){const value=cli.value.trim();if(track==='python'||(track==='terraform'&&!finishedBuilding)||!value)return;history.push(value);if(history.length>60)history.shift();cursor=history.length;try{runCommand(value);}catch(error){status.textContent=error.message||'Unable to run command. Try again.';}cli.value='';cli.focus({preventScroll:true});};
+el('code-command').onsubmit=e=>{e.preventDefault();submitTerminal();};
+el('code-screen').addEventListener('click',e=>{if(track==='python'||el('code-command').hidden||e.target.closest('button,input,a,select')||window.getSelection()?.toString())return;cli.focus({preventScroll:true});});
+cli.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();submitTerminal();return;}if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();cursor=Math.max(0,Math.min(history.length,cursor+(e.key==='ArrowUp'?-1:1)));cli.value=history[cursor]||'';}};
+function openCodeRoute(){
+ if(location.hash.startsWith('#code-')&&tracks.includes(location.hash.slice(6))){if(pending)cancel();pythonPassedSamples.clear();track=location.hash.slice(6);index=0;history=[];cursor=0;refresh(true);return;}
+ if(location.hash!=='#code'&&pending){cancel();output.textContent='Run the script to see its output here.';}
+}
+addEventListener('hashchange',openCodeRoute);
+newWorkspace();refresh(true);openCodeRoute();
+window.LinformCodeLab=Object.freeze({setAccess:setCodeAccess});
+setCodeAccess(document.body.getAttribute('data-premium-member')==='true',window.LinformAccount?.identity());
+})();
+;
+}
 function runCommand(value){
+ const prompt=track==='linux'?el('code-command-label').textContent:'
  let result;const t=track==='terraform';
  if(t){
   if(value==='clear'&&!engine.pending&&!engine.consoleMode){
@@ -6189,7 +6325,136 @@ function runCommand(value){
  else output.textContent=(output.textContent+'\n\n$ '+value+(result.text?'\n'+result.text:'')).slice(-16000);
  output.scrollTop=output.scrollHeight;
  const screen=el('code-screen');screen.scrollTop=screen.scrollHeight;
- if(track==='linux')el('code-linux-files').textContent='Working directory: '+linux.run('pwd').text;
+ if(track==='linux')updateLinuxPrompt();
+ resetCodeFeedback();
+ if(result.ok===false||(result.exitCode??0)!==0){
+  status.textContent='Read the message above and try again.';
+ }else if(!t&&value===item().text){
+  showCodeSuccess('Example complete.');
+ }
+}
+function setExample(i){if(!exampleChoices().includes(i))return;if(i!==index)pythonPassedSamples.clear();index=i;refresh();}
+for(const k of tracks)el('code-'+k).onclick=()=>{if(track===k)return;pythonPassedSamples.clear();track=k;index=0;history=[];cursor=0;refresh(true);};
+selector.onchange=()=>setExample(Number(selector.value));el('code-prev').onclick=()=>{const choices=exampleChoices();setExample(choices[choices.indexOf(index)-1]);};el('code-next').onclick=()=>{const choices=exampleChoices();setExample(choices[choices.indexOf(index)+1]);};
+el('code-success-next').onclick=()=>{
+ el('code-next').click();
+ cli.focus();
+};
+el('code-files').querySelectorAll('button').forEach(b=>b.onclick=()=>{filePicker.value=b.dataset.file;filePicker.onchange();});
+editor.oninput=()=>{
+ if(track==='python'){saved.py??={};saved.py[pyKey()]=editor.value;pythonPassedSamples.clear();resetCodeFeedback();}
+ else if(track==='terraform'){files[file]=editor.value;engine.pending=null;updateLineNumbers();saveTerraformFiles();updateStarterAvailability();return;}
+ remember();
+};
+let releaseEditorTab=false;
+editor.addEventListener('blur',()=>{releaseEditorTab=false;});
+editor.addEventListener('scroll',()=>{el('code-line-numbers').scrollTop=editor.scrollTop;});
+editor.addEventListener('keydown',event=>{
+ if(track!=='terraform'||event.isComposing)return;
+ if(event.key==='Escape'){releaseEditorTab=true;return;}
+ const release=releaseEditorTab;releaseEditorTab=false;
+ if(event.ctrlKey||event.metaKey||event.altKey)return;
+ const {selectionStart:start,selectionEnd:end,value}=editor;
+ const before=value.slice(value.lastIndexOf('\n',start-1)+1,start);
+ const indent=before.match(/^[ \t]*/)[0];
+ let insert;
+ if(event.key==='Tab'&&!event.shiftKey&&!release)insert='  ';
+ if(event.key==='Enter'){
+  const opens=/[\[{]\s*$/.test(before);
+  insert='\n'+indent+(opens?'  ':'');
+  if(opens&&/^[}\]]/.test(value.slice(end))){
+   const cursor=start+insert.length;
+   insert+='\n'+indent;
+   event.preventDefault();
+   if(value.length-end+start+insert.length>editor.maxLength)return;
+   if(!document.execCommand('insertText',false,insert)){
+    editor.setRangeText(insert,start,end,'end');editor.oninput();
+   }
+   editor.setSelectionRange(cursor,cursor);
+   return;
+  }
+ }
+ if(event.key==='}'&&/^ {2,}$/.test(before)&&start===end){
+  event.preventDefault();editor.setRangeText('}',start-2,end,'end');editor.oninput();return;
+ }
+ if(insert===undefined)return;
+ event.preventDefault();
+ if(value.length-end+start+insert.length>editor.maxLength)return;
+ if(!document.execCommand('insertText',false,insert)){
+  editor.setRangeText(insert,start,end,'end');editor.oninput();
+ }
+});
+el('code-reset').onclick=()=>{
+ if(!confirm('Reset this track’s workspace?'))return;
+ if(track==='python'){delete saved.py?.[pyKey()];pythonPassedSamples.clear();}
+ if(track==='terraform'){
+  const project=projectPicker.value;
+  if(project==='aws')delete saved.tf;
+  else if(saved.tfProjects)delete saved.tfProjects[project];
+  terraformEngines.delete(project);
+  loadTerraformProject();
+ }
+ if(track==='linux')linux=new tf.Workspace();
+ if(track==='git')git=new tf.Workspace();
+ if(track==='docker')docker=simulations.docker();
+ if(track==='kubernetes')kubernetes=simulations.kubernetes();
+ history=[];cursor=0;remember();refresh(true);
+};
+el('code-run').onclick=python;el('code-stop').onclick=()=>{cancel();output.textContent='Python stopped.';};
+el('code-command').onsubmit=e=>{e.preventDefault();const value=cli.value.trim();if(track==='python'||(track==='terraform'&&!finishedBuilding)||!value)return;history.push(value);if(history.length>60)history.shift();cursor=history.length;try{runCommand(value);}catch(error){status.textContent=error.message||'Unable to run command. Try again.';}cli.value='';cli.focus({preventScroll:true});};
+el('code-screen').addEventListener('click',e=>{if(track==='python'||el('code-command').hidden||e.target.closest('button,input,a,select')||window.getSelection()?.toString())return;cli.focus({preventScroll:true});});
+cli.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();cursor=Math.max(0,Math.min(history.length,cursor+(e.key==='ArrowUp'?-1:1)));cli.value=history[cursor]||'';}};
+function openCodeRoute(){
+ if(location.hash.startsWith('#code-')&&tracks.includes(location.hash.slice(6))){if(pending)cancel();pythonPassedSamples.clear();track=location.hash.slice(6);index=0;history=[];cursor=0;refresh(true);return;}
+ if(location.hash!=='#code'&&pending){cancel();output.textContent='Run the script to see its output here.';}
+}
+addEventListener('hashchange',openCodeRoute);
+newWorkspace();refresh(true);openCodeRoute();
+window.LinformCodeLab=Object.freeze({setAccess:setCodeAccess});
+setCodeAccess(document.body.getAttribute('data-premium-member')==='true',window.LinformAccount?.identity());
+})();
+;
+ let result;const t=track==='terraform';
+ if(t){
+  if(value==='clear'&&!engine.pending&&!engine.consoleMode){
+   result={clear:true,exitCode:0};
+  }else{
+   // Use each file's existing line count to split the line-oriented formatter's output.
+   engine.variableFile=files['terraform.tfvars'];
+   const parts=names.filter(n=>n.endsWith('.tf')&&files[n].trim()).map(n=>[n,files[n]]);
+   engine.config=parts.map(([,contents])=>contents).join('\n');
+   engine.sourceLocation=line=>{
+    for(const [name,contents] of parts){
+     const count=contents.split('\n').length;
+     if(line<=count)return name+':'+line;
+     line-=count;
+    }
+    return 'Terraform configuration';
+   };
+   result=engine.run(value);
+   if(/^terraform\s+fmt(?:\s|$)/.test(value)&&result.exitCode===0&&!/\s--?(?:check|help)\b/.test(value)&&parts.length){
+    const leading=(parts[0][1].match(/^(?:[^\S\n]*\n)*/)[0].match(/\n/g)||[]).length;
+    const lines=Array(leading).fill('').concat(engine.config.trimEnd().split('\n'));
+    for(const [name,contents] of parts)files[name]=lines.splice(0,contents.split('\n').length).join('\n')+'\n';
+    saveTerraformFiles();selectFile(file);
+   }
+  }
+  renderTerraformResources();
+ }else if(track==='git'){
+  result=value==='help'?{ok:true,text:'Try git init, git status, git add, git diff, git commit, git log, or git switch. You can also edit a file with echo "text" > README.md.'}:git.run(value);
+ }else if(track==='docker'||track==='kubernetes'){
+  try{const reply=(track==='docker'?docker:kubernetes)(value);result=typeof reply==='string'?{ok:true,text:reply}:reply;}
+  catch(error){result={ok:false,text:error.message};}
+ }else{
+  if(value==='help')result={ok:true,text:'Navigation: pwd, ls, cd, tree. Files: mkdir, touch, cat, cp, mv, rm. Text: echo, grep, head, tail, wc, sort, uniq. Inspect: whoami, stat, du, find. Use > to write and | to pipe.'};
+  else if(/(^|\|\s*)(terraform|git|nano|code)\b/.test(value))result={ok:false,text:'Use this terminal for Linux commands. Type help for examples.'};
+  else {try{result=linux.run(value);}catch(error){result={ok:false,text:error.message||'Unable to run command.'};}}
+ }
+ if(result.clear)output.textContent='';
+ else output.textContent=(output.textContent+'\n\n$ '+value+(result.text?'\n'+result.text:'')).slice(-16000);
+ output.scrollTop=output.scrollHeight;
+ const screen=el('code-screen');screen.scrollTop=screen.scrollHeight;
+ if(track==='linux')updateLinuxPrompt();
  resetCodeFeedback();
  if(result.ok===false||(result.exitCode??0)!==0){
   status.textContent='Read the message above and try again.';
@@ -6528,6 +6793,19 @@ body{min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top,0px) env
 #code-workbench #code-cli{flex:1 1 0;width:0;min-width:0;min-height:44px;font-size:16px;line-height:1.4;pointer-events:auto;user-select:text;-webkit-user-select:text;touch-action:manipulation}
 #code-workbench #code-command button{flex:0 0 auto;min-height:44px;touch-action:manipulation}
 @media(max-width:760px){#code-workbench{padding:12px;min-width:0}#code-workbench .lf-code-panels{grid-template-columns:minmax(0,1fr)}#code-workbench:not([data-track=python]) #code-screen{padding:9px;min-height:240px}#code-workbench:not([data-track=python]) #code-output{font-size:14px;min-height:150px;max-height:40dvh}#code-workbench #code-command button{padding:8px 10px;font-size:13px}#code-workbench :is(textarea,input,select){font-size:16px}#terminal-input,#tf-input,#git-input{font-size:16px;autocorrect:off}}
+</style>
+
+<style id="linform-linux-inline-shell">
+#code-workbench[data-track=linux] #code-screen{display:block;min-height:280px;max-height:440px;overflow:auto;background:#080d16;padding:14px;cursor:text;overscroll-behavior:contain}
+#code-workbench[data-track=linux] #code-output{display:block;min-height:0;max-height:none;overflow:visible;margin:0;padding:0;color:#dce8fa;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+#code-workbench[data-track=linux] #code-command:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:0 7px;min-height:36px;margin:0;padding:0;border:0;background:transparent;border-radius:0;box-shadow:none}
+#code-workbench[data-track=linux] #code-command label{display:inline-block;flex:0 0 auto;max-width:100%;overflow-wrap:anywhere;color:#8fe2ab;font:600 14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;margin:0;padding:0;cursor:text}
+#code-workbench[data-track=linux] #code-command label::after{content:none}
+#code-workbench[data-track=linux] #code-cli{flex:1 1 100px;width:auto;min-width:80px;min-height:36px;margin:0;padding:0;background:transparent;border:0;border-radius:0;outline:none;box-shadow:none;color:#edf5ff;caret-color:#8fe2ab;font:16px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+#code-workbench[data-track=linux] #code-command button{position:absolute;width:1px;height:1px;min-height:0;padding:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#code-workbench[data-track=linux] #code-command button:focus-visible{position:static;width:auto;height:auto;min-height:36px;padding:4px 10px;clip-path:none}
+#code-workbench[data-track=linux] #code-screen:focus-within{border-color:#8fe2ab}
+@media(max-width:760px){#code-workbench[data-track=linux] #code-screen{min-height:230px;max-height:50dvh;padding:10px;scroll-margin-bottom:20px}#code-workbench[data-track=linux] #code-cli{min-height:44px;font-size:16px}#code-workbench[data-track=linux] #code-command button{position:static;width:auto;height:auto;min-height:40px;padding:5px 10px;clip-path:none;font-size:13px}#code-workbench[data-track=linux] #code-command label{font-size:13px}}
 </style>
 </body>
 </html>
