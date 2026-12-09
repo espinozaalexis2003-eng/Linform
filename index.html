@@ -5190,6 +5190,8 @@ class CloudTerraform extends window.LinformTerraform.Simulator{
   return Error(this.sourceLocation?this.sourceLocation(line)+': '+message:message);
  }
  model(overrides={}){const parsed=this.parse(),variables={},resources={},outputs={},seen=new Set();
+  const explicitOverrides=overrides;
+  this.variableWarnings=[];
   const fail=(block,message,key)=>this.diagnostic(block.attributeLines[key]||block.line,message);
   let variableLines={};
   if(this.variableFile?.trim()){
@@ -5206,7 +5208,10 @@ class CloudTerraform extends window.LinformTerraform.Simulator{
   if(parsed.length>50)throw Error('Keep this practice project under 50 blocks.');
   for(const b of parsed.filter(block=>block.kind!=='locals')){const id=b.kind+':'+b.name+':'+(b.second||'');if(seen.has(id))throw fail(b,'Duplicate block '+b.name);seen.add(id);}
   for(const b of parsed.filter(b=>b.kind==='variable')){for(const k of Object.keys(b.attrs))if(!['type','default','description','sensitive'].includes(k))throw fail(b,'Unsupported variable setting '+k,k);const v=own(overrides,b.name)?overrides[b.name]:b.attrs.default===undefined?undefined:this.expression(b.attrs.default);if(v===undefined)throw fail(b,'Set a default for '+b.name+' or pass -var.');const expected={string:'string',number:'number',bool:'boolean'}[b.attrs.type];if(b.attrs.type&&!expected)throw fail(b,'Use string, number or bool variables.','type');if(expected&&typeof v!==expected)throw Object.hasOwn(variableLines,b.name)?Error('terraform.tfvars:'+(variableLines[b.name]-1)+': Variable '+b.name+' must be '+b.attrs.type):fail(b,'Variable '+b.name+' must be '+b.attrs.type,'default');variables[b.name]=v;}
-  for(const key of Object.keys(overrides))if(!parsed.some(b=>b.kind==='variable'&&b.name===key))throw Error((Object.hasOwn(variableLines,key)?'terraform.tfvars:'+(variableLines[key]-1)+': ':'')+'Undeclared variable '+key);
+  for(const key of Object.keys(overrides))if(!parsed.some(b=>b.kind==='variable'&&b.name===key)){
+   if(!Object.hasOwn(variableLines,key)||Object.hasOwn(explicitOverrides,key))throw Error('Undeclared variable '+key+' supplied with -var.');
+   this.variableWarnings.push('terraform.tfvars:'+(variableLines[key]-1)+': Value for undeclared variable "'+key+'" was ignored. Declare it in variables.tf if you intend to use it.');
+  }
   const locals=new Map(), resolving=new Set();
   for(const b of parsed.filter(block=>block.kind==='locals')){
    for(const [name,expression] of Object.entries(b.attrs)){
@@ -5274,6 +5279,21 @@ class CloudTerraform extends window.LinformTerraform.Simulator{
   if(sub==='mv'){this.requireInit();if(!this.state.resources[from]||!to||!Object.hasOwn(SCHEMAS,to.split('.')[0])||!/^\w+\.[\w-]+$/.test(to)||this.state.resources[to])throw Error('Use terraform state mv EXISTING_ADDRESS NEW_ADDRESS with a supported resource type.');if(from.split('.')[0]!==to.split('.')[0])throw Error('Move within the same resource type in this practice model.');this.state.resources[to]=this.state.resources[from];delete this.state.resources[from];this.state.serial++;this.pending=null;return {text:'[simulation] Moved '+from+' to '+to+' in practice state. Update the .tf block name too.',exitCode:0};}
   if(sub==='push'){this.requireInit();const state=JSON.parse(this.readFile(from));if(state.simulation!==true||!state.resources||!state.outputs||Array.isArray(state.resources))throw Error('Use a state export from this practice terminal only.');for(const [address,r]of Object.entries(state.resources)){if(!/^\w+\.[\w-]+$/.test(address)||!this.resourceTypes.includes(address.split('.')[0])||!r||typeof r!=='object'||!Object.hasOwn(r,'input'))throw Error('Invalid practice resource in imported state.');}if(Object.keys(state.resources).length>40)throw Error('Limit: 40 practice resources.');this.state.resources=JSON.parse(JSON.stringify(state.resources));this.state.outputs=JSON.parse(JSON.stringify(state.outputs));this.state.serial++;this.pending=null;return {text:'[simulation] Restored practice state. No external backend was contacted.',exitCode:0};}
   return super.stateCommand(args);
+ }
+ run(input){
+  this.variableWarnings=[];
+  const result=super.run(input);
+  const warnings=[...new Set(this.variableWarnings)];
+  if(warnings.length&&(result.exitCode===0||result.exitCode===2)){
+   if(/^\s*terraform\s+validate\b/.test(input)&&/(?:^|\s)-json(?:\s|$)/.test(input)){
+    const data=JSON.parse(result.text);
+    data.diagnostics.push(...warnings.map(detail=>({severity:'warning',summary:'Value for undeclared variable',detail})));
+    result.text=JSON.stringify(data,null,2);
+   }else if(/(?:^|\s)-json(?:\s|$)/.test(input)){
+    try{const data=JSON.parse(result.text);data.warnings=warnings;result.text=JSON.stringify(data,null,2);}catch{}
+   }else result.text+='\n\n'+warnings.map(warning=>'Warning: '+warning).join('\n');
+  }
+  return result;
  }
  execute(input){const a=window.LinformTerraform.words(input.trim());if(!this.pending&&!this.consoleMode&&a[0]==='terraform'){
   if(a[1]==='init'){if(a.slice(2).some(v=>!['-upgrade','-reconfigure','-backend=false','-no-color'].includes(v)))throw Error('Use terraform init or a supported initialization flag.');this.initialized=true;this.steps.init=true;return {text:'[simulation] Initialized your cloud practice workspace.\n'+this.providerDescription+' No provider downloads, credentials or cloud connections.',exitCode:0};}
