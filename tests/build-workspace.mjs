@@ -125,3 +125,26 @@ test('Google Cloud links VM to its subnet, reports region errors and estimates c
  run(restored,'terraform destroy -auto-approve');
  assert.equal(Object.keys(restored.tf.state.resources).length,0);
 });
+
+test('AWS Code Lab six-file reference project validates, applies and exposes all three connected resources',()=>{
+ const resources=JSON.parse(html.match(/const awsStarterResources=(\[[^\n]+\]);/)[1]);
+ const lessons=JSON.parse(html.match(/const awsFiles=(\[[^\n]+\])\.map\(args=>write\(\.\.\.args\)\);/)[1]);
+ const files=Object.fromEntries(lessons.map(([,name,source])=>[name,source]));
+ const {CodeLabTerraform,resourceExampleCode}=ctx.window.LinformBuild;
+ assert.equal(resources.map(resourceExampleCode).join('\n\n').trim().replace(/[ \t]+$/gm,''),files['main.tf'].trim().replace(/[ \t]+$/gm,''));
+ const engine=new CodeLabTerraform('aws');
+ engine.config=Object.entries(files).filter(([name])=>name.endsWith('.tf')).map(([,source])=>source).join('\n');
+ engine.variableFile=files['terraform.tfvars'];
+ for(const command of ['terraform init','terraform validate','terraform plan','terraform apply','yes']){
+  const result=engine.run(command);assert.equal(result.exitCode,0,command+': '+result.text);
+ }
+ assert.deepEqual(Object.keys(engine.state.resources).sort(),['aws_instance.web','aws_subnet.app','aws_vpc.lab']);
+ assert.equal(engine.state.resources['aws_subnet.app'].vpc_id,engine.state.resources['aws_vpc.lab'].id);
+ assert.equal(engine.state.resources['aws_instance.web'].subnet_id,engine.state.resources['aws_subnet.app'].id);
+ assert.equal(engine.state.resources['aws_vpc.lab'].cidr_block,'10.0.0.0/16');
+ assert.equal(engine.state.resources['aws_subnet.app'].cidr_block,'10.0.1.0/24');
+ assert.equal(Object.keys(engine.state.outputs).length,3);
+ assert.match(engine.run('terraform state list').text,/aws_instance.web/);
+ assert.equal(engine.run('terraform destroy -auto-approve').exitCode,0);
+ assert.equal(Object.keys(engine.state.resources).length,0);
+});
