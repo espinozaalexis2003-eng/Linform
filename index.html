@@ -5851,7 +5851,8 @@ linux:[
 const freeExampleIndices={
  git:[0,1,2],docker:[0,2,3],kubernetes:[0,1,2],linux:[0,1,6],
 };
-const awsFiles=lessons.terraform;
+const awsStarterResources=[["VPC","aws_vpc","lab",{"cidr_block":"local.vpc_cidr","enable_dns_support":"true","enable_dns_hostnames":"true","tags":"{ Name = var.project_name }"},"","A VPC is the private network. Its CIDR comes from locals.tf. The Name tag uses the input project name."],["Subnet","aws_subnet","app",{"vpc_id":"aws_vpc.lab.id","cidr_block":"local.subnet_cidr","map_public_ip_on_launch":"false","tags":"{ Name = \"linform-app-subnet\" }"},"","The VPC ID connects this subnet to the VPC. Its /24 range sits within the VPC /16 range."],["EC2 instance","aws_instance","web",{"ami":"var.ami_id","instance_type":"var.instance_type","subnet_id":"aws_subnet.app.id","associate_public_ip_address":"false","tags":"{ Name = \"linform-web\" }"},"","The subnet ID places EC2 inside the subnet. The AMI and instance type are inputs. This private practice instance has no public IP."]];
+const awsFiles=[["Build the connected AWS network","main.tf","resource \"aws_vpc\" \"lab\" {\n  cidr_block = local.vpc_cidr\n  enable_dns_support = true\n  enable_dns_hostnames = true\n  tags = { Name = var.project_name }\n}\n\nresource \"aws_subnet\" \"app\" {\n  vpc_id = aws_vpc.lab.id\n  cidr_block = local.subnet_cidr\n  map_public_ip_on_launch = false\n  tags = { Name = \"linform-app-subnet\" }\n}\n\nresource \"aws_instance\" \"web\" {\n  ami = var.ami_id\n  instance_type = var.instance_type\n  subnet_id = aws_subnet.app.id\n  associate_public_ip_address = false\n  tags = { Name = \"linform-web\" }\n}","Write VPC first, subnet second, EC2 third. Terraform follows resource references, not the order in which you type."],["Declare the project inputs","variables.tf","variable \"project_name\" {\n  type    = string\n  default = \"linform-lab\"\n}\n\nvariable \"instance_type\" {\n  type    = string\n  default = \"t3.micro\"\n}\n\nvariable \"ami_id\" {\n  type    = string\n  default = \"ami-linform-demo\"\n}","Declare each input once. type = string requires text; default is used when no override is supplied."],["Define the network ranges","locals.tf","locals {\n  vpc_cidr    = \"10.0.0.0/16\"\n  subnet_cidr = \"10.0.1.0/24\"\n}","locals defines reusable values inside the configuration. The VPC /16 contains the subnet /24. Refer to them as local.vpc_cidr and local.subnet_cidr."],["Display the resource IDs","outputs.tf","output \"vpc_id\" {\n  value = aws_vpc.lab.id\n}\n\noutput \"subnet_id\" {\n  value = aws_subnet.app.id\n}\n\noutput \"instance_id\" {\n  value = aws_instance.web.id\n}","Each output reads a resource ID. After apply, terraform output displays all three simulated IDs."],["Configure Terraform and AWS","versions.tf","terraform {\n  required_version = \">= 1.4.0\"\n}\n\nprovider \"aws\" {\n  region = \"us-east-1\"\n}","The version constraint describes compatible Terraform versions; the provider block sets the region. This browser lab does not contact AWS."],["Set the project input values","terraform.tfvars","project_name  = \"linform-lab\"\ninstance_type = \"t3.micro\"\nami_id        = \"ami-linform-demo\"","These assignments override the matching variable defaults. Do not repeat variable blocks here. The AMI is a simulator-only placeholder."]].map(args=>write(...args));
 const projectFiles={
  aws:awsFiles,
  azure:[
@@ -5878,7 +5879,7 @@ const projectFiles={
  ],
 };
 const projects={
- aws:{title:'AWS · VPC, subnet and EC2 basics',resources:tf.freeTerraformExamples.aws},
+ aws:{title:'AWS · Linform VPC, subnet and EC2 project',resources:awsStarterResources},
  azure:{title:'Microsoft Azure · Network basics',resources:tf.freeTerraformExamples.azure},
  gcp:{title:'Google Cloud · Network and VM basics',resources:tf.freeTerraformExamples.gcp},
 };
@@ -5893,7 +5894,7 @@ const projectPicker=el('code-tf-project-choice'), filePicker=el('code-tf-file-ch
 const commandGuide=el('code-tf-guide'), finish=el('code-tf-finish'), starterButton=el('code-tf-load-starter');
 let memberIdentity=null;
 const exampleChoices=()=>memberIdentity||track==='terraform'||track==='python'?lessons[track].map((_,i)=>i):freeExampleIndices[track];
-const resourceChoices=project=>memberIdentity?tf.premiumTerraformExamples[project]:projects[project].resources;
+const resourceChoices=project=>memberIdentity?(project==='aws'?[...awsStarterResources,...tf.premiumTerraformExamples.aws.filter(example=>!['VPC','Subnet','Basic EC2 instance'].includes(example[0]))]:tf.premiumTerraformExamples[project]):projects[project].resources;
 let finishedBuilding=false;
 let activePythonSample=null, pythonRunSample=null, pythonRunSource='';
 const pythonPassedSamples=new Set();
@@ -5928,7 +5929,7 @@ function showTerraformReference(){
  el('code-example-title').textContent=example?example[0]:lesson.title;
  el('code-task').textContent=example
   ? (!example[1]?(memberIdentity?'Use this basic EC2 block or the EC2 web server example.':'Add this block to main.tf to practice launching a basic EC2 instance.'):'Add this block to main.tf. Keep the blocks you already wrote.')
-  : (lesson.file==='main.tf'?'Use the resource menu to build main.tf.':'Type this example in '+lesson.file+'.');
+  : (lesson.file==='main.tf'?(project==='aws'?'Type the complete connected project, or use the resource menu to practice one block at a time.':'Use the resource menu to build main.tf.'):'Type this example in '+lesson.file+'.');
  el('code-explanation').textContent=example?(example[5]||'Add any resource blocks referenced here.'):lesson.explain;
  el('code-example-text').textContent=example
   ? tf.resourceExampleCode(example)
@@ -5960,14 +5961,11 @@ starterButton.onclick=()=>{
  if(track!=='terraform'||!updateStarterAvailability())return;
  const project=projectPicker.value;
  const resources=projects[project].resources.map(tf.resourceExampleCode);
- if(project==='aws'){
-  // Keep the standalone EC2 example intact and connect this starter's instance to its subnet.
-  resources[2]=resources[2].trimEnd().replace(/\n}$/, '\n  subnet_id = aws_subnet.app.id\n}');
- }
+
  for(const part of projectFiles[project]){
   if(part.file!=='main.tf')files[part.file]=part.text;
  }
- if(project==='aws')files['outputs.tf']='output "instance_id" {\n  value = aws_instance.web.id\n}';
+
  files['main.tf']=resources.join('\n\n')+'\n';
  engine.pending=null;
  saveTerraformFiles();
