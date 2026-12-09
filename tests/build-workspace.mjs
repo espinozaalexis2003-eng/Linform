@@ -148,3 +148,19 @@ test('AWS Code Lab six-file reference project validates, applies and exposes all
  assert.equal(engine.run('terraform destroy -auto-approve').exitCode,0);
  assert.equal(Object.keys(engine.state.resources).length,0);
 });
+
+for (const provider of ['azure','gcp']) {
+ test(provider+' starter references work together',()=>{
+  const source=html.split('const '+provider+'Files=')[1].split('.map(args=>write(...args));')[0];
+  const files=Object.fromEntries(JSON.parse(source).map(([,name,code])=>[name,code]));
+  const engine=new ctx.window.LinformBuild.CodeLabTerraform(provider);
+  engine.config=Object.entries(files).filter(([name])=>name.endsWith('.tf')).map(([,code])=>code).join('\n');
+  engine.variableFile=files['terraform.tfvars'];
+  for(const command of ['terraform init','terraform validate','terraform plan','terraform apply','yes']){
+   const result=engine.run(command);
+   assert.equal(result.exitCode,0,command+': '+result.text);
+  }
+  assert.equal(Object.keys(engine.state.resources).length,3);
+  assert.equal(Object.keys(engine.state.outputs).length,3);
+ });
+}
