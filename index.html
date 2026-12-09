@@ -1237,7 +1237,7 @@ Plan: 10 to add, 0 to change, 0 to destroy.</code></pre>
     <div id="code-tf-starter" class="code-tf-starter" hidden>
       <h3>Complete a Terraform starter build</h3>
       <p>Pick a cloud. Write each file from its reference, or load the missing supporting files. Choose a resource to see its main.tf example. Add all three resource blocks before running the complete project.</p>
-      <button class="button secondary" type="button" id="code-tf-load-starter">Load missing supporting files</button>
+      <button class="button secondary" type="button" id="code-tf-load-starter">Load or repair supporting files</button>
       <p class="small-note" id="code-tf-starter-status" role="status"></p>
     </div>
     <div id="code-tf-menus" hidden>
@@ -5946,20 +5946,33 @@ projectPicker.onchange=()=>{
 };
 finish.onclick=()=>{finishedBuilding=!finishedBuilding;syncTerraformFinish();if(finishedBuilding)commandGuide.focus();else finish.focus();};
 commandGuide.onchange=showTerraformCommands;
+function missingStarterVariables(){
+ const reference=projectFiles[projectPicker.value].find(part=>part.file==='variables.tf');
+ const combined=names.filter(name=>name.endsWith('.tf')).map(name=>files[name]||'').join('\n');
+ const declared=new Set(Array.from(combined.matchAll(/^\s*variable\s+"([\w-]+)"\s*\{/gm),m=>m[1]));
+ return Array.from(reference.text.matchAll(/^variable\s+"([\w-]+)"\s*\{[^{}]*\}/gm)).filter(m=>!declared.has(m[1])).map(m=>m[0]);
+}
 starterButton.onclick=()=>{
  if(track!=='terraform'||!updateStarterAvailability())return;
  const project=projectPicker.value;
+ const missing=missingStarterVariables();
+ const changed=[];
  for(const part of projectFiles[project]){
-  if(part.file!=='main.tf'&&!files[part.file]?.trim())files[part.file]=part.text+'\n';
+  if(part.file==='main.tf'||part.file==='variables.tf')continue;
+  if(!files[part.file]?.trim()){files[part.file]=part.text+'\n';changed.push(part.file);}
+ }
+ if(missing.length){
+  files['variables.tf']=(files['variables.tf'].trimEnd()?files['variables.tf'].trimEnd()+'\n\n':'')+missing.join('\n\n')+'\n';
+  changed.push('variables.tf');
  }
  engine.pending=null;
  saveTerraformFiles();
  showTerraformReference();
  updateStarterAvailability();
- el('code-tf-starter-status').textContent='Missing supporting files loaded. Your existing files and main.tf were not changed. Choose and write the resource blocks before applying.';
+ el('code-tf-starter-status').textContent='Repaired '+changed.join(', ')+'. Existing declarations and main.tf were preserved. Run terraform validate again.';
 };
 function updateStarterAvailability(){
- const missing=names.some(name=>name!=='main.tf'&&!files[name]?.trim());
+ const missing=names.some(name=>name!=='main.tf'&&name!=='variables.tf'&&!files[name]?.trim())||missingStarterVariables().length>0;
  starterButton.disabled=!missing;
  return missing;
 }
@@ -6004,6 +6017,11 @@ function loadTerraformProject(){
  const project=projectPicker.value;
  const draft=project==='aws'?saved.tf:saved.tfProjects?.[project];
  files=Object.fromEntries(names.map(name=>[name,typeof draft?.[name]==='string'?draft[name]:'']));
+ // Upgrade only the known older AWS starter variable file, preserving user-defined values.
+ if(project==='aws'&&/\bvar\.ami_id\b/.test(files['main.tf'])&&/^\s*variable\s+"project_name"\s*\{\s*(?:type\s*=\s*string\s*)?default\s*=\s*"(?:my-project|linform-lab)"\s*\}\s*$/.test(files['variables.tf'])){
+  const missing=missingStarterVariables();
+  if(missing.length){files['variables.tf']=files['variables.tf'].trimEnd()+'\n\n'+missing.join('\n\n')+'\n';saveTerraformFiles();}
+ }
  if(!terraformEngines.has(project))terraformEngines.set(project,new tf.CodeLabTerraform(project));
  engine=terraformEngines.get(project);
  updateTerraformAccess(project,engine);
@@ -6210,7 +6228,7 @@ function runCommand(value){
     result=engine.run(value);
     if(result.exitCode===1&&/No value for variable ([\w-]+)/.test(result.text)){
      const name=result.text.match(/No value for variable ([\w-]+)/)[1];
-     result.text+='\nHint: Open variables.tf and check that variable "'+name+'" is declared. A terraform.tfvars assignment alone does not declare an input. Compare with the reference for this cloud, or load missing supporting files.';
+     result.text+='\nHint: Open variables.tf and check that variable "'+name+'" is declared. A terraform.tfvars assignment alone does not declare an input. Compare with the reference for this cloud, or click Load or repair supporting files to add missing starter variable declarations without replacing your existing code.';
     }else if(result.exitCode===1&&/No value for local ([\w-]+)/.test(result.text)){
      const name=result.text.match(/No value for local ([\w-]+)/)[1];
      result.text+='\nHint: Open locals.tf and check that '+name+' is assigned inside a locals block. Use local.'+name+' in main.tf.';
