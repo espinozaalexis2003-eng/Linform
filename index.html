@@ -1222,8 +1222,8 @@ Plan: 10 to add, 0 to change, 0 to destroy.</code></pre>
 <section class="section" id="linform-code">
   <h1>Code Lab</h1>
   <p class="code-description">Practice cloud automation, deployments, and troubleshooting in your browser.</p>
-  <p class="small-note" id="code-access-note"><span id="code-free-copy">Work through the free Python course and build a cloud budget reporter.</span><a class="text-link" id="code-premium-link" href="#premium" hidden> Unlock more with Premium</a></p>
-  <p class="small-note" id="code-member-note" hidden>Premium examples unlocked. <a class="text-link" href="#premium">Open Premium for guided projects and saved workspaces</a>.</p>
+  <p class="small-note" id="code-access-note"><span id="code-free-copy">Learn Python from scratch with 27 free fundamentals lessons.</span><a class="text-link" id="code-premium-link" href="#premium" hidden> Unlock more with Premium</a></p>
+  <p class="small-note" id="code-member-note" hidden>Premium examples unlocked. <span id="code-python-member-copy"></span> <a class="text-link" href="#premium">Open Premium for guided projects and saved workspaces</a>.</p>
   <div class="lf-code-tabs" role="group" aria-label="Coding track">
     <button type="button" id="code-python" aria-pressed="true">Python <small>Automation &amp; logic</small></button>
     <button type="button" id="code-terraform" aria-pressed="false">Terraform <small>Infrastructure as code</small></button>
@@ -5703,18 +5703,22 @@ window.LinformBuildLab=Object.freeze({setAccess});setAccess(document.body.getAtt
   let worker;
   const body = () => {
     let runtime;
+    const getRuntime=()=>runtime||=(async()=>{
+      const indexURL='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+      importScripts(indexURL+'pyodide.js');
+      return loadPyodide({indexURL});
+    })().catch(error=>{runtime=null;throw error;});
     self.onmessage = async ({data}) => {
+      if(data.kind==='linform-python-warm'){
+       try{await getRuntime();self.postMessage({warm:true,ok:true});}catch(error){self.postMessage({warm:true,ok:false});}
+       return;
+      }
       let output = '';
       let clipped = false;
       const print = line => { if(output.length < 16000) output += String(line).slice(0,16000-output.length)+'\n'; else clipped = true; };
       let globals;
       try {
-        runtime ||= (async () => {
-          const indexURL = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
-          importScripts(indexURL + 'pyodide.js');
-          return loadPyodide({indexURL});
-        })().catch(error=>{runtime=null;throw error;});
-        const py = await runtime;
+        const py = await getRuntime();
         py.setStdout({batched:print});py.setStderr({batched:print});
         let line=0;const lines=data.inputs || [];py.setStdin({stdin:()=>line<lines.length?lines[line++]:null});
         globals = py.toPy({});
@@ -5726,13 +5730,13 @@ window.LinformBuildLab=Object.freeze({setAccess});setAccess(document.body.getAtt
     };
   };
   addEventListener('message', event => {
-    if(event.source !== parent || event.data?.kind !== 'linform-python-run') return;
+    if(event.source !== parent || !['linform-python-run','linform-python-warm'].includes(event.data?.kind)) return;
     if(!worker) {
       const blob = URL.createObjectURL(new Blob(['('+body.toString()+')()'],{type:'text/javascript'}));
       worker = new Worker(blob);URL.revokeObjectURL(blob);
-      worker.onmessage = e => parent.postMessage({kind:'linform-python-result',...e.data},'*');
+      worker.onmessage = e => parent.postMessage({kind:e.data.warm?'linform-python-ready':'linform-python-result',...e.data},'*');
     }
-    worker.onerror = e => parent.postMessage({kind:'linform-python-result',id:event.data.id,ok:false,output:e.message || 'Python runtime could not start.'},'*');
+    worker.onerror = e => {worker?.terminate();worker=null;parent.postMessage({kind:event.data.kind==='linform-python-warm'?'linform-python-ready':'linform-python-result',id:event.data.id,ok:false,output:e.message || 'Python runtime could not start.'},'*');};
     worker.postMessage(event.data);
   });
 })();
@@ -5966,7 +5970,25 @@ const names=['main.tf','variables.tf','locals.tf','outputs.tf','versions.tf','te
 let saved={};try{const data=JSON.parse(localStorage.getItem('linform-code-examples-v1')||'{}');if(data&&typeof data==='object')saved=data;}catch{}
 function remember(){try{localStorage.setItem('linform-code-examples-v1',JSON.stringify(saved));}catch{}}
 const pyKey=()=> 'course-v2:'+lessons.python[index].title;
-function cancel(){clearTimeout(timer);pending=null;frame?.remove();frame=null;el('code-stop').hidden=true;el('code-run').disabled=false;}
+let pythonReady=false,pythonFrameLoaded=false;
+function cancel(){clearTimeout(timer);if(pending){frame?.remove();frame=null;pythonReady=false;pythonFrameLoaded=false;}pending=null;el('code-stop').hidden=true;el('code-run').disabled=false;}
+function preparePython(){
+ if(frame)return;
+ const current=document.createElement('iframe');
+ frame=current;pythonFrameLoaded=false;pythonReady=false;
+ current.hidden=true;current.title='Isolated Python runtime';current.setAttribute('sandbox','allow-scripts');
+ current.addEventListener('load',()=>{
+  if(frame!==current)return;
+  pythonFrameLoaded=true;
+  current.contentWindow.postMessage({kind:'linform-python-warm'},'*');
+ },{once:true});
+ current.srcdoc='<meta http-equiv="Content-Security-Policy" content="default-src none; script-src \'unsafe-inline\' \'unsafe-eval\' blob: https://cdn.jsdelivr.net; worker-src blob:; connect-src https://cdn.jsdelivr.net"><script>'+el('linform-python-frame').textContent+'<\/script>';
+ document.body.append(current);
+}
+function maybeWarmPython(){
+ if(track!=='python'||!['#code','#code-python'].includes(location.hash))return;
+ preparePython();
+}
 function updateLineNumbers(){
  const gutter=el('code-line-numbers');
  gutter.textContent=Array.from({length:editor.value.split('\n').length},(_,i)=>i+1).join('\n');
@@ -6068,8 +6090,9 @@ function refresh(clear=false){
  for(const k of tracks)el('code-'+k).setAttribute('aria-pressed',String(k===track));
  const choices=exampleChoices(),position=choices.indexOf(index);
  el('code-free-copy').textContent=t?'Build a complete free starter for AWS, Azure, or Google Cloud.':p?(memberIdentity?'Python complete course · 27 fundamentals + 15 advanced lessons and projects.':'Learn Python from scratch with 27 free, step-by-step fundamentals lessons and a server report project.'):'Start with three free '+trackNames[track]+' examples.';
- el('code-access-note').hidden=!!memberIdentity||p;
+ el('code-access-note').hidden=!!memberIdentity;
  el('code-member-note').hidden=!memberIdentity;
+ el('code-python-member-copy').textContent=p?'42 Python lessons, from fundamentals to automation and a capstone.':'';
  el('code-premium-link').hidden=t||!!memberIdentity;
  resetCodeFeedback();
  if(selector.dataset.track!==track+(memberIdentity?':member':':free')){selector.replaceChildren(...choices.map((id,i)=>new Option((i+1)+'. '+lessons[track][id].title,id)));selector.dataset.track=track+(memberIdentity?':member':':free');}
@@ -6097,7 +6120,7 @@ function refresh(clear=false){
  el('code-line-numbers').hidden=el('code-editor-help').hidden=el('code-tf-resources').hidden=!t;
  if(t){showTerraformReference();syncTerraformFinish();renderTerraformResources();updateStarterAvailability();}
 
- if(p){editor.value=saved.py?.[pyKey()]||'';el('code-file').textContent='main.py';}
+ if(p){editor.value=saved.py?.[pyKey()]||'';el('code-file').textContent='main.py';maybeWarmPython();}
  if(clear||p)output.textContent=p?'Run the script to see its output here.':t?'Write your Terraform files, then open the terminal.':'Command output appears here.';
  el('code-note').textContent=['git','docker','kubernetes'].includes(track)?'Browser simulation. Nothing is installed, pushed to GitHub, or deployed. Workspace state lasts until refresh.':p?'Python runs in your browser. The first run downloads the runtime.':t?'Simulated Terraform. Files save in this browser.':'This shell works on practice files only. It does not connect to your device or a cloud account.';
  el('code-shell-tip').textContent=!p?'Try help for more commands. Use ↑ and ↓ to recall commands.':'';
@@ -6124,23 +6147,24 @@ function showCodeSuccess(message){
  }
 }
 function python(){
- if(pending)return;const id=++sequence;pending=id;el('code-stop').hidden=false;el('code-run').disabled=true;output.textContent='Starting Python…';
+ if(pending)return;const id=++sequence;pending=id;el('code-stop').hidden=false;el('code-run').disabled=true;output.textContent=pythonReady?'Running Python…':'Preparing Python for the first run…';
  const stdin=el('code-input-lines').value;
  const payload={kind:'linform-python-run',id,source:editor.value,inputs:stdin.split('\n')};
  pythonRunSample=activePythonSample?.input===stdin?activePythonSample:null;
  pythonRunSource=payload.source;
  resetCodeFeedback();
- function send(){if(pending===id)frame.contentWindow.postMessage(payload,'*');}
- if(!frame){
-  frame=document.createElement('iframe');frame.hidden=true;frame.title='Isolated Python runtime';frame.setAttribute('sandbox','allow-scripts');
-  frame.addEventListener('load',send,{once:true});
-  frame.srcdoc='<meta http-equiv="Content-Security-Policy" content="default-src none; script-src \'unsafe-inline\' \'unsafe-eval\' blob: https://cdn.jsdelivr.net; worker-src blob:; connect-src https://cdn.jsdelivr.net"><script>'+el('linform-python-frame').textContent+'<\/script>';
-  document.body.append(frame);
- }else send();
+ preparePython();
+ const current=frame;
+ function send(){if(pending===id&&frame===current)current.contentWindow.postMessage(payload,'*');}
+ if(pythonFrameLoaded)send();
+ else current.addEventListener('load',send,{once:true});
  timer=setTimeout(()=>{cancel();output.textContent='Python stopped. Check for an infinite loop or retry the runtime download.';},60000);
 }
 addEventListener('message',e=>{
- if(!frame||e.source!==frame.contentWindow||e.data?.kind!=='linform-python-result'||e.data.id!==pending)return;
+ if(!frame||e.source!==frame.contentWindow)return;
+ if(e.data?.kind==='linform-python-ready'){pythonReady=!!e.data.ok;return;}
+ if(e.data?.kind!=='linform-python-result'||e.data.id!==pending)return;
+ if(e.data.ok)pythonReady=true;
  clearTimeout(timer);pending=null;el('code-run').disabled=false;el('code-stop').hidden=true;
  output.textContent=e.data.output||'(No output. Try print().)';
  if(pythonRunSource!==editor.value){
@@ -6324,6 +6348,7 @@ cli.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault()
 function openCodeRoute(){
  if(location.hash.startsWith('#code-')&&tracks.includes(location.hash.slice(6))){if(pending)cancel();pythonPassedSamples.clear();track=location.hash.slice(6);index=0;history=[];cursor=0;refresh(true);return;}
  if(location.hash!=='#code'&&pending){cancel();output.textContent='Run the script to see its output here.';}
+ maybeWarmPython();
 }
 addEventListener('hashchange',openCodeRoute);
 newWorkspace();refresh(true);openCodeRoute();
