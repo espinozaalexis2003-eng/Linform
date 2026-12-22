@@ -6734,6 +6734,27 @@ body.consulting-mode .site-header nav a[data-view="consulting"]{border:0;backgro
 @media(max-width:920px){#linform-consulting .consult-package-grid{grid-template-columns:1fr}#linform-consulting .consult-package{gap:9px}}
 @media(max-width:620px){#linform-consulting .consult-case-grid,#linform-consulting .consult-form-grid{grid-template-columns:minmax(0,1fr)}#linform-consulting .consult-actions .button{width:100%;box-sizing:border-box;padding:12px}#linform-consulting .consult-form-grid{gap:10px}}
 </style>
+<style id="linform-mobile-seamless-edges">
+/* Match the page canvas to Safari/Chrome's browser toolbar and safe areas. */
+@media (max-width:1000px), (any-pointer:coarse) {
+  html,html.route-loading{background:var(--canvas-edge)}
+  body,body.premium-mode,body.consulting-mode{
+    background:var(--canvas-edge);
+    background-attachment:scroll;
+    min-height:100vh;
+    min-height:100dvh;
+  }
+  body>.container,
+  body .container>.site-header,
+  body .container>footer{
+    background:transparent;
+    box-shadow:none;
+  }
+  body .container>.site-header,
+  body .container>footer{border:0}
+  body .site-view>.section:last-child{border-bottom:0}
+}
+</style>
 </body>
 </html>
 
