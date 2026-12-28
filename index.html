@@ -1125,7 +1125,7 @@ Plan: 10 to add, 0 to change, 0 to destroy.</code></pre>
       <p>Amazon Cognito manages sign-in and password recovery. Your account includes the name and email you provide. Completed lesson IDs are stored in Linform’s AWS account to sync your progress across devices. Guest progress and account progress caches are also saved in your browser.</p>
       <h2>Browser storage and practice files</h2>
       <p>Sign-in tokens use tab-scoped session storage so refreshing keeps you signed in; signing out clears those credentials. Browser settings affect restored sessions. Practice workspaces and quiz state use browser storage. Terminal files and quiz answers are not sent to the progress service. Clear site data to remove local copies; download files you want to keep first.</p>
-      <h2>Purchases, messages and mentoring</h2>
+      <h2>Engineering workspace</h2><p>Career preferences, architecture diagrams, mission choices and portfolio drafts are saved in your browser, separated by account or guest mode. Lesson and mission completion IDs use the existing progress sync. The local lab tutor does not send your questions to an AI provider. Portfolio share links contain the snapshot itself; anyone with the link can read it. Only include details you intend to share publicly. Clearing browser storage removes local drafts but cannot revoke a previously copied share link.</p><h2>Purchases, messages and mentoring</h2>
       <p>Stripe processes payments through its hosted checkout. Linform uses purchase and access records to unlock Premium. FormSubmit processes contact inquiries and Premium project requests, including your career goal, project details and reply email. Mentoring requests, reply email and project links are stored privately in Linform’s AWS account for Alexis to review. Share only information needed for your request, and keep passwords, keys and confidential files out of labs and messages.</p>
       <h2>Usage measurement</h2>
       <p>Linform uses account confirmation records and Stripe payment records to count sign-ups and purchases. If optional site analytics is enabled, Linform also sends page categories and counts of visits, checkout opens and inquiry submissions to AWS. These events omit names, email addresses, form contents, purchase identifiers and full URLs. Linform honors Global Privacy Control and Do Not Track for these optional events. AWS may handle IP addresses as part of delivering and protecting the service. The optional event logs are retained for 14 days.</p>
@@ -3335,6 +3335,81 @@ No installation or cloud account needed.</pre></div>
     .site-view > .section:first-child { padding-top:24px; }
   }
 </style>
+<style id="linform-engineering-workspace-style">
+#view-workspace,#view-portfolio{--ws-accent:#8ba9ff;--ws-panel:#152035;--ws-line:#33466a}
+#lf-workspace,#lf-shared-portfolio{max-width:1160px;margin:auto;padding:clamp(20px,4vw,42px) 0}
+#lf-workspace h1,#lf-shared-portfolio h1{font-size:clamp(30px,4.5vw,52px);margin:0 0 10px;letter-spacing:-.045em}
+#lf-workspace h2{font-size:clamp(22px,3vw,31px);margin:0 0 12px;letter-spacing:-.03em}
+#lf-workspace h3{font-size:18px;margin:0 0 8px}
+#lf-workspace p,#lf-shared-portfolio p{color:#b9c9e5;line-height:1.65}
+#lf-workspace [hidden],#lf-shared-portfolio [hidden]{display:none!important}
+.ws-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 28px;border-bottom:1px solid var(--ws-line);padding-bottom:12px}
+.ws-tabs button,.ws-chip{border:1px solid var(--ws-line);border-radius:9px;padding:10px 14px;background:#111b2f;color:#c7d6f2;font:inherit;font-weight:650;cursor:pointer}
+.ws-tabs button[aria-selected=true],.ws-chip[aria-pressed=true]{background:#263e77;border-color:#718df2;color:#fff}
+.ws-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}
+.ws-card{background:linear-gradient(145deg,#19263e,#111b2e);border:1px solid var(--ws-line);border-radius:15px;padding:clamp(15px,2.4vw,24px);min-width:0;margin:0 0 14px}
+.ws-grid>.ws-card{margin:0}
+.ws-stats strong{display:block;font-size:30px;color:#c6d8ff;letter-spacing:-.03em}
+.ws-meta{font-size:13px;color:#a7bce2;letter-spacing:.02em}
+.ws-pill{display:inline-block;background:#243b61;color:#cbdcff;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:650}
+.ws-progress{height:9px;width:100%;margin:12px 0;background:#263550;border:0;border-radius:99px;accent-color:#789aff}
+.ws-progress::-webkit-progress-bar{background:#263550;border-radius:99px}
+.ws-progress::-webkit-progress-value{background:#789aff;border-radius:99px}
+.ws-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.ws-actions .button{margin:0}
+.ws-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;align-items:start}
+.ws-list{list-style:none;margin:12px 0;padding:0}
+.ws-list li{border-top:1px solid #334362;padding:12px 0;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.ws-list li>div{min-width:0}
+.ws-list small{display:block;color:#b3c5e7}
+.ws-good{color:#8be0b1!important}.ws-warn{color:#ffca85!important}
+#lf-workspace label{display:block;color:#d9e5fa;margin-top:12px;font-size:14px}
+#lf-workspace :is(input,select,textarea){font-size:16px;width:100%;min-width:0;background:#0c1527;color:#edf4ff;border:1px solid #405677;border-radius:8px;padding:10px;margin:5px 0 9px}
+#lf-workspace textarea{resize:vertical;min-height:86px}
+#lf-workspace pre,.ws-code{white-space:pre-wrap;overflow-wrap:anywhere;background:#091120;color:#a9d6fb;border:1px solid #324764;border-radius:10px;padding:14px;max-height:340px;overflow:auto;font:13px/1.5 ui-monospace,monospace;margin:8px 0 12px}
+.ws-board{min-height:285px;position:relative;overflow:hidden;background-color:#0a1425;background-image:radial-gradient(#334561 1px,transparent 1px);background-size:20px 20px;border:1px solid #3b5074;border-radius:12px;padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(84px,auto);gap:18px;align-content:start}
+.ws-node{position:relative;z-index:1;border:1px solid #698de4;background:#192d50;border-radius:10px;padding:10px;text-align:center;color:#ecf4ff;cursor:grab;min-width:0}
+.ws-node strong{display:block;overflow-wrap:anywhere}.ws-node small{display:block;color:#aec4ec;margin-top:4px;font-size:12px;overflow-wrap:anywhere}
+.ws-node[data-type=network]{border-color:#78a5fd}.ws-node[data-type=subnet]{border-color:#56c99c}.ws-node[data-type=security]{border-color:#e8a966}.ws-node[data-type=compute]{border-color:#a494f2}.ws-node[data-type=storage]{border-color:#64c8d8}
+.ws-wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ws-node:focus-visible,.ws-tabs button:focus-visible,.ws-chip:focus-visible{outline:2px solid #d1ddff;outline-offset:3px}
+.ws-node.ws-selected{box-shadow:0 0 0 2px #8fb1ff}
+.ws-palette{display:flex;gap:7px;flex-wrap:wrap}
+.ws-node-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ws-home{margin:24px 0;padding:22px;border:1px solid #3d5278;background:linear-gradient(115deg,#172c50,#14213a);border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.ws-home h2{font-size:24px;margin:0 0 6px}.ws-home p{margin:0;color:#b9c9e5}
+#ws-lab-tutor{margin-top:18px}
+#ws-lab-tutor summary{cursor:pointer;font-weight:750;color:#a9c7ff}
+#ws-lab-tutor input{width:100%;font-size:16px;margin:8px 0}
+#ws-lab-tutor p{white-space:pre-wrap}
+@media(max-width:700px){.ws-split{grid-template-columns:1fr}.ws-home{align-items:flex-start;flex-direction:column}.ws-tabs{gap:5px}.ws-tabs button{padding:9px;font-size:13px}.ws-board{padding:12px;gap:12px}.ws-list li{align-items:flex-start}.ws-node-controls{grid-template-columns:1fr}}
+</style>
+<section id="lf-workspace" aria-labelledby="ws-title">
+ <span class="kicker">LINFORM / ENGINEERING WORKSPACE</span><h1 id="ws-title">Build real cloud skills.</h1>
+ <p>Choose a career path, troubleshoot simulated environments, design infrastructure and document your work. No live cloud resources are deployed.</p>
+ <div class="ws-tabs" role="tablist" aria-label="Engineering workspace">
+  <button type="button" role="tab" aria-selected="true" aria-controls="ws-dashboard" data-ws-tab="dashboard">Overview</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="ws-paths" data-ws-tab="paths">Career paths</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="ws-missions" data-ws-tab="missions">Missions</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="ws-architecture" data-ws-tab="architecture">Architecture</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="ws-portfolio" data-ws-tab="portfolio">Portfolio</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="ws-tutor" data-ws-tab="tutor">Lab tutor</button>
+ </div>
+ <section id="ws-dashboard" role="tabpanel"><h2 id="ws-welcome">Your engineering dashboard</h2><p id="ws-save-note"></p><div class="ws-grid ws-stats" id="ws-stats"></div><div class="ws-card" style="margin-top:16px" id="ws-next"></div><div class="ws-grid" id="ws-shortcuts"></div></section>
+ <section id="ws-paths" role="tabpanel" hidden><h2>Choose your career path</h2><p>Start with foundational skills and work toward practical milestones. Change paths anytime without losing completed lessons.</p><div id="ws-path-cards" class="ws-grid"></div><div class="ws-card" style="margin-top:16px" id="ws-path-detail"></div></section>
+ <section id="ws-missions" role="tabpanel" hidden><h2>Engineering missions</h2><p>Investigate an incident, make a configuration change and run a simulated verification. Hints are available if you get stuck.</p><div class="ws-split"><div id="ws-mission-list"></div><article class="ws-card" id="ws-mission-panel"></article></div></section>
+ <section id="ws-architecture" role="tabpanel" hidden><h2>Cloud architecture builder</h2><p>Build a small AWS, Azure or Google Cloud diagram. Connect resource dependencies, validate the design and export Terraform starter code.</p><div class="ws-split">
+ <div class="ws-card"><label for="ws-provider">Cloud provider</label><select id="ws-provider"><option value="aws">AWS</option><option value="azure">Microsoft Azure</option><option value="gcp">Google Cloud</option></select>
+ <h3>Resources</h3><div class="ws-palette" id="ws-palette"></div><p class="ws-meta">One of each resource per starter diagram. Drag cards to rearrange, or use the move buttons.</p>
+ <div id="ws-resource-config" hidden><h3 id="ws-selected-name"></h3><label for="ws-name">Terraform local name</label><input id="ws-name" maxlength="32" placeholder="web"><div id="ws-cidr-wrap"><label for="ws-cidr">IPv4 CIDR</label><input id="ws-cidr" placeholder="10.0.1.0/24"></div><div id="ws-port-wrap"><label for="ws-port">Allowed inbound port</label><select id="ws-port"><option value="443">HTTPS · 443</option><option value="80">HTTP · 80</option><option value="22">SSH · 22</option></select><label for="ws-source">Allowed source CIDR</label><input id="ws-source" placeholder="10.0.0.0/16"></div><div class="ws-actions"><button type="button" class="ws-chip" id="ws-move-up">Move earlier</button><button type="button" class="ws-chip" id="ws-move-down">Move later</button><button type="button" class="ws-chip" id="ws-remove-node">Remove</button></div></div>
+ <h3>Connect resources</h3><p class="ws-meta">Resource → dependency (for example, subnet → network).</p><div class="ws-node-controls"><div><label for="ws-from">Resource</label><select id="ws-from"></select></div><div><label for="ws-to">Depends on</label><select id="ws-to"></select></div></div><button type="button" class="button secondary" id="ws-connect">Connect</button><ul class="ws-list" id="ws-connections"></ul>
+ </div><div class="ws-card"><div class="ws-actions"><span class="ws-pill" id="ws-arch-label">AWS</span><button class="ws-chip" type="button" id="ws-template">Load starter</button><button class="ws-chip" type="button" id="ws-clear">Clear diagram</button></div><div id="ws-board" class="ws-board" aria-label="Cloud resource diagram"></div><div class="ws-actions"><button class="button" id="ws-validate" type="button">Validate design</button><button class="button secondary" id="ws-download-tf" type="button" disabled>Download HCL</button></div><div id="ws-arch-status" role="status" aria-live="polite">Add resources to start.</div><div id="ws-code-wrap" hidden><h3>Terraform starter</h3><p class="ws-meta">Review inputs, provider configuration and permissions before running outside Linform. Generated code is not applied here.</p><pre id="ws-hcl"></pre></div></div>
+ </div></section>
+ <section id="ws-portfolio" role="tabpanel" hidden><h2>Your engineering portfolio</h2><p>Showcase completed Linform learning activities and add your own project notes. Nothing is public until you export or share it.</p><div class="ws-split"><div class="ws-card"><h3>Profile details</h3><label for="ws-profile-name">Display name (optional)</label><input id="ws-profile-name" maxlength="80" autocomplete="off" placeholder="Your professional name"><label for="ws-profile-headline">Headline</label><input id="ws-profile-headline" maxlength="120" placeholder="Aspiring cloud engineer"><label for="ws-profile-project">Project summary</label><textarea id="ws-profile-project" maxlength="650" placeholder="Describe a project, the problem you solved and what you learned."></textarea><label for="ws-profile-url">Public project URL (optional)</label><input id="ws-profile-url" type="url" maxlength="300" placeholder="https://github.com/..."><div class="ws-actions"><button class="button" type="button" id="ws-share">Create share link</button><button class="button secondary" type="button" id="ws-export-profile">Export Markdown</button></div><div id="ws-share-result" hidden><label for="ws-share-value">Share link (snapshot, not live)</label><input readonly id="ws-share-value"><button type="button" class="ws-chip" id="ws-copy-share">Copy link</button></div><p id="ws-profile-status" role="status" class="ws-meta"></p></div><article class="ws-card" id="ws-profile-preview"></article></div></section>
+ <section id="ws-tutor" role="tabpanel" hidden><h2>Lab tutor</h2><p>Get local, rule-based explanations of common commands and errors. This is not a generative AI service; questions remain in your browser.</p><div class="ws-card"><label for="ws-question">Ask a question or paste a lab error</label><textarea id="ws-question" maxlength="1500" placeholder="What does terraform plan do?"></textarea><div class="ws-actions"><button type="button" id="ws-ask" class="button">Get explanation</button><button type="button" class="ws-chip" data-question="Why do I get permission denied?">Permission denied</button><button type="button" class="ws-chip" data-question="What does terraform plan do?">Terraform plan</button><button type="button" class="ws-chip" data-question="Why is my pod in CrashLoopBackOff?">Pod crash</button></div><div id="ws-tutor-response" class="ws-card" role="status" aria-live="polite">Ask about Linux, Terraform, Git, Docker, Kubernetes, Python or cloud networking.</div></div></section>
+</section>
+<section id="lf-shared-portfolio" hidden aria-labelledby="ws-shared-heading"><span class="kicker">LINFORM / LEARNER PORTFOLIO</span><h1 id="ws-shared-heading">Shared portfolio</h1><p>This snapshot was shared by a learner. It is self-reported, not an independently verified credential.</p><article class="ws-card" id="ws-shared-content"></article><a class="button" href="#workspace">Open your workspace</a></section>
+
 <script>
 (() => {
   const main = document.querySelector('main');
@@ -3349,7 +3424,7 @@ No installation or cloud account needed.</pre></div>
   accountLink.textContent = 'Sign in ↗';
   header.append(accountLink);
   const views = {};
-  const names = {home:'Home','aws-walkthrough':'AWS web server walkthrough',learn:'Cloud',brief:'Cloud Brief',practice:'Skills',code:'Code',consulting:'Consulting',about:'About',contact:'Contact',premium:'Premium',account:'My account',terms:'Terms of use',privacy:'Privacy Policy'};
+  const names = {home:'Home',workspace:'Engineering workspace',portfolio:'Shared portfolio','aws-walkthrough':'AWS web server walkthrough',learn:'Cloud',brief:'Cloud Brief',practice:'Skills',code:'Code',consulting:'Consulting',about:'About',contact:'Contact',premium:'Premium',account:'My account',terms:'Terms of use',privacy:'Privacy Policy'};
   for (const [key,name] of Object.entries(names)) {
     const view = document.createElement('div');
     view.id = 'view-' + key;
@@ -3360,12 +3435,14 @@ No installation or cloud account needed.</pre></div>
     views[key] = view;
   }
   views.home.append(document.querySelector('.hero'));
+  views.workspace.append(document.getElementById('lf-workspace'));views.portfolio.append(document.getElementById('lf-shared-portfolio'));
   views['aws-walkthrough'].append(document.getElementById('aws-project-walkthrough'));
   const homePath=document.createElement('section');
   homePath.className='home-learning-path';
   homePath.setAttribute('aria-labelledby','home-path-title');
   homePath.innerHTML='<h2 id="home-path-title">From your first lab to your portfolio</h2><ol><li><strong>Practice for free</strong><p>Write Terraform in your browser and apply your first simulated AWS resources.</p></li><li><strong>Build a complete project</strong><p>Use Premium’s guided AWS web server project to connect networking, routing, security and EC2.</p></li><li><strong>Show what you built</strong><p>Export your project files and architecture summary. Explain a problem you solved and why your design works.</p></li></ol>';
   views.home.append(homePath);
+  const workspaceIntro=document.createElement('aside');workspaceIntro.className='ws-home';workspaceIntro.innerHTML='<div><h2>Engineering workspace</h2><p>Career paths, troubleshooting missions, cloud architecture and a project portfolio.</p></div><a class="button" href="#workspace">Open workspace</a>';views.home.append(workspaceIntro);
   const briefPreview=document.createElement('aside');
   briefPreview.className='brief-preview';
   briefPreview.innerHTML='<div><span class="kicker">Cloud Brief · November 30</span><h2>Three updates to put into practice</h2><p>Catch up on AWS, Azure and Google Cloud.</p></div><a class="button secondary" href="#brief">Read Cloud Brief</a>';
@@ -3389,10 +3466,11 @@ No installation or cloud account needed.</pre></div>
 
   views.contact.append(document.getElementById('contact'));
   views.account.append(document.getElementById('student-account'));
+  const workspaceLink=document.createElement('a');workspaceLink.className='button secondary';workspaceLink.href='#workspace';workspaceLink.textContent='Open engineering workspace';views.account.append(workspaceLink);
   main.replaceChildren(...Object.values(views));
   nav.replaceChildren();
-  for (const key of ['home','learn','code','premium','consulting','about','contact']) {
-    const link=document.createElement('a'); link.href='#'+key; link.textContent=key==='learn'?'Learn':names[key];
+  for (const key of ['home','learn','code','workspace','premium','consulting','about','contact']) {
+    const link=document.createElement('a'); link.href='#'+key; link.textContent=key==='learn'?'Learn':key==='workspace'?'Workspace':names[key];
     link.dataset.view=key; nav.append(link);
   }
   const aliases = {'code-linux':'code','code-terraform':'code','code-python':'code','code-git':'code','code-docker':'code','code-kubernetes':'code',skills:'practice',cloud:'learn',certifications:'learn',courses:'learn',commands:'practice',terraform:'practice',git:'practice','linux-lab':'practice','student-account':'account'};
@@ -3412,7 +3490,7 @@ No installation or cloud account needed.</pre></div>
     let requested;
     try { requested=decodeURIComponent(location.hash.slice(1)); } catch { requested='home'; }
     const providerRoute=/^learn-(aws|azure|gcp)$/.exec(requested)?.[1];
-    const key=providerRoute?'learn':aliases[requested] || (views[requested] ? requested : !requested&&/^\/consulting\/?$/.test(location.pathname) ? 'consulting' : 'home');
+    const key=requested.startsWith('portfolio=')?'portfolio':providerRoute?'learn':aliases[requested] || (views[requested] ? requested : !requested&&/^\/consulting\/?$/.test(location.pathname) ? 'consulting' : 'home');
     const changed=active!==key;
     active=key;
     document.body.classList.toggle("premium-mode",key==="premium");
@@ -6755,6 +6833,249 @@ body.consulting-mode .site-header nav a[data-view="consulting"]{border:0;backgro
   body .site-view>.section:last-child{border-bottom:0}
 }
 </style>
+<script id="linform-engineering-workspace">
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const root=$('lf-workspace');
+if(!root)return;
+const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
+const button=(label,action,cls='ws-chip')=>{const el=make('button',label,cls);el.type='button';el.addEventListener('click',action);return el;};
+const link=(label,href,cls='text-link')=>{const el=make('a',label,cls);el.href=href;return el;};
+const append=(el,...children)=>{el.append(...children);return el;};
+const cloudNames={aws:'AWS',azure:'Microsoft Azure',gcp:'Google Cloud'};
+const courseStep=(id,label,href,ids)=>({id,label,href,ids});
+const paths={
+ cloud:{title:'Cloud Engineer',desc:'Build, configure and troubleshoot cloud infrastructure.',steps:[
+ courseStep('linux','Linux fundamentals','#learn',courses.linux.lessons.map(x=>x.id)),
+ courseStep('network','Cloud networking','#learn-aws',['aws-network','azure-network','gcp-network']),
+ courseStep('compute','Compute and storage','#learn-azure',['aws-compute','aws-objects','azure-vm-basics','azure-blob-basics','gcp-compute','gcp-storage']),
+ courseStep('terraform','Infrastructure as code','#code-terraform',['terraform-foundations']),
+ courseStep('mission','Troubleshoot cloud connectivity','#workspace',['ws-mission-azure']),
+ courseStep('design','Validate your cloud architecture','#workspace',['ws-architecture-validated'])]},
+ devops:{title:'DevOps Engineer',desc:'Practice version control, infrastructure as code and delivery troubleshooting.',steps:[
+ courseStep('linux','Linux fundamentals','#learn',courses.linux.lessons.map(x=>x.id)),
+ courseStep('git','Git workflow','#git',['git-practice-workflow']),
+ courseStep('terraform','Terraform fundamentals','#learn',['terraform-foundations']),
+ courseStep('docker','Docker service troubleshooting','#workspace',['ws-mission-docker']),
+ courseStep('pipeline','Repair a delivery pipeline','#workspace',['ws-mission-git']),
+ courseStep('kube','Kubernetes workload recovery','#workspace',['ws-mission-kube'])]},
+ architect:{title:'Cloud Architect',desc:'Design networks, identity and resilient cloud systems.',steps:[
+ courseStep('network','Cloud networking','#learn-aws',['aws-network','azure-network','gcp-network']),
+ courseStep('compute','Compute and storage','#learn-azure',['aws-compute','aws-objects','azure-vm-basics','azure-blob-basics','gcp-compute','gcp-storage']),
+ courseStep('iam','Identity and access','#learn',['aws-access','azure-access','gcp-iam']),
+ courseStep('terraform','Infrastructure as code','#learn',['terraform-foundations']),
+ courseStep('design','Validate a cloud architecture','#workspace',['ws-architecture-validated']),
+ courseStep('mission','Resolve a cloud connectivity issue','#workspace',['ws-mission-azure'])]},
+ security:{title:'Cloud Security Engineer',desc:'Understand permissions, network boundaries and cloud access.',steps:[
+ courseStep('linux','Linux permissions','#learn',['linux-permissions']),
+ courseStep('network','Network fundamentals','#learn-azure',['aws-network','azure-network','gcp-network']),
+ courseStep('iam','Cloud identity and access','#learn',['aws-access','azure-access','gcp-iam']),
+ courseStep('terraform','Infrastructure as code','#learn',['terraform-foundations']),
+ courseStep('mission','Repair a restrictive network rule','#workspace',['ws-mission-azure']),
+ courseStep('storage','Secure public storage','#workspace',['ws-mission-storage'])]}
+};
+const missions=[
+ {id:'azure',title:'Restore database connectivity',cloud:'Azure',difficulty:'Intermediate',story:'A web VM (10.0.1.4) cannot connect to a database on TCP 1433. The database is healthy and the route is present.',inspect:'$ connectivity-test 10.0.2.4 1433\nTCP timeout\n$ inspect-nsg database\nPriority 100: DENY TCP 1433 from 10.0.1.0/24\nPriority 200: ALLOW VNet',setting:'Database NSG rule',options:['Deny TCP 1433 from web subnet','Allow TCP 1433 from 10.0.1.0/24 before deny','Allow all ports from Internet'],correct:1,hint:'NSG rules use priority order. Permit only the required port and source, before the deny rule.',responses:['Timeout: the higher-priority deny still blocks traffic.','PASS: web subnet reaches TCP 1433; other Internet sources remain denied.','FAIL: overly broad public access is not an acceptable fix.'],skill:'Azure networking and security'},
+ {id:'docker',title:'Recover a containerized web service',cloud:'Docker',difficulty:'Beginner',story:'The web app listens on port 8080 inside the container, but requests to host port 8080 fail.',inspect:'$ docker ps\nweb    Up     0.0.0.0:8080->80/tcp\n$ docker logs web\nListening on 0.0.0.0:8080',setting:'Published port mapping',options:['8080:80','80:8080','8080:8080'],correct:2,hint:'Docker -p uses host:container order. Match both the requested host port and app listening port.',responses:['FAIL: traffic reaches unused container port 80.','FAIL: app is exposed on host port 80, not 8080.','PASS: host port 8080 routes to container port 8080.'],skill:'Docker networking'},
+ {id:'git',title:'Repair a failing CI build',cloud:'Git / CI/CD',difficulty:'Intermediate',story:'The pipeline cannot install dependencies. The code and package lockfile are present.',inspect:'$ npm ci\nnpm ERR! The package-lock.json is out of sync with package.json\n$ git status\nOn branch main; working tree clean',setting:'Dependency remediation',options:['Delete package-lock.json and disable tests','Update and commit the lockfile with the intended dependencies','Ignore the failed build and deploy'],correct:1,hint:'A clean install depends on a committed, consistent lockfile. Fix the inputs, not the failure reporting.',responses:['FAIL: reproducible npm ci requires a lockfile.','PASS: npm ci and the simulated test stage succeed.','FAIL: the build remains broken and deployment is blocked.'],skill:'Git and CI/CD'},
+ {id:'kube',title:'Recover a crashing workload',cloud:'Kubernetes',difficulty:'Intermediate',story:'A deployment repeatedly restarts. Its startup configuration expects a required environment variable.',inspect:'$ kubectl get pods\napi-59dd   0/1   CrashLoopBackOff\n$ kubectl logs api-59dd --previous\nError: missing APP_PORT\n$ kubectl describe deploy api\nContainer port: 8080',setting:'Deployment configuration',options:['Set APP_PORT=8080 in the deployment','Increase replicas to 10','Delete the deployment without replacement'],correct:0,hint:'Replicas do not fix incorrect configuration. Make the startup configuration match the application port.',responses:['PASS: rollout is healthy; pods are Ready.','FAIL: additional pods crash with the same error.','FAIL: no workload exists.'],skill:'Kubernetes troubleshooting'},
+ {id:'storage',title:'Protect a private object store',cloud:'AWS',difficulty:'Beginner',story:'A bucket intended for internal reports permits public reads. The application role already has scoped access.',inspect:'$ inspect-bucket reports\nBlock public access: OFF\nBucket policy: Principal=*; Action=s3:GetObject\nApplication role: s3:GetObject on reports/*',setting:'Bucket access change',options:['Keep public reads and rename the bucket','Remove public grant and enable block public access','Remove the application role but retain public access'],correct:1,hint:'Preserve authorized role access while removing anonymous access and blocking public policies.',responses:['FAIL: anonymous reads remain possible.','PASS: anonymous access denied; application role still reads permitted objects.','FAIL: authorized access is broken and anonymous access is still possible.'],skill:'AWS storage security'}
+];
+const labels={
+ aws:{network:'VPC',subnet:'Subnet',security:'Security group',compute:'EC2 instance',storage:'S3 bucket'},
+ azure:{network:'Virtual network',subnet:'Subnet',security:'Network security group',compute:'Linux VM',storage:'Storage account'},
+ gcp:{network:'VPC network',subnet:'Subnetwork',security:'Firewall rule',compute:'Compute Engine VM',storage:'Cloud Storage bucket'}
+};
+const typeOrder=['network','subnet','security','compute','storage'];
+const deps={network:[],subnet:['network'],security:['network'],compute:['subnet','security'],storage:[]};
+let state,owner='',selectedMission='azure',selectedNode='',tab='dashboard',validated=false,dragged='',storageOK=true;
+const identity=()=>window.LinformAccount?.identity()||'guest';
+function blank(){return {path:'cloud',provider:'aws',graphs:{},profile:{name:'',headline:'',project:'',url:''},attempts:{}};}
+function cleanGraph(raw){
+ const n=[],e=[];if(!raw||!Array.isArray(raw.nodes))return {nodes:n,edges:e};
+ for(const x of raw.nodes){if(!x||!typeOrder.includes(x.type)||n.some(y=>y.type===x.type))continue;n.push({type:x.type,name:typeof x.name==='string'?x.name.slice(0,32):x.type,cidr:typeof x.cidr==='string'?x.cidr.slice(0,32):'',port:[22,80,443].includes(+x.port)?+x.port:443,source:typeof x.source==='string'?x.source.slice(0,32):'10.0.0.0/16'});}
+ if(Array.isArray(raw.edges))for(const x of raw.edges){if(Array.isArray(x)&&n.some(y=>y.type===x[0])&&n.some(y=>y.type===x[1])&&deps[x[0]].includes(x[1])&&!e.some(y=>y.join()===x.join()))e.push([x[0],x[1]]);}
+ return {nodes:n,edges:e};
+}
+function save(){try{localStorage.setItem('linform-engineering-v1:'+owner,JSON.stringify(state));storageOK=true;}catch{storageOK=false;}}
+function load(){owner=identity();state=blank();try{const raw=JSON.parse(localStorage.getItem('linform-engineering-v1:'+owner)||'null');if(raw){if(Object.hasOwn(paths,raw.path))state.path=raw.path;if(Object.hasOwn(labels,raw.provider))state.provider=raw.provider;for(const p of Object.keys(labels))state.graphs[p]=cleanGraph(raw.graphs?.[p]);for(const k of Object.keys(state.profile))if(typeof raw.profile?.[k]==='string')state.profile[k]=raw.profile[k].slice(0,{name:80,headline:120,project:650,url:300}[k]);for(const m of missions){const a=raw.attempts?.[m.id];if(a&&Number.isInteger(a.choice)&&a.choice>=0&&a.choice<m.options.length)state.attempts[m.id]={choice:a.choice,inspected:!!a.inspected};}}}catch{}selectedNode='';validated=false;$('ws-code-wrap').hidden=true;$('ws-download-tf').disabled=true;$('ws-arch-status').textContent='Add resources or validate the saved diagram.';}
+function completed(id){if(identity()==='guest'&&!$('account-logout')?.hidden){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')[id]===true;}catch{return false;}}return isComplete(id);}
+function mark(id){if(identity()==='guest'&&!$('account-logout')?.hidden){return false;} if(!completed(id)){progress[id]=true;saveProgress();}return true;}
+function stepDone(s){return s.ids.every(id=>completed(id));}
+function groupSteps(path){return paths[path].steps.map(s=>{
+ if(['network','iam'].includes(s.id))return {...s,ids:[s.ids[['aws','azure','gcp'].indexOf(state.provider)]]};
+ if(s.id==='compute'){const pairs={aws:['aws-compute','aws-objects'],azure:['azure-vm-basics','azure-blob-basics'],gcp:['gcp-compute','gcp-storage']};return {...s,ids:pairs[state.provider]};}
+ return s;
+ });}
+function stepLink(s){if(s.href==='#workspace')return button('Open',()=>{switchTab(s.id==='design'?'architecture':'missions');if(s.id!=='design'){let id=s.ids[0].replace('ws-mission-','');if(missions.some(m=>m.id===id)){selectedMission=id;renderMissions();}}});return link('Open',s.id==='network'||s.id==='compute'||s.id==='iam'?'#learn-'+state.provider:s.href);}
+function progressBar(done,total){const el=make('progress',undefined,'ws-progress');el.max=total;el.value=done;el.setAttribute('aria-label',done+' of '+total+' milestones complete');return el;}
+function renderDashboard(){
+ const p=paths[state.path],steps=groupSteps(state.path),done=steps.filter(stepDone).length;
+ const lessonCount=Object.values(courses).flatMap(c=>c.lessons).filter(l=>completed(l.id)).length;
+ const mcount=missions.filter(m=>completed('ws-mission-'+m.id)).length;
+ $('ws-welcome').textContent='Your engineering dashboard';
+ $('ws-save-note').textContent=owner==='guest'?'Guest workspace · progress and drafts are saved in this browser. Sign in to sync lesson and mission completions.':'Account workspace · lesson and mission completion sync uses Linform’s existing progress service. Designs and profile drafts stay on this device.';
+ if(!storageOK)$('ws-save-note').textContent+=' Browser storage is unavailable.';
+ $('ws-stats').replaceChildren(...[[done+'/'+steps.length,'Career milestones'],[lessonCount,'Lessons completed'],[mcount+'/'+missions.length,'Missions completed'],[completed('ws-architecture-validated')?'1':'0','Architecture milestone']].map(([n,t])=>append(make('article',undefined,'ws-card'),make('strong',n),make('span',t,'ws-meta'))));
+ const next=steps.find(s=>!stepDone(s)),wrapper=$('ws-next');
+ wrapper.replaceChildren(make('span',cloudNames[state.provider]+' · '+p.title,'ws-pill'),make('h2',next?next.label:'Career path complete'),make('p',next?'Continue your next milestone. '+done+' of '+steps.length+' milestones finished.':'All milestones on this path are complete. Explore another role or export your portfolio.'),progressBar(done,steps.length),append(make('div',undefined,'ws-actions'),next?stepLink(next):button('Choose another path',()=>switchTab('paths'),'button'),button('View full path',()=>switchTab('paths'))));
+ $('ws-shortcuts').replaceChildren(...[['Engineering missions','Work through real-world troubleshooting scenarios.','missions'],['Architecture builder','Design and validate a multi-resource cloud diagram.','architecture'],['Portfolio','Document your completed work and create a shareable snapshot.','portfolio'],['Lab tutor','Understand common commands and fix errors.','tutor']].map(([title,desc,id])=>append(make('article',undefined,'ws-card'),make('h3',title),make('p',desc),button('Open '+title.toLowerCase(),()=>switchTab(id)))));
+}
+function renderPaths(){
+ const cards=$('ws-path-cards');cards.replaceChildren(...Object.entries(paths).map(([id,p])=>{const b=button(id===state.path?'Selected path':'Choose path',()=>{state.path=id;save();renderPaths();renderDashboard();});b.setAttribute('aria-pressed',String(id===state.path));return append(make('article',undefined,'ws-card'),make('h3',p.title),make('p',p.desc),b);}));
+ const steps=groupSteps(state.path),done=steps.filter(stepDone).length;
+ const select=make('select');select.id='ws-path-provider';for(const [id,name] of Object.entries(cloudNames)){const o=make('option',name);o.value=id;select.append(o);}select.value=state.provider;select.addEventListener('change',()=>changeProvider(select.value));
+ const label=make('label','Cloud focus');label.htmlFor=select.id;
+ const list=make('ol',undefined,'ws-list');for(const s of steps){const d=stepDone(s);list.append(append(make('li'),append(make('div'),make('strong',s.label),make('small',d?'Completed':'Not completed',d?'ws-good':'ws-meta')),stepLink(s)));}
+ $('ws-path-detail').replaceChildren(make('h2',paths[state.path].title),label,select,make('p',done+' of '+steps.length+' milestones complete'),progressBar(done,steps.length),list);
+}
+function renderMissions(){
+ const list=$('ws-mission-list');list.replaceChildren(...missions.map(m=>append(make('article',undefined,'ws-card'),make('span',m.cloud+' · '+m.difficulty,'ws-pill'),make('h3',m.title),make('p',completed('ws-mission-'+m.id)?'Completed':'Ready to investigate',completed('ws-mission-'+m.id)?'ws-good':'ws-meta'),button(selectedMission===m.id?'Selected':'Investigate',()=>{selectedMission=m.id;renderMissions();}))));
+ const m=missions.find(x=>x.id===selectedMission)||missions[0],a=state.attempts[m.id]||{choice:0,inspected:false};
+ state.attempts[m.id]=a;
+ const panel=$('ws-mission-panel'),log=make('pre',m.inspect),result=make('p','','ws-meta'),hint=make('p',m.hint,'ws-meta');log.hidden=!a.inspected;hint.hidden=true;result.setAttribute('role','status');
+ const select=make('select');select.id='ws-mission-fix';m.options.forEach((s,i)=>{const o=make('option',s);o.value=i;select.append(o);});select.value=a.choice;select.addEventListener('change',()=>{a.choice=+select.value;save();result.textContent='Configuration changed. Run verification.';result.className='ws-meta';});
+ const verify=button('Run verification',()=>{if(!a.inspected){result.textContent='Inspect the diagnostic output first.';return;}const right=a.choice===m.correct;result.textContent=m.responses[a.choice];result.className=right?'ws-good':'ws-warn';if(right){if(mark('ws-mission-'+m.id)){list.querySelectorAll('article')[missions.indexOf(m)].querySelector('p').textContent='Completed';list.querySelectorAll('article')[missions.indexOf(m)].querySelector('p').className='ws-good';}else result.textContent+=' Sign in again to record completion.';}save();},'button');
+ const configLabel=make('label',m.setting);configLabel.htmlFor=select.id;
+ panel.replaceChildren(make('span',m.cloud+' · Case file','ws-pill'),make('h2',m.title),make('p',m.story),button('Inspect diagnostic output',()=>{a.inspected=true;log.hidden=false;save();}),log,configLabel,select,append(make('div',undefined,'ws-actions'),verify,button('Show hint',()=>{hint.hidden=!hint.hidden;})),hint,result);
+}
+function graph(){return state.graphs[state.provider]||(state.graphs[state.provider]={nodes:[],edges:[]});}
+function nodeFor(type){return graph().nodes.find(n=>n.type===type);}
+function newNode(type){return {type,name:type,cidr:type==='network'?'10.0.0.0/16':'10.0.1.0/24',port:443,source:'10.0.0.0/16'};}
+function changeProvider(p){if(!Object.hasOwn(labels,p))return;state.provider=p;selectedNode='';invalidate();renderArchitecture();renderPaths();renderDashboard();}
+function invalidate(){validated=false;$('ws-code-wrap').hidden=true;$('ws-download-tf').disabled=true;$('ws-arch-status').textContent='Design changed. Run validation.';save();}
+function drawWires(){const board=$('ws-board'),svg=board.querySelector('svg');if(!svg||board.hidden)return;const r=board.getBoundingClientRect();if(!r.width)return;svg.setAttribute('viewBox','0 0 '+r.width+' '+r.height);svg.replaceChildren();for(const [a,b] of graph().edges){const x=board.querySelector('[data-type="'+a+'"]')?.getBoundingClientRect(),y=board.querySelector('[data-type="'+b+'"]')?.getBoundingClientRect();if(!x||!y)continue;const line=document.createElementNS('http://www.w3.org/2000/svg','line');for(const [k,v] of Object.entries({x1:x.left+x.width/2-r.left,y1:x.top+x.height/2-r.top,x2:y.left+y.width/2-r.left,y2:y.top+y.height/2-r.top,stroke:'#64a5f9','stroke-width':'2','stroke-dasharray':'5 3'}))line.setAttribute(k,v);svg.append(line);}}
+function renderArchitecture(){
+ const g=graph(),names=labels[state.provider],board=$('ws-board');$('ws-provider').value=state.provider;$('ws-arch-label').textContent=cloudNames[state.provider];
+ $('ws-palette').replaceChildren(...typeOrder.map(t=>{const b=button('+ '+names[t],()=>{if(nodeFor(t))return;g.nodes.push(newNode(t));selectedNode=t;invalidate();renderArchitecture();});b.disabled=!!nodeFor(t);return b;}));
+ board.replaceChildren();const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.classList.add('ws-wire');svg.setAttribute('aria-hidden','true');board.append(svg);
+ for(const n of g.nodes){const card=button('',()=>{selectedNode=n.type;renderArchitecture();},'ws-node');card.dataset.type=n.type;card.classList.toggle('ws-selected',selectedNode===n.type);card.setAttribute('aria-pressed',String(selectedNode===n.type));card.draggable=true;card.append(make('strong',names[n.type]),make('small',n.name+(n.type==='subnet'||n.type==='network'&&state.provider!=='gcp'?' · '+n.cidr:'')));card.addEventListener('dragstart',ev=>{dragged=n.type;ev.dataTransfer.setData('text/plain',n.type);});card.addEventListener('dragover',ev=>ev.preventDefault());card.addEventListener('drop',ev=>{ev.preventDefault();const from=g.nodes.findIndex(x=>x.type===dragged),to=g.nodes.findIndex(x=>x.type===n.type);if(from>=0&&to>=0&&from!==to){g.nodes.splice(to,0,g.nodes.splice(from,1)[0]);save();renderArchitecture();}});board.append(card);}
+ if(!g.nodes.length)board.append(make('p','Add a resource from the panel or load the starter diagram.','ws-meta'));
+ const node=nodeFor(selectedNode);$('ws-resource-config').hidden=!node;if(node){$('ws-selected-name').textContent=names[node.type];$('ws-name').value=node.name;$('ws-cidr-wrap').hidden=!(node.type==='subnet'||node.type==='network'&&state.provider!=='gcp');$('ws-port-wrap').hidden=node.type!=='security';$('ws-cidr').value=node.cidr;$('ws-port').value=node.port;$('ws-source').value=node.source;}
+ for(const id of ['ws-from','ws-to']){const select=$(id),old=select.value;select.replaceChildren(...g.nodes.map(n=>{const o=make('option',names[n.type]);o.value=n.type;return o;}));if(g.nodes.some(n=>n.type===old))select.value=old;}
+ $('ws-connect').disabled=g.nodes.length<2;
+ $('ws-connections').replaceChildren(...g.edges.map(([a,b])=>append(make('li'),make('span',names[a]+' → '+names[b]),button('Remove',()=>{g.edges=g.edges.filter(e=>e[0]!==a||e[1]!==b);invalidate();renderArchitecture();}))));
+ requestAnimationFrame(drawWires);
+}
+function updateNode(prop,id){$(id).addEventListener('change',()=>{const node=nodeFor(selectedNode);if(!node)return;node[prop]=prop==='port'?+$(id).value:$(id).value.trim();invalidate();renderArchitecture();});}
+function ipv4(cidr){const m=/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/.exec(cidr);if(!m)return null;const parts=m.slice(1,5).map(Number),bits=+m[5];if(parts.some(x=>x>255)||bits>32)return null;const ip=parts.reduce((v,x)=>v*256+x,0),size=2**(32-bits);if(ip%size!==0)return null;return {ip,bits,end:ip+size-1};}
+function errors(){
+ const g=graph(),out=[];if(!g.nodes.length)return ['Add at least one resource.'];if(!nodeFor('network')||!nodeFor('subnet')||!nodeFor('security')||!nodeFor('compute'))out.push('Include a network, subnet, security rule and compute resource for a complete starter design.');
+ for(const n of g.nodes){if(!/^[a-z](?:[a-z0-9_]{0,30}[a-z0-9])?$/.test(n.name))out.push('Use lowercase letters, digits and underscores, ending in a letter or digit, for '+labels[state.provider][n.type]+'.');for(const d of deps[n.type])if(!g.edges.some(e=>e[0]===n.type&&e[1]===d))out.push('Connect '+labels[state.provider][n.type]+' → '+labels[state.provider][d]+'.');if(n.type==='security'&&!ipv4(n.source))out.push('Enter a valid network-aligned source CIDR.');if(n.type==='security'&&n.source==='0.0.0.0/0')out.push('Use a restricted source CIDR for this private lab.');}
+ const net=nodeFor('network'),sub=nodeFor('subnet'),nr=net&&ipv4(net.cidr),sr=sub&&ipv4(sub.cidr);
+ if(net&&state.provider!=='gcp'&&(!nr||nr.bits<16||nr.bits>24))out.push('Network CIDR must be aligned and between /16 and /24 for this starter lab.');
+ if(sub&&(!sr||sr.bits<16||sr.bits>28))out.push('Subnet CIDR must be aligned and between /16 and /28.');
+ if(nr&&sr&&state.provider!=='gcp'&&(sr.ip<nr.ip||sr.end>nr.end||sr.bits<=nr.bits))out.push('Subnet must be a smaller range inside the network.');
+ return [...new Set(out)];
+}
+function hcl(){
+ const p=state.provider,g=graph(),net=nodeFor('network'),sub=nodeFor('subnet'),sec=nodeFor('security'),vm=nodeFor('compute'),bucket=nodeFor('storage');
+ const q=v=>JSON.stringify(String(v)),block=(kind,name,body)=>kind+' '+name+' {\n'+body.map(x=>'  '+x).join('\n')+'\n}\n',resource=(type,n,body)=>block('resource',q(type)+' '+q(n.name),body),ref=(type,n)=>type+'.'+n.name;
+ const variable=(name,description)=>block('variable',q(name),['type = string','description = '+q(description)]);
+ const provider={aws:['aws','hashicorp/aws'],azure:['azurerm','hashicorp/azurerm'],gcp:['google','hashicorp/google']}[p];
+ let code='# Linform architecture starter: PRIVATE simulated design.\n# Review configuration, costs and permissions before deploying outside Linform.\n# Set required variables for your account and region.\n\nterraform {\n  required_providers {\n    '+provider[0]+' = {\n      source = '+q(provider[1])+'\n    }\n  }\n}\n\n';
+ const add=x=>{code+='\n'+x;};
+ if(p==='aws'){
+  add(variable('aws_region','AWS region'));add('provider "aws" {\n  region = var.aws_region\n}\n');
+  add(resource('aws_vpc',net,['cidr_block = '+q(net.cidr),'tags = { Name = '+q(net.name)+' }']));
+  add(resource('aws_subnet',sub,['vpc_id = '+ref('aws_vpc',net)+'.id','cidr_block = '+q(sub.cidr),'map_public_ip_on_launch = false']));
+  add(resource('aws_security_group',sec,['name = '+q(sec.name),'description = "Linform scoped inbound rule"','vpc_id = '+ref('aws_vpc',net)+'.id','ingress {','  from_port = '+sec.port,'  to_port = '+sec.port,'  protocol = "tcp"','  cidr_blocks = ['+q(sec.source)+']','}']));
+  add(variable('ami_id','AMI ID available in your selected region'));
+  add(resource('aws_instance',vm,['ami = var.ami_id','instance_type = "t3.micro"','subnet_id = '+ref('aws_subnet',sub)+'.id','vpc_security_group_ids = ['+ref('aws_security_group',sec)+'.id]','associate_public_ip_address = false','tags = { Name = '+q(vm.name)+' }']));
+  if(bucket){add(variable('bucket_name','Globally unique S3 bucket name'));add(resource('aws_s3_bucket',bucket,['bucket = var.bucket_name']));add(resource('aws_s3_bucket_public_access_block',{name:'private_access'},['bucket = '+ref('aws_s3_bucket',bucket)+'.id','block_public_acls = true','block_public_policy = true','ignore_public_acls = true','restrict_public_buckets = true']));}
+ }else if(p==='azure'){
+  add(variable('subscription_id','Azure subscription ID'));add(variable('location','Azure region'));add('provider "azurerm" {\n  features {}\n  subscription_id = var.subscription_id\n}\n');
+  add(resource('azurerm_resource_group',{name:'lab'},['name = "linform-lab"','location = var.location']));
+  const base=['resource_group_name = azurerm_resource_group.lab.name','location = azurerm_resource_group.lab.location'];
+  add(resource('azurerm_virtual_network',net,['name = '+q(net.name),...base,'address_space = ['+q(net.cidr)+']']));
+  add(resource('azurerm_subnet',sub,['name = '+q(sub.name),'resource_group_name = azurerm_resource_group.lab.name','virtual_network_name = '+ref('azurerm_virtual_network',net)+'.name','address_prefixes = ['+q(sub.cidr)+']']));
+  add(resource('azurerm_network_security_group',sec,['name = '+q(sec.name),...base,'security_rule {','  name = "allow-required-port"','  priority = 100','  direction = "Inbound"','  access = "Allow"','  protocol = "Tcp"','  source_port_range = "*"','  destination_port_range = '+q(sec.port),'  source_address_prefix = '+q(sec.source),'  destination_address_prefix = "*"','}','security_rule {','  name = "deny-other-inbound"','  priority = 200','  direction = "Inbound"','  access = "Deny"','  protocol = "*"','  source_port_range = "*"','  destination_port_range = "*"','  source_address_prefix = "*"','  destination_address_prefix = "*"','}']));
+  add(resource('azurerm_subnet_network_security_group_association',{name:'lab'},['subnet_id = '+ref('azurerm_subnet',sub)+'.id','network_security_group_id = '+ref('azurerm_network_security_group',sec)+'.id']));
+  add(resource('azurerm_network_interface',{name:'vm_nic'},['name = "linform-nic"',...base,'ip_configuration {','  name = "internal"','  subnet_id = '+ref('azurerm_subnet',sub)+'.id','  private_ip_address_allocation = "Dynamic"','}']));
+  add(variable('ssh_public_key','An existing SSH public key (not a private key)'));
+  add(resource('azurerm_linux_virtual_machine',vm,['name = '+q(vm.name.replaceAll('_','-')),...base,'size = "Standard_B1s"','admin_username = "linform"','network_interface_ids = [azurerm_network_interface.vm_nic.id]','admin_ssh_key {','  username = "linform"','  public_key = var.ssh_public_key','}','os_disk {','  caching = "ReadWrite"','  storage_account_type = "Standard_LRS"','}','source_image_reference {','  publisher = "Canonical"','  offer = "ubuntu-24_04-lts"','  sku = "server"','  version = "latest"','}']));
+  if(bucket){add(variable('storage_account_name','Globally unique Azure storage account name, 3–24 lowercase letters or digits'));add(resource('azurerm_storage_account',bucket,['name = var.storage_account_name',...base,'account_tier = "Standard"','account_replication_type = "LRS"','allow_nested_items_to_be_public = false','public_network_access_enabled = false']));}
+ }else{
+  add(variable('project_id','Google Cloud project ID'));add(variable('region','Google Cloud region'));add(variable('zone','Google Cloud zone in the selected region'));add('provider "google" {\n  project = var.project_id\n  region = var.region\n  zone = var.zone\n}\n');
+  const gname=n=>q(n.name.replaceAll('_','-'));
+  add(resource('google_compute_network',net,['name = '+gname(net),'auto_create_subnetworks = false']));
+  add(resource('google_compute_subnetwork',sub,['name = '+gname(sub),'network = '+ref('google_compute_network',net)+'.id','ip_cidr_range = '+q(sub.cidr),'region = var.region']));
+  add(resource('google_compute_firewall',sec,['name = '+gname(sec),'network = '+ref('google_compute_network',net)+'.id','direction = "INGRESS"','source_ranges = ['+q(sec.source)+']','target_tags = ["linform-app"]','allow {','  protocol = "tcp"','  ports = ['+q(sec.port)+']','}']));
+  add(resource('google_compute_instance',vm,['name = '+gname(vm),'machine_type = "e2-micro"','zone = var.zone','tags = ["linform-app"]','boot_disk {','  initialize_params {','    image = "debian-cloud/debian-12"','  }','}','network_interface {','  subnetwork = '+ref('google_compute_subnetwork',sub)+'.id','}']));
+  if(bucket){add(variable('bucket_name','Globally unique Cloud Storage bucket name'));add(resource('google_storage_bucket',bucket,['name = var.bucket_name','location = var.region','uniform_bucket_level_access = true','public_access_prevention = "enforced"']));}
+ }
+ return code;
+}
+function download(filename,value,type='text/plain'){const url=URL.createObjectURL(new Blob([value],{type}));const a=make('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function validate(){
+ const out=errors(),status=$('ws-arch-status');status.replaceChildren();validated=!out.length;
+ $('ws-code-wrap').hidden=!validated;$('ws-download-tf').disabled=!validated;
+ if(!validated){status.append(make('strong','Design needs attention','ws-warn'));const list=make('ul');out.forEach(s=>list.append(make('li',s)));status.append(list);return;}
+ const saved=mark('ws-architecture-validated');status.append(make('strong','Starter design passed local dependency, CIDR and access checks.','ws-good'),make('p',saved?'Terraform starter generated. This is not cloud-provider validation or a deployment.':'Terraform starter generated. Sign in again to record completion.','ws-meta'));$('ws-hcl').textContent=hcl();
+}
+for(const [prop,id] of [['name','ws-name'],['cidr','ws-cidr'],['port','ws-port'],['source','ws-source']])updateNode(prop,id);
+$('ws-provider').addEventListener('change',e=>changeProvider(e.target.value));
+$('ws-template').addEventListener('click',()=>{if(graph().nodes.length&&!confirm('Replace this provider’s current diagram with the starter?'))return;state.graphs[state.provider]={nodes:typeOrder.map(newNode),edges:[['subnet','network'],['security','network'],['compute','subnet'],['compute','security']]};selectedNode='network';invalidate();renderArchitecture();});
+$('ws-clear').addEventListener('click',()=>{if(graph().nodes.length&&!confirm('Clear this provider’s diagram?'))return;state.graphs[state.provider]={nodes:[],edges:[]};selectedNode='';invalidate();renderArchitecture();});
+$('ws-remove-node').addEventListener('click',()=>{const g=graph();g.nodes=g.nodes.filter(n=>n.type!==selectedNode);g.edges=g.edges.filter(e=>!e.includes(selectedNode));selectedNode='';invalidate();renderArchitecture();});
+for(const [id,delta] of [['ws-move-up',-1],['ws-move-down',1]])$(id).addEventListener('click',()=>{const g=graph(),i=g.nodes.findIndex(n=>n.type===selectedNode),j=i+delta;if(i>=0&&j>=0&&j<g.nodes.length){[g.nodes[i],g.nodes[j]]=[g.nodes[j],g.nodes[i]];save();renderArchitecture();}});
+$('ws-connect').addEventListener('click',()=>{const a=$('ws-from').value,b=$('ws-to').value,g=graph();if(!deps[a]?.includes(b)){$('ws-arch-status').textContent='Invalid dependency. Valid links: subnet → network; security → network; compute → subnet and security.';return;}if(!g.edges.some(e=>e[0]===a&&e[1]===b)){g.edges.push([a,b]);invalidate();renderArchitecture();}});
+$('ws-validate').addEventListener('click',validate);
+$('ws-download-tf').addEventListener('click',()=>{if(validated&&!errors().length)download('linform-'+state.provider+'-main.tf',hcl());});
+if(window.ResizeObserver)new ResizeObserver(drawWires).observe($('ws-board'));else window.addEventListener('resize',drawWires);
+function safeURL(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}}
+function profileData(){const p=paths[state.path],steps=groupSteps(state.path);return {v:1,name:state.profile.name.trim(),headline:state.profile.headline.trim(),project:state.profile.project.trim(),url:safeURL(state.profile.url.trim()),path:p.title,cloud:cloudNames[state.provider],milestones:steps.filter(stepDone).map(s=>s.label),missions:missions.filter(m=>completed('ws-mission-'+m.id)).map(m=>m.title),architecture:completed('ws-architecture-validated')};}
+function cleanProfile(p){if(!p||p.v!==1)throw Error('Invalid portfolio');const text=(x,n)=>typeof x==='string'?x.slice(0,n):'';const items=(x,n)=>Array.isArray(x)?x.slice(0,n).filter(v=>typeof v==='string').map(v=>v.slice(0,130)):[];return {v:1,name:text(p.name,80),headline:text(p.headline,120),project:text(p.project,650),url:safeURL(text(p.url,300)),path:text(p.path,80),cloud:text(p.cloud,80),milestones:items(p.milestones,12),missions:items(p.missions,10),architecture:p.architecture===true};}
+function renderProfileCard(el,p){el.replaceChildren(make('span','LINFORM LEARNER · SELF-REPORTED','ws-pill'),make('h2',p.name||'Cloud engineering learner'),make('p',p.headline||p.path),make('p',p.cloud+' · '+p.path,'ws-meta'));if(p.project)el.append(make('h3','Project summary'),make('p',p.project));if(p.url){const a=link('View public project',p.url);a.rel='noopener noreferrer';a.target='_blank';el.append(a);}
+ for(const [heading,items] of [['Completed path milestones',p.milestones],['Completed simulations',p.missions]]){el.append(make('h3',heading));if(!items.length)el.append(make('p','No completed activities yet.','ws-meta'));else{const list=make('ul');items.forEach(x=>list.append(make('li',x)));el.append(list);}}
+ if(p.architecture)el.append(make('p','Validated a starter cloud architecture in Linform’s simulator.','ws-good'));el.append(make('p','Learning evidence; not a certification or independently verified credential.','ws-meta'));}
+function renderProfile(){for(const k of ['name','headline','project','url'])$('ws-profile-'+k).value=state.profile[k];renderProfileCard($('ws-profile-preview'),profileData());$('ws-share-result').hidden=true;$('ws-profile-status').textContent='';}
+for(const k of ['name','headline','project','url'])$('ws-profile-'+k).addEventListener('input',()=>{state.profile[k]=$('ws-profile-'+k).value;save();renderProfileCard($('ws-profile-preview'),profileData());$('ws-share-result').hidden=true;});
+function checkProfile(){if(state.profile.url.trim()&&!safeURL(state.profile.url.trim())){$('ws-profile-status').textContent='Enter a public HTTPS link or leave it empty.';return false;}return true;}
+function encodeProfile(p){const bytes=new TextEncoder().encode(JSON.stringify(p));return btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');}
+function decodeProfile(s){if(!/^[A-Za-z0-9_-]{1,10000}$/.test(s))throw Error();const base=s.replaceAll('-','+').replaceAll('_','/');return cleanProfile(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(base),c=>c.charCodeAt(0)))));}
+$('ws-share').addEventListener('click',()=>{if(!checkProfile())return;const p=profileData(),url=new URL(location.origin==='https://linformcloud.com'?location.origin+'/':location.href.split('#')[0]);url.hash='portfolio='+encodeProfile(p);$('ws-share-value').value=url.href;$('ws-share-result').hidden=false;$('ws-profile-status').textContent='Anyone with this link can read this snapshot. Only share a display name and project details you want public. The link itself contains the snapshot; there is no public database or revocation.';});
+$('ws-copy-share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('ws-share-value').value);$('ws-profile-status').textContent='Link copied.';}catch{$('ws-share-value').select();$('ws-profile-status').textContent='Select and copy the link manually.';}});
+$('ws-export-profile').addEventListener('click',()=>{if(!checkProfile())return;const p=profileData(),esc=s=>String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));download('linform-portfolio.md',['# '+esc(p.name||'Cloud engineering learner'),esc(p.headline||p.path),p.cloud+' · '+p.path,'## Project summary',esc(p.project)||'No project summary',p.url?esc(p.url):'','## Completed path milestones',...p.milestones.map(x=>'- '+x),'## Completed simulations',...p.missions.map(x=>'- '+x),p.architecture?'- Starter architecture validated in Linform simulator':'','Self-reported learning evidence; not a verified credential.'].join('\n\n'));});
+function renderShared(){const section=$('lf-shared-portfolio');if(!location.hash.startsWith('#portfolio=')){section.hidden=true;return;}section.hidden=false;try{renderProfileCard($('ws-shared-content'),decodeProfile(location.hash.slice(11)));}catch{$('ws-shared-content').replaceChildren(make('h2','This portfolio link is invalid'),make('p','Ask the learner to create a new share link.'));}}
+const tutorRules=[
+ [/crashloopbackoff|pod.*crash|crash.*pod/i,'Kubernetes is repeatedly restarting the container. Inspect kubectl logs <pod> --previous and kubectl describe pod <pod>. Look for missing environment variables, failing health probes or an incorrect entrypoint. Correct the deployment configuration rather than recreating pods repeatedly.'],
+ [/imagepullbackoff|errimagepull/i,'Kubernetes could not fetch the container image. Check the image name, tag, registry access and imagePullSecrets. Use kubectl describe pod <pod> to inspect events.'],
+ [/permission denied|accessdenied|access denied|forbidden|unauthorized/i,'Identify which identity is executing the operation and which permission is missing. For Linux, inspect ls -l and whoami. For cloud, check IAM roles and resource policies. Grant only the permissions needed; avoid chmod 777 or administrator access as a shortcut.'],
+ [/no such file|file not found/i,'Check your working directory with pwd and list files with ls. Confirm the exact file name, case and relative or absolute path before retrying.'],
+ [/command not found|not recognized/i,'The shell cannot find that executable. Check the spelling, whether the tool is supported in this simulated lab, and the PATH in a real environment.'],
+ [/terraform.*(init|initialize)|initialization required/i,'terraform init prepares a working directory, installs declared providers and initializes the backend. Run it after changing provider requirements or backend configuration. In Linform, this is simulated.'],
+ [/terraform.*(plan|preview)/i,'terraform plan compares the desired configuration to current state and proposes additions, changes or deletions. It does not apply those changes. Read the diff and investigate replacements before continuing.'],
+ [/terraform.*(apply|destroy)/i,'terraform apply executes an approved plan and updates state. terraform destroy removes managed resources. In Linform both are simulated; in a real account they can change infrastructure or incur costs. Always review the plan first.'],
+ [/terraform.*(fmt|validate)|invalid reference|undeclared resource|unsupported argument|missing required argument/i,'terraform fmt normalizes layout. terraform validate checks configuration structure and references. Verify the resource name, provider schema and required arguments; check the file and line from the error. Neither command proves a real cloud deployment will succeed.'],
+ [/cidr|subnet|vpc|vnet|virtual network/i,'A CIDR defines an IP address range, for example 10.0.0.0/16. A subnet is a smaller range within a network (AWS/Azure); GCP VPCs have individually scoped subnetwork ranges. Routes determine paths, and security rules control permitted traffic.'],
+ [/timeout|connectivity|connection refused|network security group|security group|firewall/i,'Separate routing from security and application health. Confirm the destination IP and port, route, inbound/outbound rules and whether the service listens on the expected port. A timeout may indicate traffic is being dropped; connection refused often means no service is listening.'],
+ [/docker.*(port|publish|run)|container.*port/i,'Docker -p HOST:CONTAINER maps traffic from a host port to the container port. Match the port where the application listens; inspect docker ps and docker logs before changing it.'],
+ [/docker.*(image|build|pull)/i,'An image is a packaged filesystem and startup configuration. docker build builds an image from a Dockerfile; docker pull downloads one; docker run creates and starts a container from an image.'],
+ [/git.*(commit|add|status|push|branch|merge)|merge conflict/i,'git status shows your working tree and staging area. git add stages changes; git commit saves a local snapshot; git push sends commits to a remote. For a conflict, inspect the marked files, resolve intentionally, stage the resolution and finish the merge.'],
+ [/npm ci|lockfile|pipeline|ci\/cd/i,'A CI pipeline runs repeatable checks on source changes; CD delivers reviewed builds. npm ci expects package.json and a consistent lockfile. Update dependencies intentionally, commit the lockfile and rerun the tests.'],
+ [/python.*(syntax|indent)|indentationerror|syntaxerror/i,'Python uses indentation to define blocks. Check the line above the error, matching quotes and parentheses, and consistent spaces. A function or conditional ending in a colon needs an indented body.'],
+ [/\bpwd\b|\bls\b|\bcd\b|\bmkdir\b|\btouch\b/i,'pwd shows your location; ls lists files; cd changes directory; mkdir creates directories; touch creates an empty file or updates its timestamp. Use pwd and ls to confirm your context before modifying files.'],
+ [/\bchmod\b|linux permissions/i,'chmod controls file permissions. 644 gives the owner read/write and everyone else read; 600 limits read/write to the owner. Choose the minimum permission needed and inspect it with ls -l.'],
+ [/\biam\b|role|policy|identity/i,'Identity identifies who is acting; a role or policy defines permitted actions and resources. Use least privilege, temporary credentials where possible, and inspect both identity and resource policies when access fails.'],
+ [/storage|s3|bucket|blob/i,'Object storage keeps files as objects with metadata. Keep private data nonpublic, grant scoped access, and use encryption and lifecycle/backup policies according to the application’s needs.'],
+ [/load balancer|scalability|availability/i,'A load balancer distributes requests among healthy backends. Availability also depends on health checks, failure domains and capacity; design for failures rather than relying on one server.']
+];
+function answer(q,context=''){const input=String(q).trim();if(!input)return 'Enter a question or paste an error to get a hint.';for(const [re,a] of tutorRules)if(re.test(input))return a;for(const [re,a] of tutorRules)if(context&&re.test(context))return 'Based on recent lab output:\n'+a;return 'I do not have a matching explanation for that question. Try a specific command, error message, or resource (for example terraform plan, permission denied, subnet, docker port or CrashLoopBackOff). For a more complex question, use Linform’s lessons or private coaching.';}
+$('ws-ask').addEventListener('click',()=>{$('ws-tutor-response').textContent=answer($('ws-question').value);});
+$('ws-tutor').querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>{$('ws-question').value=b.dataset.question;$('ws-ask').click();}));
+const codePanel=$('code-workbench');
+if(codePanel){const d=make('details');d.id='ws-lab-tutor';const input=make('input');input.placeholder='Ask about a command or error';input.maxLength=1500;input.setAttribute('aria-label','Question for the local lab tutor');const res=make('p','Ask a specific question or inspect the latest output.','small-note');res.setAttribute('role','status');d.append(make('summary','Lab tutor · local explanations'),make('p','Rule-based hints; no AI API or external processing.','small-note'),input,append(make('div',undefined,'ws-actions'),button('Explain question',()=>{res.textContent=answer(input.value);}),button('Explain recent output',()=>{const context=$('code-output')?.textContent.slice(-1800)||'';res.textContent=answer('Explain this output',context);})),res);codePanel.append(d);}
+function switchTab(id){if(!['dashboard','paths','missions','architecture','portfolio','tutor'].includes(id))return;tab=id;root.querySelectorAll('[data-ws-tab]').forEach(b=>{const on=b.dataset.wsTab===id;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$('ws-'+b.dataset.wsTab).hidden=!on;});if(id==='dashboard')renderDashboard();if(id==='paths')renderPaths();if(id==='missions')renderMissions();if(id==='architecture')renderArchitecture();if(id==='portfolio')renderProfile();}
+const tabs=[...root.querySelectorAll('[data-ws-tab]')];for(const b of tabs){b.id='ws-tab-'+b.dataset.wsTab;$('ws-'+b.dataset.wsTab).setAttribute('aria-labelledby',b.id);b.addEventListener('click',()=>switchTab(b.dataset.wsTab));b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const i=tabs.indexOf(b),j=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[j].focus();switchTab(tabs[j].dataset.wsTab);});}
+function onRoute(){if(location.hash==='#workspace'){switchTab(tab);requestAnimationFrame(drawWires);}renderShared();}
+load();switchTab('dashboard');renderArchitecture();renderShared();
+window.addEventListener('hashchange',onRoute);
+window.addEventListener('linform-auth-change',()=>{if(owner!==identity()){load();selectedMission='azure';switchTab(tab);renderArchitecture();}else if(tab==='dashboard'&&location.hash==='#workspace')renderDashboard();});
+})();
+
+</script>
 </body>
 </html>
 
