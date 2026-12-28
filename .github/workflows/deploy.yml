@@ -50,6 +50,7 @@ jobs:
       - name: Check learning platform
         run: |
           node tests/validate-site.mjs
+          node tests/engineering-workspace.test.cjs
           node --test tests/build-workspace.mjs
           node tests/build-workspace-ui.mjs
           node --test tests/git-practice.mjs
