@@ -4169,12 +4169,14 @@ output "project_name" {
     <span class="kicker">SELF-PACED LEARNING</span>
     <h2>Premium</h2>
     <div class="premium-price">${premiumPrice}<small>USD · One-time · Lifetime digital access</small></div>
-    <p class="premium-tier-pitch">Unlock more resources than Linform’s free labs. Practice in the simulator with $0 cloud charges.</p>
-    <ul>
-     <li>Build an AWS web server step by step, then explore Azure and Google Cloud projects.</li>
-     <li>Engineering Workspace: 30 missions, advanced multicloud topology, integrated Terraform practice and contextual lab assistant.</li><li>Save your workspace, troubleshoot errors, and export your build for your portfolio.</li>
-     <li>Request a project idea tailored to your career goal.</li>
-     <li>Use certification guides, practice labs, and cheat sheets as you learn.</li>
+    ${newOffer?'<span class="premium-launch-price">Early access launch price</span>':''}
+    <p class="premium-tier-pitch">Go from cloud beginner to building career-ready AWS, Azure and Terraform infrastructure in your browser — with $0 cloud bills.</p>
+    <ul class="premium-benefits">
+     <li><strong>30 real-world missions</strong> Hands-on AWS, Azure, GCP and Terraform simulations with advanced cloud topology. No local setup required.</li>
+     <li><strong>Contextual lab assistant</strong> Get unstuck with guided explanations for Terraform and Linux errors.</li>
+     <li><strong>Portfolio-ready exports</strong> Save your workspace, troubleshoot realistic errors and export completed builds to show recruiters.</li>
+     <li><strong>Exam prep included</strong> Study guides, practice labs and cheat sheets for AWS CLF-C02, Azure AZ-900, Google Cloud Digital Leader and Terraform Associate 004.</li>
+     <li><strong>Career-focused projects</strong> Follow guided builds and request a project idea tailored to your target role.</li>
     </ul>
     <button class="button" type="button" id="premium-buy" disabled>Get Premium · ${premiumPrice}</button>
     <a class="text-link" href="#premium-project-preview" data-premium-preview>Preview the guided AWS project</a>
@@ -4751,6 +4753,10 @@ output "project_name" {
 .premium-tier-featured .button{background:linear-gradient(115deg,#f9e3a7,#e4b756);border-color:#ffe7a6;color:#211a0d;box-shadow:0 5px 20px #a97c2426;}
 .premium-tier-card{display:flex;flex-direction:column;}
 .premium-core-card{border-color:#8bbdff}
+.premium-core-card .premium-launch-price{align-self:flex-start;margin-top:12px;padding:5px 10px;border:1px solid #75b2ff66;border-radius:6px;background:#1d4d8a66;color:#dcecff;font-size:12px;font-weight:700;line-height:1.4;}
+.premium-core-card .premium-benefits{margin:2px 0 20px;line-height:1.55;}
+.premium-core-card .premium-benefits li{padding:7px 0;}
+.premium-core-card .premium-benefits strong{display:block;color:#edf4ff;font-size:15px;line-height:1.4;margin-bottom:3px;}
 .premium-core-card>.text-link{margin-top:12px}
 .premium-extra-library summary{cursor:pointer;font-weight:700}
 .premium-extra-library{margin-bottom:22px}
